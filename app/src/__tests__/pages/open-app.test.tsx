@@ -103,9 +103,7 @@ describe("generic Room App launcher", () => {
       router.query.app = appId
       render(<OpenApp />)
 
-      expect(
-        await screen.findByText("This App is unavailable")
-      ).toBeInTheDocument()
+      expect(await screen.findByText("这个应用不可用")).toBeInTheDocument()
       expect(router.replace).not.toHaveBeenCalled()
       expect(window.localStorage.getItem("rooms")).toBeNull()
     }
@@ -223,9 +221,7 @@ describe("generic Room App launcher", () => {
       router.query = { app: "paused-app", acquisitionPage: "live-poll" }
       render(<OpenApp />)
 
-      expect(
-        await screen.findByText("This App is unavailable")
-      ).toBeInTheDocument()
+      expect(await screen.findByText("这个应用不可用")).toBeInTheDocument()
       expect(router.replace).not.toHaveBeenCalled()
       expect(discoveryCta).not.toHaveBeenCalled()
       expect(storedHandoff()).toBeNull()

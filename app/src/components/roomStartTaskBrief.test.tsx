@@ -84,7 +84,7 @@ function hookReturn(overrides: Record<string, unknown> = {}) {
 }
 
 function openModal() {
-  fireEvent.click(screen.getByRole("button", { name: "Start task with Pi" }))
+  fireEvent.click(screen.getByRole("button", { name: "与 Pi 开始任务" }))
 }
 
 function textarea() {
@@ -158,7 +158,7 @@ describe("Start Task with a large pasted brief (#421)", () => {
     expect(submit).toBeEnabled()
     fireEvent.click(submit)
 
-    await screen.findByRole("button", { name: "Start task with Pi" })
+    await screen.findByRole("button", { name: "与 Pi 开始任务" })
     expect(startTaskWithBrief).toHaveBeenCalledTimes(1)
     const [target, summary, file] = startTaskWithBrief.mock.calls[0]
     expect(target).toBe("agent-pi")
@@ -185,7 +185,7 @@ describe("Start Task with a large pasted brief (#421)", () => {
     })
     fireEvent.click(screen.getByRole("button", { name: "发送" }))
 
-    await screen.findByRole("button", { name: "Start task with Pi" })
+    await screen.findByRole("button", { name: "与 Pi 开始任务" })
     expect(startTaskWithBrief).toHaveBeenCalledTimes(1)
     const [, summary] = startTaskWithBrief.mock.calls[0] as unknown as [
       string,

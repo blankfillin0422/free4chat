@@ -100,7 +100,7 @@ describe("long timeline render isolation (#280)", () => {
     expect(historicalRowRenderCount.value).toBe(messages.length)
 
     const composer = screen.getByLabelText(
-      "Message the room or @ an Agent"
+      "给房间发消息，或 @ 一个 Agent"
     ) as HTMLTextAreaElement
     typeMessage(composer, "h")
     typeMessage(composer, "he")

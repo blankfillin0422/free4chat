@@ -28,20 +28,16 @@ export default function TemporaryChatRoomPage() {
       <h2>为什么它是临时的</h2>
       <ul>
         <li>无需注册、无需账号、无需管理身份。</li>
-        <li>
-          No permanent Room history on our servers — empty Rooms expire
-          automatically.
-        </li>
+        <li>在我们的服务器上没有永久房间历史——空房间会自动过期。</li>
         <li>Room 没有固定倒计时：有人在里面时一直开着，空了一段时间后过期。</li>
       </ul>
 
       <h2>需要知道的事</h2>
       <p>
-        Free4Chat is not an end-to-end encrypted messenger: media is relayed so
-        multiple participants can hear and see each other, and your room name
-        and nickname are saved in your browser&apos;s <code>localStorage</code>{" "}
-        until you clear it. See <Link href="/privacy">Privacy</Link> for the
-        full picture.
+        Free4Chat 不是端到端加密的聊天工具：媒体需要中转，多位参与者才能
+        互相听到、看到；你的房间名和昵称会保存在浏览器的{" "}
+        <code>localStorage</code> 里，直到你清除它。完整说明见{" "}
+        <Link href="/privacy">隐私</Link>。
       </p>
 
       <h2>深入了解</h2>
@@ -50,7 +46,7 @@ export default function TemporaryChatRoomPage() {
           <Link href="/docs/getting-started/browser-room">
             浏览器 Room 快速开始
           </Link>{" "}
-          — create and share a Room step by step.
+          — 一步步创建并分享房间。
         </li>
         <li>
           <Link href="/docs/concepts/room">房间与所有权</Link> — Room

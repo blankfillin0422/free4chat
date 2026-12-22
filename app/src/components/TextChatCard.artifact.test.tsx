@@ -71,7 +71,7 @@ describe("collab card artifact consumption (#117)", () => {
 
     // No prefetch/background download while rendering.
     expect(onReadArtifact).not.toHaveBeenCalled()
-    const actions = screen.getAllByText(/View artifact/)
+    const actions = screen.getAllByText(/查看产物/)
     expect(actions.length).toBe(2)
 
     fireEvent.click(actions[0])
@@ -93,7 +93,7 @@ describe("collab card artifact consumption (#117)", () => {
     delete message.collab!.attachmentIds
     const onReadArtifact = vi.fn()
     renderCard([message], onReadArtifact)
-    expect(screen.queryAllByText(/View artifact/)).toHaveLength(0)
+    expect(screen.queryAllByText(/查看产物/)).toHaveLength(0)
     expect(onReadArtifact).not.toHaveBeenCalled()
   })
 })

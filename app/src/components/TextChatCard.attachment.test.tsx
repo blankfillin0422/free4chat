@@ -207,7 +207,7 @@ describe("standalone Agent attachment rendering (#234)", () => {
     renderCard([collabMessage], [AGENT_ATTACHMENT], onReadArtifact)
     const previewButtons = screen.getAllByText("Preview")
     expect(previewButtons.length).toBe(1)
-    expect(screen.getByText(/View artifact/)).toBeTruthy()
+    expect(screen.getByText(/查看产物/)).toBeTruthy()
     fireEvent.click(previewButtons[0])
     await waitFor(() => {
       expect(onReadArtifact).toHaveBeenCalledWith("att-fib")

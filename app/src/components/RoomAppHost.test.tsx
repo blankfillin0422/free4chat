@@ -210,13 +210,11 @@ describe("RoomAppHost", () => {
     fireEvent.load(iframe)
     const port = lastChannel!.port1
 
-    fireEvent.click(screen.getByRole("button", { name: "Fullscreen" }))
+    fireEvent.click(screen.getByRole("button", { name: "全屏" }))
     rendered.rerender(<RoomAppHost {...props} isFullscreen />)
-    fireEvent.click(
-      screen.getByRole("button", { name: "Invite to this activity" })
-    )
+    fireEvent.click(screen.getByRole("button", { name: "邀请加入这个活动" }))
 
-    expect(await screen.findByText("Copied!")).toBeInTheDocument()
+    expect(await screen.findByText("已复制！")).toBeInTheDocument()
     expect(onInvite).toHaveBeenCalledTimes(1)
     expect(screen.getByTestId("room-app-host")).toHaveAttribute(
       "data-layout",
@@ -250,7 +248,7 @@ describe("RoomAppHost", () => {
     fireEvent.load(iframe)
     const port = lastChannel!.port1
 
-    fireEvent.click(screen.getByRole("button", { name: "Fullscreen" }))
+    fireEvent.click(screen.getByRole("button", { name: "全屏" }))
     expect(onToggleFullscreen).toHaveBeenCalledTimes(1)
     rendered.rerender(<RoomAppHost {...props} isFullscreen />)
 
@@ -258,14 +256,15 @@ describe("RoomAppHost", () => {
       "data-layout",
       "fullscreen"
     )
-    expect(
-      screen.getByRole("button", { name: "Exit fullscreen" })
-    ).toHaveAttribute("aria-pressed", "true")
+    expect(screen.getByRole("button", { name: "退出全屏" })).toHaveAttribute(
+      "aria-pressed",
+      "true"
+    )
     expect(screen.getByTestId("room-app-iframe")).toBe(iframe)
     expect(lastChannel!.port1).toBe(port)
     expect(port.close).not.toHaveBeenCalled()
 
-    fireEvent.click(screen.getByRole("button", { name: "Exit fullscreen" }))
+    fireEvent.click(screen.getByRole("button", { name: "退出全屏" }))
     rendered.rerender(<RoomAppHost {...props} isFullscreen={false} />)
     expect(screen.getByTestId("room-app-host")).toHaveAttribute(
       "data-layout",
@@ -354,7 +353,7 @@ describe("RoomAppHost", () => {
     })
     expect(onReady).toHaveBeenCalledTimes(1)
 
-    fireEvent.click(screen.getByRole("button", { name: "Close" }))
+    fireEvent.click(screen.getByRole("button", { name: "关闭" }))
     expect(onClose).toHaveBeenCalledTimes(1)
     rendered.unmount()
     expect(lastChannel!.port1.close).toHaveBeenCalled()

@@ -923,7 +923,7 @@ describe("useSfuChatRoom remote SFU subscriber reliability", () => {
     act(() => socket.onclose?.())
 
     expect(result.current.connectionStatus).toBe("failed")
-    expect(result.current.error).toContain("This room has closed")
+    expect(result.current.error).toContain("这个房间空置一段时间后已关闭")
     act(() => {
       window.dispatchEvent(new Event("online"))
       result.current.retryRoomConnection()

@@ -18,11 +18,9 @@ describe("HumanCollabResultComposer (#121)", () => {
         onSubmit={vi.fn()}
       />
     )
-    expect(screen.getByText(/Completed — request/)).toBeTruthy()
+    expect(screen.getByText(/已完成 — 请求/)).toBeTruthy()
     expect(
-      screen.getByText(
-        /Your result is shared with the Agent\. It does not grant tools or permissions\./
-      )
+      screen.getByText(/你的结果会分享给 Agent，不会授予工具或权限。/)
     ).toBeTruthy()
   })
 
@@ -35,7 +33,7 @@ describe("HumanCollabResultComposer (#121)", () => {
         onSubmit={vi.fn()}
       />
     )
-    expect(screen.getByText(/Failed — request/)).toBeTruthy()
+    expect(screen.getByText(/失败 — 请求/)).toBeTruthy()
   })
 
   it("disables Send for empty/whitespace notes", () => {
@@ -52,7 +50,7 @@ describe("HumanCollabResultComposer (#121)", () => {
       "send-collab-result-completed"
     ) as HTMLButtonElement
     expect(send.disabled).toBe(true)
-    fireEvent.change(screen.getByPlaceholderText("What was the outcome?"), {
+    fireEvent.change(screen.getByPlaceholderText("结果如何？"), {
       target: { value: "   " },
     })
     expect(
@@ -72,7 +70,7 @@ describe("HumanCollabResultComposer (#121)", () => {
         onSubmit={onSubmit}
       />
     )
-    const field = screen.getByPlaceholderText("What was the outcome?")
+    const field = screen.getByPlaceholderText("结果如何？")
     fireEvent.change(field, {
       target: { value: "  Reviewed. No blocking issue.  " },
     })
@@ -93,7 +91,7 @@ describe("HumanCollabResultComposer (#121)", () => {
       />
     )
     const field = screen.getByPlaceholderText(
-      "What was the outcome?"
+      "结果如何？"
     ) as HTMLTextAreaElement
     fireEvent.change(field, { target: { value: "a".repeat(50) } })
     expect(field.value.length).toBe(10)
@@ -110,7 +108,7 @@ describe("HumanCollabResultComposer (#121)", () => {
         onSubmit={onSubmit}
       />
     )
-    fireEvent.click(screen.getByText("Cancel"))
+    fireEvent.click(screen.getByText("取消"))
     expect(onCancel).toHaveBeenCalledTimes(1)
     expect(onSubmit).not.toHaveBeenCalled()
   })

@@ -690,8 +690,7 @@ export default function RoomAppHost({
     previousParticipantsRef.current = next
   }, [appInstanceId, participants, post])
 
-  if (!appUsable)
-    return <div role="alert">This Room App is not allowlisted.</div>
+  if (!appUsable) return <div role="alert">这个 Room App 未列入白名单。</div>
 
   return (
     <section
@@ -707,50 +706,48 @@ export default function RoomAppHost({
         <div className="flex flex-none items-center gap-2">
           {showReadyStatus ? (
             <span aria-live="polite">
-              {failed ? "unavailable" : ready ? "ready" : "connecting…"}
+              {failed ? "不可用" : ready ? "就绪" : "连接中…"}
             </span>
           ) : (
             (failed || !ready) && (
-              <span aria-live="polite">
-                {failed ? "unavailable" : "connecting…"}
-              </span>
+              <span aria-live="polite">{failed ? "不可用" : "连接中…"}</span>
             )
           )}
           {onInvite && (
             <button
               type="button"
               onClick={() => void handleInvite()}
-              aria-label="Invite to this activity"
-              title="Copy an invite link for this activity"
+              aria-label="邀请加入这个活动"
+              title="复制这个活动的邀请链接"
               className="rounded px-2 py-1 text-gray-400 hover:bg-gray-800 hover:text-white"
             >
               <span aria-live="polite">
-                {inviteCopied ? "Copied!" : "Invite"}
+                {inviteCopied ? "已复制！" : "邀请"}
               </span>
             </button>
           )}
           <button
             type="button"
             onClick={onToggleFullscreen}
-            aria-label={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+            aria-label={isFullscreen ? "退出全屏" : "全屏"}
             aria-pressed={isFullscreen}
-            title={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+            title={isFullscreen ? "退出全屏" : "全屏"}
             className="rounded px-2 py-1 text-gray-400 hover:bg-gray-800 hover:text-white"
           >
-            {isFullscreen ? "Exit fullscreen" : "Fullscreen"}
+            {isFullscreen ? "退出全屏" : "全屏"}
           </button>
           <button
             type="button"
             onClick={onClose}
             className="rounded px-2 py-1 text-gray-400 hover:bg-gray-800 hover:text-white"
           >
-            Close
+            关闭
           </button>
         </div>
       </div>
       {failed ? (
         <div className="flex flex-1 items-center justify-center p-6 text-sm text-gray-400">
-          This Room App is unavailable. The Room is still usable.
+          这个 Room App 不可用，房间仍可使用。
         </div>
       ) : (
         <iframe

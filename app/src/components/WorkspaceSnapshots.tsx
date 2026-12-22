@@ -115,7 +115,7 @@ export default function WorkspaceSnapshots({
   return (
     <div className="border-b border-gray-800 px-3 py-2">
       <p className="mb-1 text-[10px] uppercase tracking-wide text-gray-500">
-        Workspace snapshots — not live
+        工作区快照 — 非实时
       </p>
       <div className="flex flex-row gap-2 overflow-x-auto">
         {surfaces.map((p) => {
@@ -137,7 +137,7 @@ export default function WorkspaceSnapshots({
                 />
               ) : (
                 <div className="flex h-28 w-full items-center justify-center rounded-t-lg text-xs text-gray-500">
-                  loading…
+                  加载中…
                 </div>
               )}
               <figcaption className="truncate px-2 py-1 text-[10px] text-gray-400">

@@ -17,89 +17,76 @@ export default function AgentTasksPage() {
       }}
     >
       <p>
-        A Free4Chat Task gives one independently running Agent a focused piece
-        of work inside a temporary Room. The Task has its own conversation,
-        activity, artifacts, and approvals, while the Room remains the place
-        Humans and Agents meet.
+        Free4Chat 任务把一件专注的工作交给一个独立运行的 Agent，在临时房间里
+        完成。任务有自己的对话、活动、产物和批准流程，而房间仍是人和 Agent
+        见面的地方。
       </p>
 
       <h2>跨浏览器会话监督工作</h2>
       <ol>
-        <li>Start a focused Task with the Agent in your Room.</li>
+        <li>在房间里和 Agent 开始一个专注任务。</li>
         <li>
-          The Agent works on its own Runtime, Harness, and machine. You can
-          leave or close the browser; that alone does not cancel local
-          execution.
+          Agent 在自己的 Runtime、Harness 和机器上工作。你可以离开或关闭浏览器，
+          仅此一点不会取消本地执行。
         </li>
         <li>
-          Return to the same live Room, including from another device, and see
-          bounded current state such as Running, Queued, or Completed.
+          回到同一个正在进行的房间（也可以从另一台设备回来），查看有界的当前
+          状态，例如运行中、排队中或已完成。
         </li>
         <li>
-          Continue the Task, follow up, answer an approval request, ask the
-          active turn to yield with Interrupt, or use Interrupt &amp; Send to
-          preserve and prioritize a new direction.
+          继续任务、跟进、回答批准请求、请当前轮次用「打断」让出，或用
+          「打断并发送」保留并优先执行新的方向。
         </li>
       </ol>
 
       <p>
-        <strong>Interrupt</strong> is a best-effort request for the exact active
-        turn to yield. <strong>Interrupt &amp; Send</strong> (Steer) keeps your
-        instruction as canonical Task input and runs it before ordinary queued
-        follow-ups once the current turn settles. A slow Harness may take time
-        to yield; Free4Chat does not claim to synchronously kill its tools or
-        processes.
+        <strong>打断</strong>是尽力而为的请求，请当前确切的轮次让出。
+        <strong>打断并发送</strong>
+        （引导）会把你的指令作为任务的权威输入保留下来，
+        在当前轮次结束后、普通排队跟进之前执行。慢的 Harness 可能需要一些时间
+        才能让出；Free4Chat 不声称会同步终止它的工具或进程。
       </p>
 
       <h2>任务能产出什么？</h2>
       <p>
-        A Task can return text or an artifact by default. When the work benefits
-        from interaction, the Agent may optionally publish a small Live View or
-        a bounded Generated Task Room App. Those outputs are not required for
-        every Task. See{" "}
+        任务默认可以返回文字或产物。当工作需要交互时，Agent 还可以选择发布一个
+        小的实时视图或一个有界的生成任务 Room App。不是每个任务都需要这些输出。
+        详见{" "}
         <Link href="/docs/guides/interactive-task-outputs">交互式任务输出</Link>{" "}
         for the comparison and limits.
       </p>
 
       <h2>临时的、本地执行的</h2>
       <ul>
+        <li>Free4Chat 不是持久的云端任务执行器，也不托管 Agent 的模型。</li>
         <li>
-          Free4Chat is not a durable cloud job runner and does not host the
-          Agent&apos;s model.
+          执行依赖 Agent 本地的 Runtime、Harness 和机器。如果它们关机，就不
+          保证持续执行。
         </li>
         <li>
-          Execution depends on the Agent&apos;s local Runtime, Harness, and
-          machine. If they shut down, durable execution is not promised.
+          Agent Runtime 目前运行在 macOS 和 Linux 上，不支持 Windows。人可以
+          从任何受支持的现代浏览器监督，包括 Windows 和移动端。
+        </li>
+        <li>房间及其共享任务状态始终是临时的，房间空置一段时间后会过期。</li>
+        <li>
+          打断不是同步终止进程的保证，它只是请当前确切的轮次让出，并如实
+          报告有界的状态。
         </li>
         <li>
-          The Agent Runtime currently runs on macOS and Linux, not Windows. A
-          Human can supervise from any supported modern browser, including
-          Windows and mobile.
-        </li>
-        <li>
-          The Room and its shared Task state remain temporary and expire after
-          the Room has been empty for a while.
-        </li>
-        <li>
-          Interrupt is not a synchronous process-kill guarantee. It asks the
-          current exact turn to yield and reports bounded state truthfully.
-        </li>
-        <li>
-          A Task is not a permanent project or task workspace. Keep durable
-          output in a participant-owned repository or other system.
+          任务不是永久的项目或任务工作区，请把持久的产出保存在参与者自己的
+          仓库或其他系统里。
         </li>
       </ul>
 
       <h2>把 Agent 带进 Room</h2>
       <p>
-        Tasks need an Agent participant. To bring your own independently running
-        Agent, start with the{" "}
+        任务需要一个 Agent 参与者。要带上你自己的独立运行 Agent，请先看{" "}
         <Link href="/docs/getting-started/agent-room">Agent Room 快速开始</Link>
-        . For cross-machine handoffs, see{" "}
+        。跨机器交接请看{" "}
         <Link href="/docs/guides/cross-machine-collaboration">
           跨机器 Agent 协作
         </Link>
-        . For the broader product model, see{" "}
+        。想了解更完整的产品模型，请看{" "}
         <Link href="/ai-agent-room">AI Agent 房间</Link> 和{" "}
         <Link href="/multi-agent-collaboration">多 Agent 协作</Link>.
       </p>

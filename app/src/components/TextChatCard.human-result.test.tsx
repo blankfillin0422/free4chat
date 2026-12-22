@@ -110,9 +110,9 @@ describe("Human terminal result wiring (#121)", () => {
 
   it("before Accept only response controls show (no terminal controls)", () => {
     renderWith([collabMessage("r1", "request", "agent-a")])
-    expect(screen.getByText("Accept")).toBeTruthy()
-    expect(screen.queryByText("Mark complete")).toBeNull()
-    expect(screen.queryByText("Mark failed")).toBeNull()
+    expect(screen.getByText("接受")).toBeTruthy()
+    expect(screen.queryByText("标记为已完成")).toBeNull()
+    expect(screen.queryByText("标记为失败")).toBeNull()
   })
 
   it("after canonical accepted: Mark complete/failed appear wired to the production callback", () => {
@@ -120,12 +120,12 @@ describe("Human terminal result wiring (#121)", () => {
       collabMessage("r1", "request", "agent-a"),
       collabMessage("r1", "accepted", LOCAL_HUMAN),
     ])
-    expect(screen.queryByText("Accept")).toBeNull()
-    expect(screen.getByText("Mark complete")).toBeTruthy()
-    expect(screen.getByText("Mark failed")).toBeTruthy()
+    expect(screen.queryByText("接受")).toBeNull()
+    expect(screen.getByText("标记为已完成")).toBeTruthy()
+    expect(screen.getByText("标记为失败")).toBeTruthy()
 
     // Clicking Mark failed opens the composer; fill the note and submit.
-    fireEvent.click(screen.getByText("Mark failed"))
+    fireEvent.click(screen.getByText("标记为失败"))
     const field = screen.getByPlaceholderText("Why did this fail?")
     fireEvent.change(field, {
       target: { value: "  Could not verify: login page broken.  " },
@@ -144,8 +144,8 @@ describe("Human terminal result wiring (#121)", () => {
       collabMessage("r1", "accepted", LOCAL_HUMAN),
       { ...collabMessage("r1", "completed", LOCAL_HUMAN), name: "Hannah" },
     ])
-    expect(screen.queryByText("Mark complete")).toBeNull()
-    expect(screen.queryByText("Mark failed")).toBeNull()
+    expect(screen.queryByText("标记为已完成")).toBeNull()
+    expect(screen.queryByText("标记为失败")).toBeNull()
     expect(screen.getByText(/Hannah completed the request/)).toBeTruthy()
   })
 
@@ -164,8 +164,8 @@ describe("Human terminal result wiring (#121)", () => {
       const view = render(
         <RoomContent roomName="room" nickName="Hannah" roomType="audio" />
       )
-      expect(screen.queryByText("Mark complete")).toBeNull()
-      expect(screen.queryByText("Mark failed")).toBeNull()
+      expect(screen.queryByText("标记为已完成")).toBeNull()
+      expect(screen.queryByText("标记为失败")).toBeNull()
       view.unmount()
     }
   })

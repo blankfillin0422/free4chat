@@ -128,7 +128,7 @@ describe("RoomAppLauncher", () => {
     })
     const current = screen.getByTestId("launcher-app-whiteboard")
     expect(current).toHaveAttribute("aria-current", "true")
-    expect(current.textContent).toContain("Current")
+    expect(current.textContent).toContain("当前")
 
     fireEvent.click(screen.getByTestId("launcher-app-bingo"))
     expect(onSelect).toHaveBeenCalledTimes(1)
@@ -216,7 +216,7 @@ describe("RoomAppLauncher", () => {
 
   it("links to App discovery only as an explicit click target", () => {
     renderLauncher()
-    const link = screen.getByRole("link", { name: /Explore all apps/ })
+    const link = screen.getByRole("link", { name: /浏览全部应用/ })
     expect(link).toHaveAttribute("href", ROOM_APP_DISCOVERY_URL)
     expect(link).toHaveAttribute("target", "_blank")
   })

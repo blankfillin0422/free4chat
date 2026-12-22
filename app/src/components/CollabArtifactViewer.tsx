@@ -119,12 +119,12 @@ export default function CollabArtifactViewer({
             onClick={onClose}
             className="rounded px-2 py-1 text-xs text-gray-300 hover:bg-gray-800"
           >
-            Close
+            关闭
           </button>
         </div>
         <div className="max-h-[70vh] overflow-auto p-4">
           {state.phase === "loading" && (
-            <p className="text-xs text-gray-400">Loading artifact…</p>
+            <p className="text-xs text-gray-400">正在加载产物…</p>
           )}
           {state.phase === "error" && (
             <p className="text-xs text-red-300">{state.message}</p>
@@ -145,8 +145,7 @@ export default function CollabArtifactViewer({
             </pre>
           )}
           <p className="mt-3 text-[10px] text-gray-500">
-            Ephemeral room artifact — not live, not stored, not an
-            authorization.
+            临时房间产物——非实时、未存储、非授权凭证。
           </p>
         </div>
       </div>

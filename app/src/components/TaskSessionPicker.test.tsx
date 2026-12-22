@@ -73,11 +73,11 @@ describe("TaskSessionPicker (#409)", () => {
       screen.getByText("记住这个测试暗号：HANDOFF-7391")
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/~\/workspace\/free4chat · 38 min ago/)
+      screen.getByText(/~\/workspace\/free4chat · 38 分钟前/)
     ).toBeInTheDocument()
-    expect(screen.getByText(/\/private\/tmp · 12 min ago/)).toBeInTheDocument()
+    expect(screen.getByText(/\/private\/tmp · 12 分钟前/)).toBeInTheDocument()
     expect(
-      screen.getByText(/~\/workspace\/myInvestPilot · 2 h ago/)
+      screen.getByText(/~\/workspace\/myInvestPilot · 2 小时前/)
     ).toBeInTheDocument()
   })
 
@@ -110,7 +110,7 @@ describe("TaskSessionPicker (#409)", () => {
   it("shows an empty state distinct from a filtered-empty state", () => {
     renderPicker({ sessions: [] })
     expect(screen.getByTestId("task-session-empty")).toHaveTextContent(
-      "No local sessions found for this Agent."
+      "没有找到这个 Agent 的本地会话。"
     )
   })
 
@@ -171,7 +171,7 @@ describe("TaskSessionPicker (#409)", () => {
     const onRefresh = vi.fn()
     renderPicker({ onRefresh })
     const refresh = screen.getByTestId("task-session-refresh")
-    expect(refresh).toHaveTextContent("Refresh")
+    expect(refresh).toHaveTextContent("刷新")
     fireEvent.click(refresh)
     expect(onRefresh).toHaveBeenCalledTimes(1)
   })
@@ -180,7 +180,7 @@ describe("TaskSessionPicker (#409)", () => {
     const onRefresh = vi.fn()
     renderPicker({ onRefresh, refreshing: true })
     const refresh = screen.getByTestId("task-session-refresh")
-    expect(refresh).toHaveTextContent("Refreshing…")
+    expect(refresh).toHaveTextContent("刷新中…")
     expect(refresh).toBeDisabled()
     fireEvent.click(refresh)
     expect(onRefresh).not.toHaveBeenCalled()
@@ -216,7 +216,7 @@ describe("TaskSessionPicker (#409)", () => {
     const onProjectChange = vi.fn()
     renderPicker({ onProjectChange })
     expect(screen.getByTestId("task-session-project-toggle")).toHaveTextContent(
-      "Project: Recent"
+      "项目：最近"
     )
     fireEvent.click(screen.getByTestId("task-session-project-toggle"))
     expect(

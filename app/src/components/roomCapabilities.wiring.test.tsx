@@ -92,11 +92,9 @@ describe("simplified Human/Agent room wiring (#305)", () => {
     expect(screen.queryByText("Capabilities")).toBeNull()
 
     expect(
-      screen.getByRole("button", { name: "Start task with Agent B" })
+      screen.getByRole("button", { name: "与 Agent B 开始任务" })
     ).toBeTruthy()
-    fireEvent.click(
-      screen.getByRole("button", { name: "Start task with Agent B" })
-    )
+    fireEvent.click(screen.getByRole("button", { name: "与 Agent B 开始任务" }))
     expect(screen.getByRole("dialog")).toBeTruthy()
     fireEvent.change(screen.getByLabelText("这个 Agent 应该做什么？"), {
       target: { value: "Review TASK_T_MARKER" },
@@ -110,7 +108,7 @@ describe("simplified Human/Agent room wiring (#305)", () => {
     // The ordinary @-mention composer remains available and the Agent card
     // still renders as an Agent card.
     expect(
-      screen.getByPlaceholderText(/Message the room or @ an Agent/)
+      screen.getByPlaceholderText(/给房间发消息，或 @ 一个 Agent/)
     ).toBeTruthy()
     expect(screen.getAllByText(/🤖 Agent/).length).toBeGreaterThan(0)
   })

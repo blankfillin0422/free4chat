@@ -338,7 +338,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
 
-    expect(screen.getByText("Verifying…")).toBeInTheDocument()
+    expect(screen.getByText("验证中…")).toBeInTheDocument()
     expect(
       screen.queryByRole("button", { name: "复制诊断信息" })
     ).not.toBeInTheDocument()
@@ -354,7 +354,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
 
-    expect(screen.getByText("Warping into room…")).toBeInTheDocument()
+    expect(screen.getByText("正在进入房间…")).toBeInTheDocument()
     expect(screen.getByTestId("room-joining-warp")).toBeInTheDocument()
     expect(screen.getByTestId("turnstile-mount")).toBe(turnstileMount)
 
@@ -406,7 +406,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
 
     expect(screen.getByText("连接中断")).toBeInTheDocument()
-    expect(screen.getByText("Waiting for network…")).toBeInTheDocument()
+    expect(screen.getByText("等待网络…")).toBeInTheDocument()
     expect(screen.queryByText("重新加载页面")).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: "重试" }))
     expect(baseHookReturn.retryRoomConnection).toHaveBeenCalledTimes(1)
@@ -519,7 +519,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     })
 
     expect(screen.getByTestId("live-turnstile-preparing")).toHaveTextContent(
-      "Preparing verification…"
+      "正在准备验证…"
     )
     expect(turnstileMount).toHaveAttribute("data-turnstile-status", "loading")
     expect(screen.getByTestId("turnstile-mount")).toHaveStyle({
@@ -702,16 +702,14 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     render(
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
-    fireEvent.click(screen.getAllByLabelText("Start task with Codex")[0])
+    fireEvent.click(screen.getAllByLabelText("与 Codex 开始任务")[0])
     fireEvent.click(screen.getByTestId("task-project-discover"))
 
     await screen.findByTestId("task-session-project-toggle")
     expect(
       screen.queryByLabelText("Harness-native Model")
     ).not.toBeInTheDocument()
-    expect(
-      screen.queryByLabelText("Harness-native mode")
-    ).not.toBeInTheDocument()
+    expect(screen.queryByLabelText("Harness 原生模式")).not.toBeInTheDocument()
     fireEvent.click(screen.getByTestId("task-session-project-toggle"))
     fireEvent.click(screen.getByTestId("task-session-project-option"))
 
@@ -724,9 +722,9 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
     fireEvent.change(model, { target: { value: "gpt-5.6-sol" } })
     expect(model).toHaveValue("gpt-5.6-sol")
-    expect(screen.getByLabelText("Harness-native mode")).toHaveValue("")
+    expect(screen.getByLabelText("Harness 原生模式")).toHaveValue("")
     expect(
-      within(screen.getByLabelText("Harness-native mode")).getByRole("option", {
+      within(screen.getByLabelText("Harness 原生模式")).getByRole("option", {
         name: "Full access",
       })
     ).toHaveValue("agent-full-access")
@@ -776,7 +774,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     const { rerender } = render(
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
-    fireEvent.click(screen.getAllByLabelText("Start task with Codex")[0])
+    fireEvent.click(screen.getAllByLabelText("与 Codex 开始任务")[0])
     fireEvent.click(screen.getByTestId("task-project-discover"))
     await screen.findByTestId("task-session-project-toggle")
     fireEvent.click(screen.getByTestId("task-session-project-toggle"))
@@ -879,7 +877,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     render(
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
-    fireEvent.click(screen.getAllByLabelText("Start task with Codex")[0])
+    fireEvent.click(screen.getAllByLabelText("与 Codex 开始任务")[0])
     fireEvent.click(screen.getByTestId("task-project-discover"))
     await screen.findByTestId("task-session-project-toggle")
     fireEvent.click(screen.getByTestId("task-session-project-toggle"))
@@ -931,7 +929,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     render(
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
-    fireEvent.click(screen.getAllByLabelText("Start task with Codex")[0])
+    fireEvent.click(screen.getAllByLabelText("与 Codex 开始任务")[0])
 
     const brief = `# Existing brief path\n\n${"long context ".repeat(
       TASK_PASTE_ATTACHMENT_THRESHOLD
@@ -996,7 +994,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     render(
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
-    fireEvent.click(screen.getAllByLabelText("Start task with Codex")[0])
+    fireEvent.click(screen.getAllByLabelText("与 Codex 开始任务")[0])
     fireEvent.click(screen.getByTestId("task-project-discover"))
     await screen.findByTestId("task-session-project-toggle")
     fireEvent.click(screen.getByTestId("task-session-project-toggle"))
@@ -1028,7 +1026,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
 
     // The pre-connect screen mounts the bounded Turnstile container.
-    expect(queryByText(/verifying/i)).toBeInTheDocument()
+    expect(queryByText(/验证/)).toBeInTheDocument()
 
     // Grab the real requestToken the component wired up to useSfuChatRoom,
     // and drive it the same way useSfuChatRoom would on a fresh join.
@@ -1074,7 +1072,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
 
-    expect(queryByText(/verifying/i)).not.toBeInTheDocument()
+    expect(queryByText(/验证/)).not.toBeInTheDocument()
     expect(queryByText(/joining/i)).not.toBeInTheDocument()
     // No second widget was ever rendered for the connected room, and nothing
     // further was removed — the one widget's lifecycle is fully accounted
@@ -1151,7 +1149,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     expect(screen.queryByText("U output")).not.toBeInTheDocument()
 
     const composer = screen.getByLabelText(
-      "Message the room or @ an Agent"
+      "给房间发消息，或 @ 一个 Agent"
     ) as HTMLTextAreaElement
     const setter = Object.getOwnPropertyDescriptor(
       HTMLTextAreaElement.prototype,
@@ -1167,7 +1165,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     expect(
       (
         screen.getByLabelText(
-          "Message the room or @ an Agent"
+          "给房间发消息，或 @ 一个 Agent"
         ) as HTMLTextAreaElement
       ).value
     ).toBe("")
@@ -1302,13 +1300,13 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     render(
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
-    fireEvent.click(screen.getAllByLabelText("Start task with Codex")[0])
+    fireEvent.click(screen.getAllByLabelText("与 Codex 开始任务")[0])
     fireEvent.click(screen.getByTestId("task-project-discover"))
     await screen.findByTestId("task-session-project-toggle")
     fireEvent.click(screen.getByTestId("task-session-project-toggle"))
     fireEvent.click(screen.getByTestId("task-session-project-option"))
 
-    const mode = await screen.findByLabelText("Harness-native mode")
+    const mode = await screen.findByLabelText("Harness 原生模式")
     const model = await screen.findByLabelText("Harness-native Model")
     const effort = await screen.findByLabelText(
       "Harness-native Reasoning effort"
@@ -1322,7 +1320,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
 
     fireEvent.click(screen.getByTestId("task-session-refresh"))
     await waitFor(() => {
-      expect(screen.getByLabelText("Harness-native mode")).toHaveValue("")
+      expect(screen.getByLabelText("Harness 原生模式")).toHaveValue("")
       expect(screen.getByLabelText("Harness-native Model")).toHaveValue("")
       expect(
         screen.getByLabelText("Harness-native Reasoning effort")
@@ -1391,9 +1389,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     expect(screen.getByText("room-artifact.txt")).toBeInTheDocument()
     expect(screen.queryByText("task-artifact.txt")).not.toBeInTheDocument()
     fireEvent.click(screen.getByTestId("interaction-tab-task-T"))
-    expect(
-      screen.getByRole("button", { name: /View artifact/ })
-    ).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: /查看产物/ })).toBeInTheDocument()
     expect(screen.queryByText("task-artifact.txt")).not.toBeInTheDocument()
     expect(screen.queryByText("room-artifact.txt")).not.toBeInTheDocument()
     expect(screen.queryByText("other-artifact.txt")).not.toBeInTheDocument()
@@ -1602,12 +1598,12 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         )
       ).find((card) => card.textContent?.includes(name))
 
-    expect(cardFor("Codex")).toHaveTextContent("Working…")
-    expect(cardFor("Pi")).toHaveTextContent("Waiting for approval")
+    expect(cardFor("Codex")).toHaveTextContent("进行中…")
+    expect(cardFor("Pi")).toHaveTextContent("等待批准")
     expect(
       cardFor("Hannah")?.querySelector('[data-testid="agent-activity"]')
     ).toBeNull()
-    expect(cardFor("OpenCode")).not.toHaveTextContent("Queued")
+    expect(cardFor("OpenCode")).not.toHaveTextContent("排队中")
     expect(
       cardFor("OpenCode")?.querySelector('[data-testid="agent-activity"]')
     ).toBeNull()
@@ -1646,7 +1642,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     expect(
       cardFor("Codex")?.querySelector('[data-testid="agent-activity"]')
     ).toBeNull()
-    expect(cardFor("Pi")).toHaveTextContent("Waiting for approval")
+    expect(cardFor("Pi")).toHaveTextContent("等待批准")
   })
 
   it("keeps compact participant activity scoped to that Agent and the Room", () => {
@@ -1712,15 +1708,15 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     const strip = container.querySelector(".room-participant-strip")
     expect(strip).toHaveTextContent("Codex")
     expect(
-      within(strip as HTMLElement).getByRole("img", { name: "Working" })
+      within(strip as HTMLElement).getByRole("img", { name: "进行中" })
     ).toBeInTheDocument()
     expect(
       within(strip as HTMLElement).getByRole("img", {
-        name: "Waiting for approval",
+        name: "等待批准",
       })
     ).toBeInTheDocument()
     expect(
-      within(strip as HTMLElement).queryByRole("img", { name: "Queued" })
+      within(strip as HTMLElement).queryByRole("img", { name: "排队中" })
     ).toBeNull()
   })
 
@@ -1805,7 +1801,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
     fireEvent.click(screen.getByTestId("interaction-tab-task-task-interrupt"))
     expect(screen.getByTestId("task-agent-activity")).toHaveTextContent(
-      "Codex · Working…"
+      "Codex · 进行中…"
     )
     expect(screen.queryByTestId("task-interrupt")).not.toBeInTheDocument()
     activityWithoutExecution.unmount()
@@ -2094,7 +2090,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     fireEvent.click(screen.getByTestId("interaction-tab-task-task-parallel"))
 
     expect(screen.getByTestId("task-execution-ambiguous")).toHaveTextContent(
-      "Multiple Agents are running this Task"
+      "多个 Agent 正在执行这个任务，无法打断。"
     )
     expect(screen.queryByTestId("task-interrupt")).toBeNull()
     expect(screen.queryByTestId("task-interrupt-and-send")).toBeNull()
@@ -2168,10 +2164,10 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
     fireEvent.click(screen.getByTestId("interaction-tab-task-task-exec"))
     expect(screen.getByTestId("task-agent-activity")).toHaveTextContent(
-      "Codex · Working…"
+      "Codex · 进行中…"
     )
     expect(screen.getByTestId("task-agent-activity")).toHaveTextContent(
-      "Running"
+      "运行中"
     )
     expect(screen.queryByTestId("task-execution-status")).toBeNull()
     running.unmount()
@@ -2193,7 +2189,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
     fireEvent.click(screen.getByTestId("interaction-tab-task-task-exec"))
     expect(screen.getByTestId("task-agent-activity")).toHaveTextContent(
-      "Running · 2 queued"
+      "运行中 · 2 条排队"
     )
     expect(screen.getByTestId("task-interrupt")).toBeInTheDocument()
     fireEvent.click(screen.getByTestId("task-interrupt"))
@@ -2218,7 +2214,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
     fireEvent.click(screen.getByTestId("interaction-tab-task-task-exec"))
     expect(screen.getByTestId("task-agent-activity")).toHaveTextContent(
-      "Queued · 1 queued"
+      "排队中 · 1 条排队"
     )
     expect(screen.queryByTestId("task-interrupt")).not.toBeInTheDocument()
     expect(screen.queryByTestId("task-replace-pending-and-send")).toBeNull()
@@ -2261,7 +2257,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
           queuedCount: 0,
           lastOutcome: "interrupted" as const,
         },
-        "Interrupted",
+        "已打断",
       ],
       [
         {
@@ -2270,7 +2266,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
           queuedCount: 0,
           availability: "session_lost" as const,
         },
-        "Session lost",
+        "会话已断开",
       ],
       [
         {
@@ -2279,7 +2275,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
           queuedCount: 1,
           availability: "control_unavailable" as const,
         },
-        "Needs attention",
+        "需要注意",
       ],
       [
         {
@@ -2288,7 +2284,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
           queuedCount: 1,
           availability: "needs_attention" as const,
         },
-        "Needs attention",
+        "需要注意",
       ],
     ] as const) {
       mockUseSfuChatRoom.mockReturnValue({
@@ -2303,19 +2299,19 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       expect(screen.getByTestId("task-agent-activity")).toHaveTextContent(
         expected
       )
-      if (expected === "Needs attention") {
+      if (expected === "需要注意") {
         expect(screen.queryByTestId("task-interrupt")).not.toBeInTheDocument()
         expect(screen.getByTestId("task-agent-activity")).toHaveTextContent(
-          "Recent instructions may not have reached the Agent"
+          "最近的指令可能未送达 Agent"
         )
         const composer = screen.getByRole("textbox", {
-          name: "Message the room or @ an Agent",
+          name: "给房间发消息，或 @ 一个 Agent",
         })
         expect(composer).toBeEnabled()
         fireEvent.change(composer, {
           target: { value: "send a fresh instruction" },
         })
-        fireEvent.click(screen.getByRole("button", { name: "Send message" }))
+        fireEvent.click(screen.getByRole("button", { name: "发送消息" }))
         expect(baseHookReturn.sendTextMessage).toHaveBeenCalledWith(
           "send a fresh instruction",
           [],
@@ -2470,7 +2466,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       screen.queryByTestId("task-interrupt-and-send")
     ).not.toBeInTheDocument()
 
-    const textarea = screen.getByLabelText("Message the room or @ an Agent")
+    const textarea = screen.getByLabelText("给房间发消息，或 @ 一个 Agent")
     fireEvent.change(textarea, { target: { value: "Try the other approach" } })
     fireEvent.click(screen.getByTestId("task-interrupt-and-send"))
 
@@ -2599,15 +2595,15 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
     fireEvent.click(screen.getByTestId("interaction-tab-task-task-orphan"))
 
-    expect(screen.getByLabelText("Status Working")).toBeInTheDocument()
+    expect(screen.getByLabelText("状态 Working")).toBeInTheDocument()
     expect(screen.getByLabelText("任务不可用")).toBeInTheDocument()
     expect(screen.getByTestId("task-unavailable")).toHaveTextContent(
-      "No participating Agent is currently available."
+      "目前没有参与的 Agent 可用。"
     )
     expect(
-      screen.getByLabelText("Message the room or @ an Agent")
+      screen.getByLabelText("给房间发消息，或 @ 一个 Agent")
     ).toBeDisabled()
-    expect(screen.getByLabelText("Send message")).toBeDisabled()
+    expect(screen.getByLabelText("发送消息")).toBeDisabled()
     expect(sendTextMessage).not.toHaveBeenCalled()
 
     mockUseSfuChatRoom.mockReturnValue({
@@ -2638,17 +2634,15 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     expect(screen.getByTestId("task-replacement-needed")).toHaveTextContent(
       "@ a connected Agent to continue this Task"
     )
-    expect(
-      screen.getByLabelText("Message the room or @ an Agent")
-    ).toBeEnabled()
+    expect(screen.getByLabelText("给房间发消息，或 @ 一个 Agent")).toBeEnabled()
 
-    const composer = screen.getByLabelText("Message the room or @ an Agent")
+    const composer = screen.getByLabelText("给房间发消息，或 @ 一个 Agent")
     fireEvent.change(composer, { target: { value: "@Open" } })
     fireEvent.keyDown(composer, { key: "Enter" })
     fireEvent.change(composer, {
       target: { value: "@OpenCode continue this Task" },
     })
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
     expect(sendTextMessage).toHaveBeenCalledWith(
       "@OpenCode continue this Task",
       ["agent-opencode"],
@@ -2708,12 +2702,10 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
     fireEvent.click(screen.getByTestId("interaction-tab-task-task-secondary"))
 
-    expect(screen.getByLabelText("Status Starting")).toBeInTheDocument()
+    expect(screen.getByLabelText("状态 Starting")).toBeInTheDocument()
     expect(screen.queryByLabelText("任务不可用")).toBeNull()
     expect(screen.queryByTestId("task-unavailable")).toBeNull()
-    expect(
-      screen.getByLabelText("Message the room or @ an Agent")
-    ).toBeEnabled()
+    expect(screen.getByLabelText("给房间发消息，或 @ 一个 Agent")).toBeEnabled()
   })
 
   it("keeps terminal Task lifecycle status separate from availability", () => {
@@ -2774,8 +2766,8 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
 
-    expect(screen.getByLabelText("Status Completed")).toBeInTheDocument()
-    expect(screen.getByLabelText("Status Failed")).toBeInTheDocument()
+    expect(screen.getByLabelText("状态 Completed")).toBeInTheDocument()
+    expect(screen.getByLabelText("状态 Failed")).toBeInTheDocument()
     expect(screen.queryByLabelText("任务不可用")).toBeNull()
   })
 
@@ -2792,15 +2784,17 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
     // Opening the popover copies NOTHING and emits NOTHING.
-    fireEvent.click(screen.getByRole("button", { name: "Invite Agent" }))
-    expect(screen.getByText("Invite an Agent")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "邀请 Agent" }))
+    expect(
+      within(screen.getByRole("dialog")).getByText("邀请 Agent")
+    ).toBeInTheDocument()
     expect(writeText).not.toHaveBeenCalled()
     expect(trackAnalyticsEvent).not.toHaveBeenCalledWith(
       "AgentInviteCopied",
       expect.anything()
     )
 
-    fireEvent.click(screen.getByRole("button", { name: "Copy invite prompt" }))
+    fireEvent.click(screen.getByRole("button", { name: "复制邀请提示词" }))
     expect(writeText).toHaveBeenCalledWith(
       expect.stringContaining("Join my temporary")
     )
@@ -2812,11 +2806,13 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
     // Feedback stays inside the popover; the header button never becomes
     // "Copied!".
+    expect(await screen.findByText(/✓ 邀请提示词已复制/)).toBeInTheDocument()
     expect(
-      await screen.findByText(/✓ Invite prompt copied\./)
-    ).toBeInTheDocument()
-    expect(screen.queryByRole("button", { name: "Copied!" })).toBeNull()
-    expect(screen.getByRole("button", { name: "Invite Agent" })).toBeTruthy()
+      screen.queryByRole("button", {
+        name: "✓ 邀请提示词已复制，粘贴到你的 Agent 里。",
+      })
+    ).toBeNull()
+    expect(screen.getByRole("button", { name: "邀请 Agent" })).toBeTruthy()
   })
 
   it("shows a retryable clipboard error inside the invite popover", async () => {
@@ -2831,17 +2827,17 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     render(
       <RoomContent roomName="test-room" nickName="tester" roomType="audio" />
     )
-    fireEvent.click(screen.getByRole("button", { name: "Invite Agent" }))
-    fireEvent.click(screen.getByRole("button", { name: "Copy invite prompt" }))
+    fireEvent.click(screen.getByRole("button", { name: "邀请 Agent" }))
+    fireEvent.click(screen.getByRole("button", { name: "复制邀请提示词" }))
 
     expect(await screen.findByRole("status")).toHaveTextContent(
-      "Clipboard access was blocked. Try again."
+      "剪贴板访问被阻止，请重试。"
     )
     expect(trackAnalyticsEvent).not.toHaveBeenCalledWith(
       "AgentInviteCopied",
       expect.anything()
     )
-    expect(screen.getByRole("button", { name: "Invite Agent" })).toBeEnabled()
+    expect(screen.getByRole("button", { name: "邀请 Agent" })).toBeEnabled()
   })
 
   it("uses the Room-wide Live Transcript control without replacing Agent Voice", () => {
@@ -2884,7 +2880,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
 
     // #236: one feature-first header control; Start lives inside its popover.
-    fireEvent.click(screen.getByRole("button", { name: "Live Transcript" }))
+    fireEvent.click(screen.getByRole("button", { name: "实时转录" }))
     fireEvent.click(screen.getByRole("button", { name: "Start" }))
     expect(startLiveTranscript).toHaveBeenCalledWith("host-a")
     expect(screen.queryByText(/Meeting Notes/i)).not.toBeInTheDocument()
@@ -2919,11 +2915,11 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     // The toolbar exposes exactly the primary controls, and Live Transcript
     // appears once as a feature button — never as a status strip.
     expect(screen.getByRole("button", { name: "复制链接" })).toBeTruthy()
-    expect(screen.getByRole("button", { name: "Invite Agent" })).toBeTruthy()
+    expect(screen.getByRole("button", { name: "邀请 Agent" })).toBeTruthy()
     expect(
       screen.getAllByRole("button", { name: "离开" }).length
     ).toBeGreaterThan(0)
-    expect(screen.getAllByText("Live Transcript").length).toBeGreaterThan(0)
+    expect(screen.getAllByText("实时转录").length).toBeGreaterThan(0)
     expect(
       screen.queryByText("No transcription Runtime connected")
     ).not.toBeInTheDocument()
@@ -3154,10 +3150,10 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         roomType: "audio",
       })
 
-      fireEvent.click(within(host).getByRole("button", { name: "Fullscreen" }))
+      fireEvent.click(within(host).getByRole("button", { name: "全屏" }))
       expect(host).toHaveAttribute("data-layout", "fullscreen")
       fireEvent.click(
-        within(host).getByRole("button", { name: "Invite to this activity" })
+        within(host).getByRole("button", { name: "邀请加入这个活动" })
       )
       await waitFor(() => expect(writeText).toHaveBeenCalledTimes(2))
       expect(writeText).toHaveBeenLastCalledWith(
@@ -3228,7 +3224,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
 
       fireEvent.click(
         within(slotHost("test-app-2")).getByRole("button", {
-          name: "Invite to this activity",
+          name: "邀请加入这个活动",
         })
       )
       await waitFor(() => expect(writeText).toHaveBeenCalledTimes(2))
@@ -3284,7 +3280,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       await within(host).findByText("ready")
 
       fireEvent.click(
-        within(host).getByRole("button", { name: "Invite to this activity" })
+        within(host).getByRole("button", { name: "邀请加入这个活动" })
       )
       await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1))
       expect(writeText).toHaveBeenLastCalledWith(
@@ -3360,7 +3356,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         )
 
         fireEvent.click(
-          within(host).getByRole("button", { name: "Invite to this activity" })
+          within(host).getByRole("button", { name: "邀请加入这个活动" })
         )
         await waitFor(() => expect(writeText).toHaveBeenCalledTimes(2))
         expect(writeText).toHaveBeenLastCalledWith(
@@ -3830,7 +3826,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
 
       fireEvent.click(
         within(slotHost("test-app-1")).getByRole("button", {
-          name: "Invite to this activity",
+          name: "邀请加入这个活动",
         })
       )
       await waitFor(() => expect(writeText).toHaveBeenCalledTimes(1))
@@ -3879,7 +3875,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       )
       fireEvent.click(
         within(slotHost("test-app-1")).getByRole("button", {
-          name: "Invite to this activity",
+          name: "邀请加入这个活动",
         })
       )
       await waitFor(() => expect(writeText).toHaveBeenCalledTimes(2))
@@ -3932,7 +3928,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         "true"
       )
       expect(
-        screen.getByPlaceholderText("Message the room or @ an Agent…")
+        screen.getByPlaceholderText("给房间发消息，或 @ 一个 Agent…")
       ).toBeInTheDocument()
 
       // One launch means one iframe and one MessagePort.
@@ -3966,7 +3962,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       )
       expect(screen.getByTestId("room-app-host")).toBe(host)
       expect(
-        screen.getByPlaceholderText("Message the room or @ an Agent…")
+        screen.getByPlaceholderText("给房间发消息，或 @ 一个 Agent…")
       ).toBeInTheDocument()
     })
 
@@ -4065,14 +4061,12 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       openAppInLauncher(screen, "test-app-1")
       const host = slotHost("test-app-1")
 
-      fireEvent.click(within(host).getByRole("button", { name: "Fullscreen" }))
+      fireEvent.click(within(host).getByRole("button", { name: "全屏" }))
       expect(host).toHaveAttribute("data-layout", "fullscreen")
       expect(audioSink("peer-bob")).toBe(sink)
       expect(sink.srcObject).toBe(remoteAudioStream)
 
-      fireEvent.click(
-        within(host).getByRole("button", { name: "Exit fullscreen" })
-      )
+      fireEvent.click(within(host).getByRole("button", { name: "退出全屏" }))
       expect(host).toHaveAttribute("data-layout", "stage")
       expect(audioSink("peer-bob")).toBe(sink)
       expect(sink.muted).toBe(false)
@@ -4106,7 +4100,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         .getByTestId("interaction-chat")
         .closest(".room-chat-panel")
       const composer = screen.getByPlaceholderText(
-        "Message the room or @ an Agent…"
+        "给房间发消息，或 @ 一个 Agent…"
       )
       const stage = screen.getByTestId("room-stage")
       const roomShell = screen.getByRole("main")
@@ -4118,17 +4112,17 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       expect(composer).toBeVisible()
       expect(stage).toHaveStyle({ width: "75%" })
       expect(
-        within(host).getByRole("button", { name: "Fullscreen" })
+        within(host).getByRole("button", { name: "全屏" })
       ).toHaveAttribute("aria-pressed", "false")
 
-      fireEvent.click(within(host).getByRole("button", { name: "Fullscreen" }))
+      fireEvent.click(within(host).getByRole("button", { name: "全屏" }))
 
       expect(host).toHaveAttribute("data-layout", "fullscreen")
       expect(screen.getByTestId("room-app-host")).toBe(host)
       expect(roomShell).toHaveAttribute("data-room-app-focus", "true")
       expect(host).toHaveClass("room-app-host--fullscreen")
       expect(
-        within(host).getByRole("button", { name: "Exit fullscreen" })
+        within(host).getByRole("button", { name: "退出全屏" })
       ).toHaveAttribute("aria-pressed", "true")
       expect(roomHeader).not.toBeVisible()
       expect(roomHeader).toHaveAttribute("aria-hidden", "true")
@@ -4145,9 +4139,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       expect(channels).toHaveLength(1)
       expect(port.close).not.toHaveBeenCalled()
 
-      fireEvent.click(
-        within(host).getByRole("button", { name: "Exit fullscreen" })
-      )
+      fireEvent.click(within(host).getByRole("button", { name: "退出全屏" }))
 
       expect(host).toHaveAttribute("data-layout", "stage")
       expect(screen.getByTestId("room-app-host")).toBe(host)
@@ -4173,7 +4165,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       const stage = screen.getByTestId("room-stage")
       expect(stage).toHaveStyle({ width: "75%" })
 
-      fireEvent.click(within(host).getByRole("button", { name: "Fullscreen" }))
+      fireEvent.click(within(host).getByRole("button", { name: "全屏" }))
 
       // Focus mode must be a Room layout state: the Stage drops the split width
       // and owns the full content region instead of a fixed descendant trying
@@ -4186,9 +4178,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       expect(stage.contains(host)).toBe(true)
       expect(screen.getByTestId("room-app-host")).toBe(host)
 
-      fireEvent.click(
-        within(host).getByRole("button", { name: "Exit fullscreen" })
-      )
+      fireEvent.click(within(host).getByRole("button", { name: "退出全屏" }))
 
       // The exact normal split is restored, not a recomputed default.
       expect(stage).toHaveStyle({ width: "75%" })
@@ -4296,7 +4286,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         screen.queryByTestId("room-mic-control-fullscreen")
       ).not.toBeInTheDocument()
 
-      fireEvent.click(within(host).getByRole("button", { name: "Fullscreen" }))
+      fireEvent.click(within(host).getByRole("button", { name: "全屏" }))
 
       // Focus mode hides the ordinary header on purpose, so the Room-owned
       // safety control must still be reachable without closing the App.
@@ -4306,13 +4296,11 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       )
       expect(fullscreenControl).toBeVisible()
       expect(fullscreenControl).toBeEnabled()
-      expect(fullscreenControl).toHaveTextContent("Mic")
+      expect(fullscreenControl).toHaveTextContent("麦克风")
       fireEvent.click(fullscreenControl)
       expect(toggleMicrophone).toHaveBeenCalledTimes(1)
 
-      fireEvent.click(
-        within(host).getByRole("button", { name: "Exit fullscreen" })
-      )
+      fireEvent.click(within(host).getByRole("button", { name: "退出全屏" }))
       expect(
         screen.queryByTestId("room-mic-control-fullscreen")
       ).not.toBeInTheDocument()
@@ -4326,19 +4314,19 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       loadAppIframe(iframe)
       const host = slotHost("test-app-1")
 
-      fireEvent.click(within(host).getByRole("button", { name: "Fullscreen" }))
+      fireEvent.click(within(host).getByRole("button", { name: "全屏" }))
       fireEvent.keyDown(window, { key: "Escape" })
       expect(host).toHaveAttribute("data-layout", "stage")
 
-      fireEvent.click(within(host).getByRole("button", { name: "Fullscreen" }))
-      fireEvent.click(within(host).getByRole("button", { name: "Close" }))
+      fireEvent.click(within(host).getByRole("button", { name: "全屏" }))
+      fireEvent.click(within(host).getByRole("button", { name: "关闭" }))
       expect(host).toHaveAttribute("data-layout", "stage")
       expect(slotHidden("test-app-1")).toBe(true)
       expect(
         screen.getByTestId("interaction-chat").closest(".room-chat-panel")
       ).toBeVisible()
       expect(
-        screen.getByPlaceholderText("Message the room or @ an Agent…")
+        screen.getByPlaceholderText("给房间发消息，或 @ 一个 Agent…")
       ).toBeVisible()
       expect(slotIframe("test-app-1")).toBe(iframe)
       expect(channels).toHaveLength(1)
@@ -4357,15 +4345,13 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
 
       const hiddenAppAHost = slotHost("test-app-1")
       const inactiveFullscreenButton = hiddenAppAHost.querySelector(
-        'button[aria-label="Fullscreen"]'
+        'button[aria-label="全屏"]'
       ) as HTMLButtonElement
       fireEvent.click(inactiveFullscreenButton)
       expect(hiddenAppAHost).toHaveAttribute("data-layout", "stage")
 
       const appBHost = slotHost("test-app-2")
-      fireEvent.click(
-        within(appBHost).getByRole("button", { name: "Fullscreen" })
-      )
+      fireEvent.click(within(appBHost).getByRole("button", { name: "全屏" }))
       expect(appBHost).toHaveAttribute("data-layout", "fullscreen")
 
       openAppInLauncher(screen, "test-app-1")
@@ -4380,7 +4366,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       const iframe = slotIframe("test-app-1")
       loadAppIframe(iframe)
       const host = slotHost("test-app-1")
-      fireEvent.click(within(host).getByRole("button", { name: "Fullscreen" }))
+      fireEvent.click(within(host).getByRole("button", { name: "全屏" }))
       const port = channels[0].port1
 
       mockUseSfuChatRoom.mockReturnValue({
@@ -4411,7 +4397,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         screen.getByTestId("interaction-chat").closest(".room-chat-panel")
       ).not.toBeVisible()
       expect(
-        screen.getByPlaceholderText("Message the room or @ an Agent…")
+        screen.getByPlaceholderText("给房间发消息，或 @ 一个 Agent…")
       ).not.toBeVisible()
       expect(slotIframe("test-app-1")).toBe(iframe)
       expect(channels[0].port1).toBe(port)
@@ -4452,7 +4438,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       const iframe = slotIframe("test-app-1")
       loadAppIframe(iframe)
       const host = slotHost("test-app-1")
-      fireEvent.click(within(host).getByRole("button", { name: "Fullscreen" }))
+      fireEvent.click(within(host).getByRole("button", { name: "全屏" }))
 
       act(() => {
         channels[0].port1.emit({
@@ -4478,7 +4464,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       expect(channels).toHaveLength(1)
 
       fireEvent.click(
-        within(slotHost("test-app-2")).getByRole("button", { name: "Close" })
+        within(slotHost("test-app-2")).getByRole("button", { name: "关闭" })
       )
 
       // The Stage returns to participants; the session stays resident.
@@ -5576,7 +5562,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         expect(generatedHost()).toHaveAttribute("data-layout", "stage")
 
         fireEvent.click(
-          within(generatedSlot()).getByRole("button", { name: "Fullscreen" })
+          within(generatedSlot()).getByRole("button", { name: "全屏" })
         )
 
         // Room-level focus mode, identical to a fullscreen curated App.
@@ -5601,7 +5587,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         // Exit fullscreen restores the ordinary split with the same host.
         fireEvent.click(
           within(generatedSlot()).getByRole("button", {
-            name: "Exit fullscreen",
+            name: "退出全屏",
           })
         )
         expect(roomShell).not.toHaveAttribute("data-room-app-focus")
@@ -5619,7 +5605,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         const roomShell = document.querySelector(".room-shell")!
 
         fireEvent.click(
-          within(generatedSlot()).getByRole("button", { name: "Fullscreen" })
+          within(generatedSlot()).getByRole("button", { name: "全屏" })
         )
         expect(roomShell).toHaveAttribute("data-room-app-focus", "true")
 
@@ -5635,7 +5621,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         await openGeneratedStage()
         const roomShell = document.querySelector(".room-shell")!
         fireEvent.click(
-          within(generatedSlot()).getByRole("button", { name: "Fullscreen" })
+          within(generatedSlot()).getByRole("button", { name: "全屏" })
         )
         expect(roomShell).toHaveAttribute("data-room-app-focus", "true")
 
@@ -5654,12 +5640,12 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         await openGeneratedStage()
         const roomShell = document.querySelector(".room-shell")!
         fireEvent.click(
-          within(generatedSlot()).getByRole("button", { name: "Fullscreen" })
+          within(generatedSlot()).getByRole("button", { name: "全屏" })
         )
         expect(roomShell).toHaveAttribute("data-room-app-focus", "true")
 
         fireEvent.click(
-          within(generatedSlot()).getByRole("button", { name: "Close" })
+          within(generatedSlot()).getByRole("button", { name: "关闭" })
         )
 
         expect(roomShell).not.toHaveAttribute("data-room-app-focus")
@@ -5938,7 +5924,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         const otherSlot = () =>
           screen.getByTestId(`generated-room-app-slot-${otherAppId}`)
         fireEvent.click(
-          within(otherSlot()).getByRole("button", { name: "Fullscreen" })
+          within(otherSlot()).getByRole("button", { name: "全屏" })
         )
         const roomShell = document.querySelector(".room-shell")!
         expect(roomShell).toHaveAttribute("data-room-app-focus", "true")
@@ -6420,10 +6406,8 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       const inviteView = render(
         <RoomContent roomName="test-room" nickName="Alice" roomType="audio" />
       )
-      fireEvent.click(screen.getByRole("button", { name: "Invite Agent" }))
-      fireEvent.click(
-        screen.getByRole("button", { name: "Copy invite prompt" })
-      )
+      fireEvent.click(screen.getByRole("button", { name: "邀请 Agent" }))
+      fireEvent.click(screen.getByRole("button", { name: "复制邀请提示词" }))
       await waitFor(() =>
         expect(trackedEvent("AgentInviteCopied")).toEqual({
           surface: "room",
@@ -6717,10 +6701,8 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     // Row 2: exactly the three feature actions. No plumbing labels.
     const features = within(screen.getByTestId("room-header-features"))
     expect(features.getByRole("button", { name: "复制链接" })).toBeTruthy()
-    expect(features.getByRole("button", { name: "Invite Agent" })).toBeTruthy()
-    expect(
-      features.getByRole("button", { name: "Live Transcript" })
-    ).toBeTruthy()
+    expect(features.getByRole("button", { name: "邀请 Agent" })).toBeTruthy()
+    expect(features.getByRole("button", { name: "实时转录" })).toBeTruthy()
     expect(
       screen.queryByText("No transcription Runtime connected")
     ).not.toBeInTheDocument()
@@ -6749,10 +6731,8 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       <RoomContent roomName="test-room" nickName="Alice" roomType="audio" />
     )
 
-    fireEvent.click(screen.getByRole("button", { name: "Live Transcript" }))
-    expect(
-      screen.getByRole("dialog", { name: "Live Transcript" })
-    ).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "实时转录" }))
+    expect(screen.getByRole("dialog", { name: "实时转录" })).toBeInTheDocument()
     expect(
       screen.getByText(
         "No Runtime Host is connected to this Room. Join an Agent Runtime to enable transcription."
@@ -6832,7 +6812,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
 
     // Opening the popover and viewing readiness emits nothing.
-    fireEvent.click(screen.getByRole("button", { name: "Live Transcript" }))
+    fireEvent.click(screen.getByRole("button", { name: "实时转录" }))
     expect(trackAnalyticsEvent).not.toHaveBeenCalledWith(
       "LiveTranscriptStarted",
       expect.anything()
@@ -7140,7 +7120,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       // returns to the Room surface without destroying the resident App.
       fireEvent.click(
         within(screen.getByTestId("room-app-host")).getByRole("button", {
-          name: "Close",
+          name: "关闭",
         })
       )
       expect(

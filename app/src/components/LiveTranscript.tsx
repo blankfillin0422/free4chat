@@ -127,38 +127,32 @@ export function LiveTranscriptControl({
   const active = liveTranscript.active
 
   return (
-    <div
-      ref={containerRef}
-      className="relative"
-      aria-label="Live Transcript controls"
-    >
+    <div ref={containerRef} className="relative" aria-label="实时转录控件">
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
         aria-expanded={open}
-        aria-label="Live Transcript"
+        aria-label="实时转录"
         className={
           active
             ? "flex items-center gap-1 rounded-md border border-emerald-700/60 bg-emerald-900/30 px-3 py-1 text-xs text-emerald-200 hover:bg-emerald-800/50"
             : "rounded-md border border-gray-700 bg-gray-800 px-3 py-1 text-xs text-gray-300 hover:bg-gray-700"
         }
       >
-        {active ? "● Live Transcript" : "Live Transcript"}
+        {active ? "● 实时转录" : "实时转录"}
       </button>
 
       {open && (
         <div
           role="dialog"
-          aria-label="Live Transcript"
+          aria-label="实时转录"
           className="room-feature-popover absolute right-0 top-full z-20 mt-1 max-h-[65dvh] w-72 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-md border border-gray-700 bg-gray-800 p-3 text-xs text-gray-200 shadow-lg"
         >
           {active ? (
             <>
-              <p className="font-medium text-emerald-200">
-                Live Transcript is on
-              </p>
+              <p className="font-medium text-emerald-200">实时转录已开启</p>
               <p className="mt-1 text-gray-400">
-                Using{" "}
+                正在使用{" "}
                 {runtimeHostName(
                   liveTranscript.producerRuntimeHostId,
                   participants
@@ -168,53 +162,46 @@ export function LiveTranscriptControl({
                 type="button"
                 onClick={onStop}
                 className="mt-2 rounded-md border border-rose-700/60 bg-rose-900/30 px-3 py-1 text-xs text-rose-200 hover:bg-rose-800/50"
-                title="Stop Live Transcript for everyone in this room"
+                title="为房间里的所有人停止实时转录"
               >
-                Stop
+                停止
               </button>
             </>
           ) : unavailable ? (
             <>
-              <p className="font-medium text-gray-100">Live Transcript</p>
-              <p className="mt-1 text-gray-400">
-                Turn room audio into shared text.
-              </p>
+              <p className="font-medium text-gray-100">实时转录</p>
+              <p className="mt-1 text-gray-400">把房间语音转成共享文字。</p>
               {connectedRuntimeHostIds.size === 0 ? (
                 <p className="mt-1 text-gray-400">
-                  No Runtime Host is connected to this Room. Join an Agent
-                  Runtime to enable transcription.
+                  没有 Runtime Host 连接到这个房间。加入一个 Agent Runtime
+                  即可开启转录。
                 </p>
               ) : (
                 <p className="mt-1 text-gray-400">
-                  No connected Runtime Host in this Room has transcription
-                  ready. Configure STT credentials on a Runtime, then reconnect
-                  or refresh readiness.
+                  这个房间里没有已连接的 Runtime Host 准备好转录。请先在一个
+                  Runtime 上配置语音转文字凭证，然后重新连接或刷新就绪状态。
                 </p>
               )}
             </>
           ) : (
             <>
-              <p className="font-medium text-gray-100">Live Transcript</p>
+              <p className="font-medium text-gray-100">实时转录</p>
               {authorizedHosts.length === 0 ? (
-                <p className="mt-1 text-gray-400">
-                  Transcription is unavailable in this room right now.
-                </p>
+                <p className="mt-1 text-gray-400">这个房间现在无法转录。</p>
               ) : authorizedHosts.length === 1 ? (
                 <>
-                  <p className="mt-1 text-emerald-200">Ready to start.</p>
+                  <p className="mt-1 text-emerald-200">可以开始。</p>
                   <button
                     type="button"
                     onClick={() => onStart(authorizedHosts[0][0])}
                     className="mt-2 rounded-md border border-emerald-700/60 bg-emerald-900/30 px-3 py-1 text-emerald-200 hover:bg-emerald-800/50"
                   >
-                    Start
+                    开始
                   </button>
                 </>
               ) : (
                 <>
-                  <p className="mt-1 text-gray-400">
-                    Choose a transcription Runtime
-                  </p>
+                  <p className="mt-1 text-gray-400">选择一个转录 Runtime</p>
                   <div className="mt-1.5 flex flex-col gap-1">
                     {authorizedHosts.map(([runtimeHostId]) => (
                       <label
@@ -240,7 +227,7 @@ export function LiveTranscriptControl({
                     onClick={() => onStart(selectedHostId)}
                     className="mt-2 rounded-md border border-emerald-700/60 bg-emerald-900/30 px-3 py-1 text-emerald-200 hover:bg-emerald-800/50"
                   >
-                    Start
+                    开始
                   </button>
                 </>
               )}
@@ -305,12 +292,10 @@ export function LiveTranscriptSegments({
   return (
     <section
       className="mx-4 mt-1 flex flex-none flex-col rounded border border-emerald-700/40 bg-emerald-950/20 px-3 py-1.5"
-      aria-label="Live Transcript"
+      aria-label="实时转录"
     >
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-xs font-medium text-emerald-100">
-          Live Transcript
-        </h2>
+        <h2 className="text-xs font-medium text-emerald-100">实时转录</h2>
         <button
           type="button"
           aria-expanded={expanded}
@@ -324,7 +309,7 @@ export function LiveTranscriptSegments({
           }}
           className="shrink-0 rounded border border-emerald-700/50 px-2 py-0.5 text-xs text-emerald-200 hover:bg-emerald-900/40"
         >
-          {expanded ? "Collapse" : "Expand"}
+          {expanded ? "收起" : "展开"}
         </button>
       </div>
       <ol
@@ -369,7 +354,7 @@ export function LiveTranscriptSegments({
           onClick={jumpToLatest}
           className="mt-1 self-end rounded border border-emerald-700/50 px-2 py-0.5 text-xs text-emerald-200 hover:bg-emerald-900/40"
         >
-          New transcript · Jump to latest
+          有新转录 · 跳到最新
         </button>
       )}
     </section>

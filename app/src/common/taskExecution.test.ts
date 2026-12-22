@@ -72,9 +72,9 @@ describe("Task execution projection shape (#421)", () => {
 describe("Task execution labels (#421)", () => {
   it("presents a Task waiting for an execution lane as Queued, not hung", () => {
     const label = taskExecutionLabel({ phase: "queued", queuedCount: 2 })
-    expect(label.label).toBe("Queued")
-    expect(label.detail).toContain("waiting for an execution lane")
-    expect(label.detail).toContain("2 queued")
+    expect(label.label).toBe("排队中")
+    expect(label.detail).toContain("等待执行通道")
+    expect(label.detail).toContain("2 条排队")
   })
 
   it("keeps running-with-queued a single truthful state", () => {
@@ -84,14 +84,14 @@ describe("Task execution labels (#421)", () => {
         phase: "running",
         queuedCount: 1,
       })
-    ).toEqual({ label: "Running", detail: "1 queued" })
+    ).toEqual({ label: "运行中", detail: "1 条排队" })
     expect(
       taskExecutionLabel({
         currentTurnSequence: 9,
         phase: "interrupting",
         queuedCount: 3,
       })
-    ).toEqual({ label: "Interrupting", detail: "3 queued" })
+    ).toEqual({ label: "打断中", detail: "3 条排队" })
     // A later failed queued instruction cannot hide the exact turn already
     // running; recovery availability describes what happens after it settles.
     expect(
@@ -101,7 +101,7 @@ describe("Task execution labels (#421)", () => {
         queuedCount: 2,
         availability: "needs_attention",
       })
-    ).toEqual({ label: "Running", detail: "2 queued" })
+    ).toEqual({ label: "运行中", detail: "2 条排队" })
   })
 
   it("still prefers a lost session over every other presentation", () => {
@@ -111,13 +111,13 @@ describe("Task execution labels (#421)", () => {
         queuedCount: 1,
         availability: "session_lost",
       })
-    ).toEqual({ label: "Session lost" })
+    ).toEqual({ label: "会话已断开" })
   })
 
   it("does not label bounded retries as lane contention", () => {
     expect(taskExecutionLabel({ phase: "retrying", queuedCount: 1 })).toEqual({
-      label: "Retrying",
-      detail: "1 retained instruction",
+      label: "重试中",
+      detail: "1 条保留指令",
     })
   })
 
@@ -129,8 +129,8 @@ describe("Task execution labels (#421)", () => {
         availability: "control_unavailable",
       })
     ).toEqual({
-      label: "Needs attention",
-      detail: "Recent instructions may not have reached the Agent",
+      label: "需要注意",
+      detail: "最近的指令可能未送达 Agent",
     })
     expect(
       taskExecutionLabel({
@@ -139,19 +139,19 @@ describe("Task execution labels (#421)", () => {
         availability: "needs_attention",
       })
     ).toEqual({
-      label: "Needs attention",
-      detail: "Recent instructions may not have reached the Agent",
+      label: "需要注意",
+      detail: "最近的指令可能未送达 Agent",
     })
   })
 
   it("keeps the legacy depth-only projection rendering as before", () => {
     expect(taskExecutionLabel({ queuedCount: 2 })).toEqual({
-      label: "Queued",
-      detail: "2 queued",
+      label: "排队中",
+      detail: "2 条排队",
     })
     expect(
       taskExecutionLabel({ queuedCount: 0, lastOutcome: "interrupted" })
-    ).toEqual({ label: "Interrupted" })
+    ).toEqual({ label: "已打断" })
     expect(taskExecutionLabel({ queuedCount: 0 })).toEqual({ label: "" })
   })
 })

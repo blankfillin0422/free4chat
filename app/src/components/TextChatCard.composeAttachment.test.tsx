@@ -47,7 +47,7 @@ function renderCard(
     />
   )
   const composer = screen.getByLabelText(
-    "Message the room or @ an Agent"
+    "给房间发消息，或 @ 一个 Agent"
   ) as HTMLTextAreaElement
   const fileInput = view.container.querySelector(
     'input[type="file"]'
@@ -75,7 +75,7 @@ function pickFile(fileInput: HTMLInputElement, file: File) {
  * the following text half settle inside React's update scope. */
 async function pressSend() {
   await act(async () => {
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
   })
 }
 
@@ -183,7 +183,7 @@ describe("Room composer: compose-first attachments (#363 A1)", () => {
     const { fileInput, onSendFile } = renderCard()
 
     pickFile(fileInput, fileFixture())
-    fireEvent.click(screen.getByLabelText("Remove attachment"))
+    fireEvent.click(screen.getByLabelText("移除附件"))
 
     expect(screen.queryByTestId("composer-attachment")).toBeNull()
     expect(onSendFile).not.toHaveBeenCalled()
@@ -193,7 +193,7 @@ describe("Room composer: compose-first attachments (#363 A1)", () => {
     const { composer, onSendText, onSendFile } = renderCard()
 
     typeMessage(composer, "hello room")
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     expect(onSendText).toHaveBeenCalledWith("hello room", [])
     expect(onSendFile).not.toHaveBeenCalled()
@@ -206,7 +206,7 @@ describe("Room composer: compose-first attachments (#363 A1)", () => {
 
     pickFile(fileInput, file)
     // An attachment alone is a complete submission: Send is enabled.
-    expect(screen.getByLabelText("Send message")).toBeEnabled()
+    expect(screen.getByLabelText("发送消息")).toBeEnabled()
     await pressSend()
 
     expect(onSendFile).toHaveBeenCalledWith(file)
@@ -270,8 +270,8 @@ describe("Room composer: compose-first attachments (#363 A1)", () => {
     expect(onSendText).not.toHaveBeenCalled()
 
     // Both retry and remove stay available.
-    expect(screen.getByLabelText("Send message")).toBeEnabled()
-    fireEvent.click(screen.getByLabelText("Remove attachment"))
+    expect(screen.getByLabelText("发送消息")).toBeEnabled()
+    fireEvent.click(screen.getByLabelText("移除附件"))
     expect(screen.queryByTestId("composer-attachment")).toBeNull()
   })
 
@@ -313,12 +313,12 @@ describe("Room composer: compose-first attachments (#363 A1)", () => {
     const { fileInput } = renderCard({ onSendFile })
 
     pickFile(fileInput, fileFixture())
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     await waitFor(() => expect(onSendFile).toHaveBeenCalledTimes(1))
     expect(screen.getByTestId("composer-attachment")).toBeInTheDocument()
     // A second Send cannot duplicate the submission.
-    expect(screen.getByLabelText("Send message")).toBeDisabled()
+    expect(screen.getByLabelText("发送消息")).toBeDisabled()
 
     await act(async () => {
       release?.()
@@ -334,8 +334,8 @@ describe("Active Task composer attachments (#363 A2)", () => {
     })
 
     // The ordinary Room "+" menu stays hidden inside a Task composer.
-    expect(screen.queryByLabelText("More actions")).not.toBeInTheDocument()
-    const attach = screen.getByLabelText("Attach a file to this task")
+    expect(screen.queryByLabelText("更多操作")).not.toBeInTheDocument()
+    const attach = screen.getByLabelText("给这个任务附加文件")
     const clickSpy = vi.spyOn(fileInput, "click")
     fireEvent.click(attach)
 
@@ -405,7 +405,7 @@ describe("Active Task composer attachments (#363 A2)", () => {
   it("keeps the Task draft when the task correlation fails closed", async () => {
     const onSendTaskFile = vi
       .fn()
-      .mockRejectedValue(new Error("This task is no longer active"))
+      .mockRejectedValue(new Error("这个任务已不再活跃"))
     const { composer, fileInput, onSendText } = renderCard({
       taskRequestId: "task-42",
       onSendTaskFile,
@@ -415,9 +415,7 @@ describe("Active Task composer attachments (#363 A2)", () => {
     pickFile(fileInput, fileFixture())
     await pressSend()
 
-    expect(screen.getByRole("alert")).toHaveTextContent(
-      "This task is no longer active"
-    )
+    expect(screen.getByRole("alert")).toHaveTextContent("这个任务已不再活跃")
     expect(screen.getByTestId("composer-attachment")).toBeInTheDocument()
     expect(composer.value).toBe("still relevant?")
     // Never silently downgraded to an ordinary Room send.
@@ -432,7 +430,7 @@ describe("Active Task composer attachments (#363 A2)", () => {
 
     // No Task attachment affordance exists without the task-correlated path.
     expect(
-      screen.queryByLabelText("Attach a file to this task")
+      screen.queryByLabelText("给这个任务附加文件")
     ).not.toBeInTheDocument()
 
     pickFile(fileInput, fileFixture())

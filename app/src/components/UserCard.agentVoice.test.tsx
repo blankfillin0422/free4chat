@@ -21,13 +21,11 @@ describe("UserCard Agent Voice", () => {
     const { getByTestId, rerender } = render(
       <UserCard {...card({ activity: "working" })} />
     )
-    expect(getByTestId("agent-activity")).toHaveTextContent("Working…")
+    expect(getByTestId("agent-activity")).toHaveTextContent("进行中…")
     rerender(<UserCard {...card({ activity: "waiting_approval" })} />)
-    expect(getByTestId("agent-activity")).toHaveTextContent(
-      "Waiting for approval"
-    )
+    expect(getByTestId("agent-activity")).toHaveTextContent("等待批准")
     rerender(<UserCard {...card({ activity: "queued" })} />)
-    expect(getByTestId("agent-activity")).toHaveTextContent("Queued")
+    expect(getByTestId("agent-activity")).toHaveTextContent("排队中")
   })
 
   it("shows an accessible per-Agent enable control", () => {

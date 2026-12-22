@@ -29,7 +29,7 @@ describe("Agent advertised capabilities (#234)", () => {
     )
     expect(getByTestId("compact-agent-controls")).toBeTruthy()
     expect(getByRole("button", { name: "Enable voice for Pi" })).toBeTruthy()
-    expect(getByRole("button", { name: "Start task with Pi" })).toBeTruthy()
+    expect(getByRole("button", { name: "与 Pi 开始任务" })).toBeTruthy()
     expect(
       getByTestId("compact-agent-controls").closest(
         ".participant-card-shell--compact"

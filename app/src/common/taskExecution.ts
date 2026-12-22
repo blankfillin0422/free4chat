@@ -86,9 +86,9 @@ export function isTaskControlNotice(
 export function taskControlNoticeMessage(notice: TaskControlNotice): string {
   switch (notice) {
     case "instruction_queued_turn_finished":
-      return "Current turn already finished; instruction sent."
+      return "当前轮次已结束，指令已发送。"
     case "interrupt_turn_finished":
-      return "This turn has already finished."
+      return "本轮次已经结束。"
   }
 }
 
@@ -116,53 +116,47 @@ export function taskExecutionLabel(projection: {
   availability?: TaskExecutionAvailability
 }): { label: string; detail?: string } {
   const queuedDetail = (queued: number): string =>
-    queued === 1 ? "1 queued" : `${queued} queued`
+    queued === 1 ? "1 条排队" : `${queued} 条排队`
   if (projection.currentTurnSequence !== undefined) {
-    const label =
-      projection.phase === "interrupting" ? "Interrupting" : "Running"
+    const label = projection.phase === "interrupting" ? "打断中" : "运行中"
     const queued = projection.queuedCount
     return {
       label,
       ...(queued > 0 ? { detail: queuedDetail(queued) } : {}),
     }
   }
-  if (projection.availability === "session_lost")
-    return { label: "Session lost" }
+  if (projection.availability === "session_lost") return { label: "会话已断开" }
   if (projection.availability === "control_unavailable")
     return {
-      label: "Needs attention",
-      detail: "Recent instructions may not have reached the Agent",
+      label: "需要注意",
+      detail: "最近的指令可能未送达 Agent",
     }
   if (projection.availability === "needs_attention")
     return {
-      label: "Needs attention",
-      detail: "Recent instructions may not have reached the Agent",
+      label: "需要注意",
+      detail: "最近的指令可能未送达 Agent",
     }
   // #421: an explicit QUEUED phase means accepted work is waiting for an
   // execution lane (bounded cross-session concurrency, or a serial provider).
   // It is presented as waiting for capacity, never as a failed or silent Task.
   if (projection.phase === "queued") {
     return {
-      label: "Queued",
+      label: "排队中",
       detail:
         projection.queuedCount > 0
-          ? `waiting for an execution lane · ${queuedDetail(
-              projection.queuedCount
-            )}`
-          : "waiting for an execution lane",
+          ? `等待执行通道 · ${queuedDetail(projection.queuedCount)}`
+          : "等待执行通道",
     }
   }
   if (projection.phase === "retrying") {
     return {
-      label: "Retrying",
-      detail: `${projection.queuedCount} retained instruction${
-        projection.queuedCount === 1 ? "" : "s"
-      }`,
+      label: "重试中",
+      detail: `${projection.queuedCount} 条保留指令`,
     }
   }
   if (projection.queuedCount > 0) {
-    return { label: "Queued", detail: queuedDetail(projection.queuedCount) }
+    return { label: "排队中", detail: queuedDetail(projection.queuedCount) }
   }
-  if (projection.lastOutcome === "interrupted") return { label: "Interrupted" }
+  if (projection.lastOutcome === "interrupted") return { label: "已打断" }
   return { label: "" }
 }

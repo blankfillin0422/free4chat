@@ -40,7 +40,7 @@ function renderCard(
     />
   )
   const composer = screen.getByLabelText(
-    "Message the room or @ an Agent"
+    "给房间发消息，或 @ 一个 Agent"
   ) as HTMLTextAreaElement
   return { view, onSendText, onSendFile, onSendAction, composer }
 }
@@ -125,7 +125,7 @@ describe("composer keyboard semantics", () => {
     fireEvent.keyDown(composer, { key: "Enter" })
     expect(onSendText).not.toHaveBeenCalled()
 
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
     expect(onSendText).toHaveBeenCalledWith("from mobile", [])
   })
 
@@ -158,7 +158,7 @@ describe("composer keyboard semantics", () => {
     typeMessage(composer, "continue the task")
     fireEvent.keyDown(composer, { key: "Enter" })
     expect(onSendText).toHaveBeenCalledWith("continue the task", [], "task-123")
-    expect(screen.queryByLabelText("More actions")).not.toBeInTheDocument()
+    expect(screen.queryByLabelText("更多操作")).not.toBeInTheDocument()
   })
 
   it("scrolls only the timeline container when messages change", () => {
@@ -278,9 +278,10 @@ describe("composer keyboard semantics", () => {
       ],
     })
 
-    expect(
-      screen.getByRole("link", { name: /Open Whiteboard/ })
-    ).toHaveAttribute("href", "https://excalidraw.com/#room=old,key")
+    expect(screen.getByRole("link", { name: /打开白板/ })).toHaveAttribute(
+      "href",
+      "https://excalidraw.com/#room=old,key"
+    )
     expect(screen.getByRole("link", { name: /skribbl\.io/ })).toHaveAttribute(
       "href",
       "https://skribbl.io"
@@ -365,13 +366,13 @@ describe("markdown rendering", () => {
 
     expect(screen.getByText("ts")).toBeInTheDocument()
     const pre = screen
-      .getByRole("button", { name: "Copy code" })
+      .getByRole("button", { name: "复制代码" })
       .closest("div")?.parentElement
     expect(pre?.querySelector("code")?.textContent).toBe("const foo = 1")
 
-    fireEvent.click(screen.getByRole("button", { name: "Copy code" }))
+    fireEvent.click(screen.getByRole("button", { name: "复制代码" }))
     await waitFor(() => expect(writeText).toHaveBeenCalledWith("const foo = 1"))
-    expect(await screen.findByText("Copied!")).toBeInTheDocument()
+    expect(await screen.findByText("已复制！")).toBeInTheDocument()
   })
 
   it("keeps plain-line text messages readable without Markdown noise", () => {
@@ -389,12 +390,14 @@ describe("secondary action menu", () => {
     // The legacy first-class pills are gone from the composer.
     expect(screen.queryByText("Draw")).not.toBeInTheDocument()
 
-    fireEvent.click(screen.getByLabelText("More actions"))
-    const menu = screen.getByText("Room actions").parentElement
+    fireEvent.click(screen.getByLabelText("更多操作"))
+    const menu = screen.getByText("房间操作").parentElement
     expect(menu).not.toBeNull()
     expect(within(menu!).getAllByRole("button")).toHaveLength(2)
-    expect(within(menu!).getByText("Attach file")).toBeInTheDocument()
-    expect(within(menu!).getByText("Poll")).toBeInTheDocument()
+    expect(within(menu!).getByText("附加文件")).toBeInTheDocument()
+    expect(
+      within(menu!).getByRole("button", { name: "📊 投票" })
+    ).toBeInTheDocument()
     expect(screen.queryByText("Whiteboard")).not.toBeInTheDocument()
     expect(screen.queryByText("Games")).not.toBeInTheDocument()
     expect(onSendAction).not.toHaveBeenCalled()
@@ -402,16 +405,16 @@ describe("secondary action menu", () => {
 
   it("opens the Poll creator from the + menu and still sends polls", () => {
     const { onSendAction } = renderCard()
-    fireEvent.click(screen.getByLabelText("More actions"))
-    fireEvent.click(screen.getByText("Poll"))
+    fireEvent.click(screen.getByLabelText("更多操作"))
+    fireEvent.click(screen.getByRole("button", { name: "📊 投票" }))
 
-    fireEvent.change(screen.getByPlaceholderText("Question..."), {
+    fireEvent.change(screen.getByPlaceholderText("问题…"), {
       target: { value: "Lunch?" },
     })
     const options = screen.getAllByPlaceholderText(/Option/)
     fireEvent.change(options[0], { target: { value: "A" } })
     fireEvent.change(options[1], { target: { value: "B" } })
-    fireEvent.click(screen.getByText("Send"))
+    fireEvent.click(screen.getByText("发送"))
 
     expect(onSendAction).toHaveBeenCalledWith(
       "poll",
@@ -425,13 +428,13 @@ describe("secondary action menu", () => {
       'input[type="file"]'
     ) as HTMLInputElement
     const clickSpy = vi.spyOn(fileInput, "click")
-    fireEvent.click(screen.getByLabelText("More actions"))
-    fireEvent.click(screen.getByText("Attach file"))
+    fireEvent.click(screen.getByLabelText("更多操作"))
+    fireEvent.click(screen.getByText("附加文件"))
     expect(clickSpy).toHaveBeenCalled()
 
     // The menu closes before the native picker opens — on mobile the bottom
     // sheet must not still cover the composer when the picker returns.
-    expect(screen.queryByText("Attach file")).not.toBeInTheDocument()
+    expect(screen.queryByText("附加文件")).not.toBeInTheDocument()
 
     // The DataChannel send flow itself is unchanged.
     expect(onSendFile).not.toHaveBeenCalled()

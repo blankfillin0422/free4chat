@@ -182,7 +182,7 @@ describe("Room composer attachment transfer (#363 A1)", () => {
     expect(sendFileMessage).not.toHaveBeenCalled()
     expect(screen.getByTestId("composer-attachment")).toBeInTheDocument()
 
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     await waitFor(() => expect(sendFileMessage).toHaveBeenCalledTimes(1))
     expect(sendFileMessage.mock.calls[0][0]).toBe(file)
@@ -213,7 +213,7 @@ describe("Room composer attachment transfer (#363 A1)", () => {
     const sendTextMessage = vi.fn()
     const { container } = renderRoom({ sendFileMessage, sendTextMessage })
     const composer = screen.getByLabelText(
-      "Message the room or @ an Agent"
+      "给房间发消息，或 @ 一个 Agent"
     ) as HTMLTextAreaElement
     const setter = Object.getOwnPropertyDescriptor(
       HTMLTextAreaElement.prototype,
@@ -223,7 +223,7 @@ describe("Room composer attachment transfer (#363 A1)", () => {
     composer.dispatchEvent(new Event("input", { bubbles: true }))
 
     pickFile(container, fileFixture("screenshot.png", "image/png"))
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     await waitFor(() => expect(sendFileMessage).toHaveBeenCalledTimes(1))
     // The file transfer has begun but the bounded copy is not published yet,
@@ -244,16 +244,14 @@ describe("Room composer attachment transfer (#363 A1)", () => {
   it("keeps a truthful draft when the bounded Agent-readable copy fails", async () => {
     const sendFileMessage = vi.fn(
       (_file: File, hooks?: { onReadiness?: (error?: unknown) => void }) => {
-        hooks?.onReadiness?.(
-          new Error("Couldn't publish the Agent-readable copy of this file")
-        )
+        hooks?.onReadiness?.(new Error("无法发布这个文件的 Agent 可读副本"))
         return Promise.resolve()
       }
     )
     const sendTextMessage = vi.fn()
     const { container } = renderRoom({ sendFileMessage, sendTextMessage })
     const composer = screen.getByLabelText(
-      "Message the room or @ an Agent"
+      "给房间发消息，或 @ 一个 Agent"
     ) as HTMLTextAreaElement
     const setter = Object.getOwnPropertyDescriptor(
       HTMLTextAreaElement.prototype,
@@ -263,10 +261,10 @@ describe("Room composer attachment transfer (#363 A1)", () => {
     composer.dispatchEvent(new Event("input", { bubbles: true }))
 
     pickFile(container, fileFixture("screenshot.png", "image/png"))
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     await waitFor(() =>
-      expect(screen.getByRole("alert")).toHaveTextContent("Agent-readable copy")
+      expect(screen.getByRole("alert")).toHaveTextContent("Agent 可读副本")
     )
     // The draft and its error stay visible, and no partial text-only
     // submission is released as if the Agent context were complete.
@@ -285,7 +283,7 @@ describe("Room composer attachment transfer (#363 A1)", () => {
     } as unknown as File
 
     pickFile(container, oversized)
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     await waitFor(() =>
       expect(screen.getByRole("alert")).toHaveTextContent("20 MB")
@@ -300,7 +298,7 @@ describe("Room composer attachment transfer (#363 A1)", () => {
       .mockRejectedValue(new Error("SFU file data channel is unavailable"))
     const { container } = renderRoom({ sendFileMessage })
     const composer = screen.getByLabelText(
-      "Message the room or @ an Agent"
+      "给房间发消息，或 @ 一个 Agent"
     ) as HTMLTextAreaElement
     const setter = Object.getOwnPropertyDescriptor(
       HTMLTextAreaElement.prototype,
@@ -310,7 +308,7 @@ describe("Room composer attachment transfer (#363 A1)", () => {
     composer.dispatchEvent(new Event("input", { bubbles: true }))
 
     pickFile(container, fileFixture())
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     await waitFor(() =>
       expect(screen.getByRole("alert")).toHaveTextContent(
@@ -338,7 +336,7 @@ describe("Active Task attachment path (#363 A2)", () => {
 
     fireEvent.click(screen.getByTestId("interaction-tab-task-T"))
     const composer = screen.getByLabelText(
-      "Message the room or @ an Agent"
+      "给房间发消息，或 @ 一个 Agent"
     ) as HTMLTextAreaElement
     const setter = Object.getOwnPropertyDescriptor(
       HTMLTextAreaElement.prototype,
@@ -350,7 +348,7 @@ describe("Active Task attachment path (#363 A2)", () => {
     pickFile(container, file)
     expect(sendTaskAttachment).not.toHaveBeenCalled()
 
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     await waitFor(() =>
       expect(sendTaskAttachment).toHaveBeenCalledWith(file, "T", false)
@@ -375,7 +373,7 @@ describe("Active Task attachment path (#363 A2)", () => {
 
     fireEvent.click(screen.getByTestId("interaction-tab-task-T"))
     pickFile(container, file)
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     // No text: the attachment is the whole submission and must wake the
     // participating Task Agent on its own.
@@ -390,7 +388,7 @@ describe("Active Task attachment path (#363 A2)", () => {
     const sendFileMessage = vi.fn()
     const sendTaskAttachment = vi
       .fn()
-      .mockRejectedValue(new Error("This task is no longer active"))
+      .mockRejectedValue(new Error("这个任务已不再活跃"))
     const sendTextMessage = vi.fn()
     const { container } = renderRoom({
       messages: [taskRequest("T", 1)],
@@ -401,12 +399,10 @@ describe("Active Task attachment path (#363 A2)", () => {
 
     fireEvent.click(screen.getByTestId("interaction-tab-task-T"))
     pickFile(container, fileFixture())
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     await waitFor(() =>
-      expect(screen.getByRole("alert")).toHaveTextContent(
-        "This task is no longer active"
-      )
+      expect(screen.getByRole("alert")).toHaveTextContent("这个任务已不再活跃")
     )
     expect(sendFileMessage).not.toHaveBeenCalled()
     expect(sendTextMessage).not.toHaveBeenCalled()
@@ -539,7 +535,7 @@ describe("Task composer large-paste brief wiring (#409)", () => {
 
     fireEvent.click(screen.getByTestId("interaction-tab-task-T"))
     const composer = screen.getByLabelText(
-      "Message the room or @ an Agent"
+      "给房间发消息，或 @ 一个 Agent"
     ) as HTMLTextAreaElement
     expect(PASTED_BRIEF.length).toBeGreaterThan(2000)
     expect(pasteText(composer, PASTED_BRIEF)).toBe(false)
@@ -548,7 +544,7 @@ describe("Task composer large-paste brief wiring (#409)", () => {
     expect(composer.value).toBe("")
     expect(screen.getByText("task-brief.md")).toBeInTheDocument()
 
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     // The generated brief reaches the SAME task-correlated upload the Human
     // Task attachment already uses, so the existing Room attachment
@@ -581,7 +577,7 @@ describe("Task composer large-paste brief wiring (#409)", () => {
 
     fireEvent.click(screen.getByTestId("interaction-tab-task-T"))
     const composer = screen.getByLabelText(
-      "Message the room or @ an Agent"
+      "给房间发消息，或 @ 一个 Agent"
     ) as HTMLTextAreaElement
     pasteText(composer, PASTED_BRIEF)
 
@@ -592,7 +588,7 @@ describe("Task composer large-paste brief wiring (#409)", () => {
     setter!.call(composer, "review only")
     composer.dispatchEvent(new Event("input", { bubbles: true }))
 
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     await waitFor(() => expect(sendTaskAttachment).toHaveBeenCalledTimes(1))
     expect(sendTaskAttachment.mock.calls[0][1]).toBe("T")
@@ -616,13 +612,13 @@ describe("Task composer large-paste brief wiring (#409)", () => {
 
     // No Task selected: the ordinary Room composer.
     const composer = screen.getByLabelText(
-      "Message the room or @ an Agent"
+      "给房间发消息，或 @ 一个 Agent"
     ) as HTMLTextAreaElement
     expect(pasteText(composer, PASTED_BRIEF)).toBe(true)
     expect(composer.value).toBe(PASTED_BRIEF)
     expect(screen.queryByTestId("composer-attachment")).toBeNull()
 
-    fireEvent.click(screen.getByLabelText("Send message"))
+    fireEvent.click(screen.getByLabelText("发送消息"))
 
     await waitFor(() =>
       // RoomContent always forwards the (absent) Task correlation as the

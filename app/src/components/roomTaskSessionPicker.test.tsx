@@ -89,7 +89,7 @@ function hookReturn(overrides: Record<string, unknown> = {}) {
   }
 }
 
-function openModal(name = "Start task with Pi") {
+function openModal(name = "与 Pi 开始任务") {
   fireEvent.click(screen.getByRole("button", { name }))
 }
 
@@ -343,7 +343,7 @@ describe("Start Task with an existing local session (#409)", () => {
 
     // Close and reopen: the picker must not replay the previous rows, and
     // Continue must ask the Runtime again.
-    fireEvent.click(screen.getByRole("button", { name: "Close" }))
+    fireEvent.click(screen.getByRole("button", { name: "关闭" }))
     expect(screen.queryByRole("dialog")).toBeNull()
     openModal()
     expect(screen.queryByTestId("task-session-list")).toBeNull()

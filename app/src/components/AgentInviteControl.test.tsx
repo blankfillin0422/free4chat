@@ -55,9 +55,9 @@ describe("AgentInviteControl (#236 follow-up)", () => {
     installClipboard(true)
     const onOpenChange = vi.fn()
     renderControl(false, onOpenChange)
-    fireEvent.click(screen.getByRole("button", { name: "Invite Agent" }))
+    fireEvent.click(screen.getByRole("button", { name: "邀请 Agent" }))
     expect(onOpenChange).toHaveBeenCalledWith(true)
-    expect(screen.queryByText("Invite an Agent")).not.toBeInTheDocument()
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
     expect(trackAnalyticsEvent).not.toHaveBeenCalledWith(
       "AgentInviteCopied",
       expect.anything()
@@ -67,19 +67,19 @@ describe("AgentInviteControl (#236 follow-up)", () => {
   it("shows the actual invite prompt read-only and the explicit copy action", () => {
     installClipboard(true)
     renderControl(true)
-    expect(screen.getByText("Invite an Agent")).toBeInTheDocument()
-    expect(screen.getByText(/Bring an Agent you're already using/)).toBeTruthy()
+    expect(
+      within(screen.getByRole("dialog")).getByText("邀请 Agent")
+    ).toBeInTheDocument()
+    expect(screen.getByText(/把你正在用的 Agent 带进这个房间。/)).toBeTruthy()
     expect(
       screen.getByText(
-        /The Agent will set up Free4Chat locally if needed and join this Room itself/
+        /Agent 会在需要时在本地完成 Free4Chat 的设置并自行加入这个房间。/
       )
     ).toBeTruthy()
     expect(promptPreview()).toBeTruthy()
-    expect(
-      screen.getByRole("button", { name: "Copy invite prompt" })
-    ).toBeTruthy()
+    expect(screen.getByRole("button", { name: "复制邀请提示词" })).toBeTruthy()
     // The header button never mutates into "Copied!".
-    expect(screen.getByRole("button", { name: "Invite Agent" })).toBeTruthy()
+    expect(screen.getByRole("button", { name: "邀请 Agent" })).toBeTruthy()
   })
 
   it("emits exactly one AgentInviteCopied only after a successful copy", async () => {
@@ -92,12 +92,10 @@ describe("AgentInviteControl (#236 follow-up)", () => {
       expect.anything()
     )
 
-    fireEvent.click(screen.getByRole("button", { name: "Copy invite prompt" }))
+    fireEvent.click(screen.getByRole("button", { name: "复制邀请提示词" }))
     expect(writeText).toHaveBeenCalledWith(INVITE_PROMPT)
     expect(
-      await screen.findByText(
-        /✓ Invite prompt copied\. Paste it into your Agent\./
-      )
+      await screen.findByText(/✓ 邀请提示词已复制，粘贴到你的 Agent 里。/)
     ).toBeInTheDocument()
     // Exactly one AgentInviteCopied, only after the clipboard write settled.
     await waitFor(() => expect(trackAnalyticsEvent).toHaveBeenCalledTimes(1))
@@ -106,32 +104,32 @@ describe("AgentInviteControl (#236 follow-up)", () => {
       roomType: "audio",
     })
     // Header button and primary action stay stable.
+    expect(screen.getByRole("button", { name: "复制邀请提示词" })).toBeTruthy()
     expect(
-      screen.getByRole("button", { name: "Copy invite prompt" })
-    ).toBeTruthy()
-    expect(screen.queryByText("Copied!")).not.toBeInTheDocument()
+      screen.queryByRole("button", {
+        name: "✓ 邀请提示词已复制，粘贴到你的 Agent 里。",
+      })
+    ).toBeNull()
   })
 
   it("emits zero AgentInviteCopied on clipboard failure and shows in-popover feedback", async () => {
     installClipboard(false)
     renderControl(true)
-    fireEvent.click(screen.getByRole("button", { name: "Copy invite prompt" }))
+    fireEvent.click(screen.getByRole("button", { name: "复制邀请提示词" }))
     expect(trackAnalyticsEvent).not.toHaveBeenCalledWith(
       "AgentInviteCopied",
       expect.anything()
     )
     expect(
-      await screen.findByText("Clipboard access was blocked. Try again.")
+      await screen.findByText("剪贴板访问被阻止，请重试。")
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole("button", { name: "Copy invite prompt" })
-    ).toBeEnabled()
+    expect(screen.getByRole("button", { name: "复制邀请提示词" })).toBeEnabled()
   })
 
   it("emits one additional AgentInviteCopied per successful re-copy", async () => {
     installClipboard(true)
     renderControl(true)
-    const copy = screen.getByRole("button", { name: "Copy invite prompt" })
+    const copy = screen.getByRole("button", { name: "复制邀请提示词" })
     fireEvent.click(copy)
     fireEvent.click(copy)
     await waitFor(() => expect(trackAnalyticsEvent).toHaveBeenCalledTimes(2))

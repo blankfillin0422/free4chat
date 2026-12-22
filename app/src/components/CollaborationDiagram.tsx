@@ -55,9 +55,7 @@ export default function CollaborationDiagram({
         <Fragment key={row}>
           <span>{row}</span>
           <span aria-hidden="true">
-            {index === targetIndex
-              ? "+-- " + (target ?? "Temporary Room")
-              : "|"}
+            {index === targetIndex ? "+-- " + (target ?? "临时房间") : "|"}
           </span>
         </Fragment>
       ))}

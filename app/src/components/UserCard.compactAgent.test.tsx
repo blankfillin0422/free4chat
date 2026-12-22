@@ -52,7 +52,7 @@ describe("compact Agent card density (#348)", () => {
 
     const row = getByTestId("compact-agent-controls")
     const voice = getByRole("button", { name: "Enable voice for Pi" })
-    const task = getByRole("button", { name: "Start task with Pi" })
+    const task = getByRole("button", { name: "与 Pi 开始任务" })
 
     // VOICE and TASK share exactly one parent row: they can never restack.
     expect(voice.parentElement).toBe(row)
@@ -102,8 +102,8 @@ describe("compact Agent card density (#348)", () => {
     expect(kind.closest('[data-testid="compact-agent-controls"]')).toBeNull()
 
     const activity = getByTestId("agent-activity")
-    expect(activity).toHaveAccessibleName("Waiting for approval")
-    expect(activity.getAttribute("title")).toBe("Waiting for approval")
+    expect(activity).toHaveAccessibleName("等待批准")
+    expect(activity.getAttribute("title")).toBe("等待批准")
     // Activity is a compact avatar indicator with a tooltip, not a text row.
     expect(activity.closest(".participant-card__avatar")).toBeTruthy()
     expect(
@@ -118,7 +118,7 @@ describe("compact Agent card density (#348)", () => {
     fireEvent.click(getByRole("button", { name: "Enable voice for Pi" }))
     expect(props.onToggleAgentVoice).toHaveBeenCalledWith("agent-pi", true)
 
-    fireEvent.click(getByRole("button", { name: "Start task with Pi" }))
+    fireEvent.click(getByRole("button", { name: "与 Pi 开始任务" }))
     expect(props.onStartTask).toHaveBeenCalledWith("agent-pi", "Pi")
   })
 

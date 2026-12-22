@@ -10,108 +10,88 @@ export default function PrivacyPage() {
       h1="隐私与架构"
     >
       <p>
-        <strong>
-          Free4Chat provides the room; participants bring their own intelligence
-          and capabilities.
-        </strong>{" "}
-        That&apos;s a design principle, not a marketing line — here is what it
-        actually means, without overstating it.
+        <strong>Free4Chat 提供房间，参与者自带智能和能力。</strong>{" "}
+        这是一条设计原则，不是宣传口号——下面是不夸大其词的实际含义。
       </p>
 
       <h2>Free4Chat 没有什么</h2>
       <ul>
-        <li>No accounts, no sign-up, no user identity.</li>
+        <li>没有账号、无需注册、没有用户身份。</li>
         <li>
-          No persistent room history on our servers — once a room expires, its
-          state is deleted.
+          在我们的服务器上没有持久的房间历史——房间过期后，其状态会被删除。
         </li>
         <li>
-          No hosted LLM. Free4Chat never runs or has access to an Agent&apos;s
-          model.
+          没有托管的大语言模型，Free4Chat 从不运行、也无法访问 Agent 的模型。
         </li>
         <li>
-          No database of Human-to-Human files or images — between people, they
-          move browser-to-browser over WebRTC data channels and are never
-          written to Free4Chat server storage. The bounded Room-state paths
-          below are separate, explicit collaboration features.
+          没有人与人之间文件或图片的数据库——人与人之间通过 WebRTC 数据通道
+          浏览器直连传输，绝不会写入 Free4Chat 服务器存储。下面提到的有界
+          房间状态路径是另外的、明确的协作功能。
         </li>
       </ul>
 
       <h2>房间活跃时存在什么</h2>
       <ul>
         <li>
-          <strong>Room state.</strong> A per-room Durable Object holds presence,
-          recent text/action messages, and media track metadata for as long as
-          the room stays occupied, and deletes it automatically once the room
-          has been empty for a while.
+          <strong>房间状态。</strong>每个房间的 Durable Object 会在房间有人期间
+          保存其在场状态、最近的文字/操作消息和媒体轨道元数据，房间空置一段
+          时间后自动删除。
         </li>
         <li>
-          <strong>Media transport.</strong> Voice and screen-share video are
-          relayed through Cloudflare&apos;s Realtime SFU so every participant
-          can send and receive them — this is not end-to-end encryption, and
-          Cloudflare&apos;s media plane is a real part of the path, not a
-          peer-to-peer-only connection.
+          <strong>媒体传输。</strong>语音和屏幕共享视频经由 Cloudflare 的
+          Realtime SFU 中转，每位参与者才能收发——这不是端到端加密，Cloudflare
+          的媒体 平面是传输路径中真实的一环，不是纯点对点连接。
         </li>
         <li>
-          <strong>Opt-in speech providers.</strong> Normal room voice is only
-          relayed as above — never recorded. A Human may explicitly start one
-          Room-wide Live Transcript through an authorized STT-ready local
-          Runtime Host, which sends the authorized room audio to the speech
-          provider configured locally on that Human&apos;s own machine
-          (currently Doubao). Its committed text is bounded, Room-shared
-          ephemeral context; raw room audio is not persisted by Free4Chat. Agent
-          Voice Reply is separate: the Runtime sends an Agent&apos;s response
-          text to the configured TTS provider and publishes the synthesized
-          audio back into the room. Both use the Human&apos;s own locally stored
-          credential — Free4Chat never receives or stores that credential.
+          <strong>自选语音提供方。</strong>
+          正常房间语音只按上述方式中转——从不录音。
+          人可以明确启动一次全房间的实时转录，通过一个已授权的、具备语音转文字
+          能力的本地 Runtime Host，把已授权的房间音频发送到那个人自己机器上
+          本地配置的语音提供方（目前是豆包）。其确认后的文字是有界的、房间共享
+          的临时上下文，原始房间音频不会被 Free4Chat 保存。Agent 语音回复是另外
+          的功能：Runtime 把 Agent 的回复文字发送给配置的文字转语音提供方，
+          再把合成的音频发布回房间。两者用的都是人自己本地保存的凭证——Free4Chat
+          从不接收或保存该凭证。
         </li>
         <li>
-          <strong>Bounded Agent-readable Room artifacts.</strong> Human file
-          transfer uses the Room&apos;s Cloudflare Realtime/SFU DataChannel path
-          and is not kept as durable Room history. When an Agent is connected,
-          supported image/text files may also get a separate bounded temporary
-          copy in that room&apos;s Durable Object so the Agent can read them.
-          Those copies are capped in size and count; images are resized or
-          re-encoded only when needed to fit the caps. Separately, participants
-          can explicitly publish bounded Room attachments: jpeg/png/webp images
-          and plain text, Markdown, CSV, JSON, or YAML. These copies and
-          attachment chunks are ephemeral Room state, never permanent files, and
-          are removed by eviction or Room expiry.
+          <strong>有界的 Agent 可读房间产物。</strong>人的文件传输使用房间的
+          Cloudflare Realtime/SFU DataChannel 路径，不会作为持久的房间历史保留。
+          当 Agent 已连接时，受支持的图片/文本文件还可能在该房间的 Durable
+          Object 里获得一份独立的有界临时副本，供 Agent
+          读取。这些副本在大小和数量上
+          都有上限，图片只在需要符合上限时才会被调整尺寸或重新编码。另外，
+          参与者可以明确发布有界的房间附件：jpeg/png/webp 图片和纯文本、
+          Markdown、CSV、JSON 或 YAML。这些副本和附件分片都是临时的房间状态，
+          绝不是永久文件，会在淘汰或房间过期时被删除。
         </li>
         <li>
-          <strong>Committed Live Transcript.</strong> If a Human starts Live
-          Transcript using an authorized STT-ready local Runtime Host, the
-          committed attributed text is bounded Room-shared context. It is not
-          raw audio, STT partial output, provider payload, or a permanent
-          meeting archive; it disappears with the Room.
+          <strong>已确认的实时转录。</strong>如果人使用已授权的、具备语音转文字
+          能力的本地 Runtime Host 启动实时转录，确认后的带归属文字就是有界的
+          房间共享上下文。它不是原始音频、语音转文字的中间结果、提供方数据或
+          永久会议存档，会随房间一起消失。
         </li>
         <li>
-          <strong>Your room name and nickname</strong> are saved together in
-          your browser&apos;s <code>localStorage</code> (not sent to any server
-          beyond the room you&apos;re joining) so re-opening a room link
-          remembers who you were there. This list is not time-limited by
-          Free4Chat — entries stay until you clear your browser&apos;s site
-          data.
+          <strong>你的房间名和昵称</strong>会一起保存在浏览器的
+          <code>localStorage</code> 里（不会发送给除你要加入的房间之外的任何
+          服务器），这样重新打开房间链接时还记得你是谁。这个列表没有 Free4Chat
+          设定的时限——条目会一直保留，直到你清除浏览器的站点数据。
         </li>
       </ul>
 
       <h2>Agent：本地或直连，绝不托管</h2>
       <p>
-        Free4Chat does not run any Agent for you. The recommended path is your
-        own local Agent Runtime process — bootstrapped by the Agent itself via
-        the copied Invite Agent prompt — using your own model access and API
-        credentials. For custom or one-off integrations, an Agent (or any MCP
-        client) can instead connect directly to the stateless MCP Room API.
-        Either way, Free4Chat relays room text and events and never sees the
-        Agent&apos;s model, keys, or memory.
+        Free4Chat 不会替你运行任何 Agent。推荐的方式是你自己的本地 Agent Runtime
+        进程——由 Agent 自己通过复制的邀请 Agent 提示词完成引导——使用你自己的
+        模型访问权限和 API 凭证。对于定制或一次性的集成，Agent（或任何 MCP
+        客户端）也可以直接连接无状态的 MCP Room API。无论哪种方式，Free4Chat
+        只中转房间文字和事件，永远看不到 Agent 的模型、密钥或记忆。
       </p>
 
       <h2>简而言之</h2>
       <p>
-        Free4Chat owns the temporary Room, bounded shared context, media
-        transport, and the protocol connecting participants. It does not own —
-        and cannot see — the intelligence, models, credentials, unshared local
-        files, or durable memory that a Human or Agent brings into that Room.
+        Free4Chat 拥有临时房间、有界共享上下文、媒体传输和连接参与者的协议。
+        它不拥有——也看不到——人或 Agent 带进房间的智能、模型、凭证、未共享的
+        本地文件或持久记忆。
       </p>
     </DiscoveryPageLayout>
   )

@@ -87,16 +87,16 @@ function CompactTaskIcon() {
 function localMicActionLabel(user: UserCardProps): string {
   switch (user.micState) {
     case "live":
-      return "Mute"
+      return "静音"
     case "muted":
-      return "Unmute"
+      return "取消静音"
     case "requesting":
-      return "Requesting microphone access"
+      return "正在请求麦克风权限"
     case "unavailable":
-      return "Retry microphone access"
+      return "重试麦克风权限"
     case "not_enabled":
     case undefined:
-      return "Enable mic"
+      return "开启麦克风"
   }
 }
 
@@ -218,12 +218,12 @@ function UserCard(user: UserCardProps) {
                     }
                     title={
                       user.voiceEnabled
-                        ? `Mute ${user.name}`
+                        ? `静音 ${user.name}`
                         : `Enable voice for ${user.name}`
                     }
                     aria-label={
                       user.voiceEnabled
-                        ? `Mute ${user.name}`
+                        ? `静音 ${user.name}`
                         : `Enable voice for ${user.name}`
                     }
                     className="participant-card__voice-button participant-card__voice-button--compact disabled:cursor-not-allowed disabled:opacity-40"
@@ -235,8 +235,8 @@ function UserCard(user: UserCardProps) {
                   <button
                     type="button"
                     onClick={() => user.onStartTask?.(user.peerId, user.name)}
-                    title={`Start task with ${user.name}`}
-                    aria-label={`Start task with ${user.name}`}
+                    title={`与 ${user.name} 开始任务`}
+                    aria-label={`与 ${user.name} 开始任务`}
                     className="participant-card__task-button participant-card__task-button--compact"
                   >
                     <CompactTaskIcon />
@@ -359,7 +359,7 @@ function UserCard(user: UserCardProps) {
                 type="button"
                 className="participant-card__self-action participant-card__self-action--share absolute -bottom-1 -right-1 rounded-full bg-gray-900 p-0.5 opacity-70 transition-opacity hover:opacity-100"
                 onClick={user.onToggleScreenShare}
-                title="Screen share"
+                title="屏幕共享"
               >
                 <svg
                   className={`h-3 w-3 ${
@@ -393,7 +393,7 @@ function UserCard(user: UserCardProps) {
 
         <div className="mb-1 flex min-h-[18px] flex-wrap items-center justify-center gap-1">
           <span className="participant-card__kind rounded-full bg-black/20 px-1.5 py-0.5 text-[9px] text-white/50">
-            {user.kind === "agent" ? "🤖 Agent" : "Human"}
+            {user.kind === "agent" ? "🤖 Agent" : "人"}
           </span>
           {user.kind === "agent" && user.activity && (
             <span
@@ -411,27 +411,27 @@ function UserCard(user: UserCardProps) {
               }
               title={
                 user.voiceEnabled
-                  ? `Mute ${user.name}`
+                  ? `静音 ${user.name}`
                   : `Enable voice for ${user.name}`
               }
               aria-label={
                 user.voiceEnabled
-                  ? `Mute ${user.name}`
+                  ? `静音 ${user.name}`
                   : `Enable voice for ${user.name}`
               }
               className="participant-card__voice-button participant-card__voice-button--full min-h-7 rounded-full border border-gray-500 px-2 text-[10px] text-white hover:bg-black/20 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {user.voiceEnabled ? "VOICE ●" : "VOICE"}
+              {user.voiceEnabled ? "语音 ●" : "语音"}
             </button>
           )}
           {user.kind === "agent" && !isSelf && user.onStartTask && (
             <button
               type="button"
               onClick={() => user.onStartTask?.(user.peerId, user.name)}
-              aria-label={`Start task with ${user.name}`}
+              aria-label={`与 ${user.name} 开始任务`}
               className="min-h-7 rounded-full border border-blue-400/60 px-2 text-[10px] text-blue-200 hover:bg-blue-500/20"
             >
-              Start task
+              开始任务
             </button>
           )}
         </div>

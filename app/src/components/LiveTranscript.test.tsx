@@ -24,7 +24,7 @@ const readyHost = {
 }
 
 function openControl() {
-  fireEvent.click(screen.getByRole("button", { name: "Live Transcript" }))
+  fireEvent.click(screen.getByRole("button", { name: "实时转录" }))
 }
 
 describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)", () => {
@@ -46,7 +46,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
     // inside it and must not render the opaque host id.
     openControl()
     expect(screen.getByText("Ready to start.")).toBeInTheDocument()
-    fireEvent.click(screen.getByRole("button", { name: "Start" }))
+    fireEvent.click(screen.getByRole("button", { name: "开始" }))
     expect(onStart).toHaveBeenCalledWith("host-a")
     expect(screen.queryByText("host-a")).not.toBeInTheDocument()
   })
@@ -73,7 +73,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
     openControl()
     // Any current Human can start this bounded Room action; the selected
     // Runtime Host id is never shown in the product UI.
-    expect(screen.getByRole("button", { name: "Start" })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "开始" })).toBeInTheDocument()
     expect(screen.queryByText("host-a")).not.toBeInTheDocument()
   })
 
@@ -90,7 +90,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
     )
 
     // The header exposes ONLY the feature name — no plumbing labels.
-    expect(screen.getByRole("button", { name: "Live Transcript" })).toBeTruthy()
+    expect(screen.getByRole("button", { name: "实时转录" })).toBeTruthy()
     expect(
       screen.queryByText("No transcription Runtime connected")
     ).not.toBeInTheDocument()
@@ -100,9 +100,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
     expect(screen.queryByText("Connect local Runtime")).not.toBeInTheDocument()
 
     openControl()
-    expect(
-      screen.getByText("Turn room audio into shared text.")
-    ).toBeInTheDocument()
+    expect(screen.getByText("把房间语音转成共享文字。")).toBeInTheDocument()
     expect(screen.getByText(/No Runtime Host is connected/)).toBeInTheDocument()
     expect(
       screen.queryByRole("button", { name: /command|terminal/i })
@@ -143,7 +141,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
       screen.getByText("Choose a transcription Runtime")
     ).toBeInTheDocument()
     fireEvent.click(screen.getByLabelText("Claude Runtime"))
-    fireEvent.click(screen.getByRole("button", { name: "Start" }))
+    fireEvent.click(screen.getByRole("button", { name: "开始" }))
     expect(onStart).toHaveBeenCalledWith("host-b")
     expect(screen.queryByText("host-b")).not.toBeInTheDocument()
   })
@@ -166,13 +164,13 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
       />
     )
 
-    expect(screen.getByText("● Live Transcript")).toBeInTheDocument()
+    expect(screen.getByText("● 实时转录")).toBeInTheDocument()
     // #236: active details live in the popover; Stop is NOT hidden behind
     // provider ownership — any current Human sees it.
     openControl()
-    expect(screen.getByText("Live Transcript is on")).toBeInTheDocument()
-    expect(screen.getByText("Using Codex Runtime")).toBeInTheDocument()
-    fireEvent.click(screen.getByRole("button", { name: "Stop" }))
+    expect(screen.getByText("实时转录已开启")).toBeInTheDocument()
+    expect(screen.getByText("正在使用 Codex Runtime")).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "停止" }))
     expect(onStop).toHaveBeenCalledTimes(1)
   })
 
@@ -193,7 +191,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
       />
     )
     openControl()
-    expect(screen.getByRole("button", { name: "Stop" })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "停止" })).toBeInTheDocument()
     fireEvent.keyDown(document, { key: "Escape" })
 
     rerender(
@@ -206,9 +204,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
         onStop={vi.fn()}
       />
     )
-    expect(
-      screen.getByRole("button", { name: "Live Transcript" })
-    ).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "实时转录" })).toBeInTheDocument()
 
     rerender(
       <LiveTranscriptControl
@@ -226,7 +222,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
       />
     )
     openControl()
-    expect(screen.getByText("Using Runtime")).toBeInTheDocument()
+    expect(screen.getByText("正在使用 Runtime")).toBeInTheDocument()
   })
 
   it("asks for local STT configuration only when a connected Host is not ready", () => {
@@ -248,7 +244,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
     )
     openControl()
     expect(
-      screen.getByText(/Configure STT credentials on a Runtime/)
+      screen.getByText(/请先在一个 Runtime 上配置语音转文字凭证/)
     ).toBeInTheDocument()
     expect(
       screen.queryByRole("button", { name: /command|terminal/i })
@@ -267,18 +263,16 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
       />
     )
     openControl()
-    expect(
-      screen.getByText("Turn room audio into shared text.")
-    ).toBeInTheDocument()
+    expect(screen.getByText("把房间语音转成共享文字。")).toBeInTheDocument()
     fireEvent.keyDown(document, { key: "Escape" })
     expect(
-      screen.queryByText("Turn room audio into shared text.")
+      screen.queryByText("把房间语音转成共享文字。")
     ).not.toBeInTheDocument()
 
     openControl()
     fireEvent.mouseDown(document.body)
     expect(
-      screen.queryByText("Turn room audio into shared text.")
+      screen.queryByText("把房间语音转成共享文字。")
     ).not.toBeInTheDocument()
   })
 
@@ -299,7 +293,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
       />
     )
     openControl()
-    expect(screen.getByText("Using Codex Runtime")).toBeInTheDocument()
+    expect(screen.getByText("正在使用 Codex Runtime")).toBeInTheDocument()
   })
 
   it("renders only committed segments in Room sequence order", () => {
@@ -353,17 +347,17 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
     )
 
     const list = screen.getByRole("list")
-    const toggle = screen.getByRole("button", { name: "Expand" })
+    const toggle = screen.getByRole("button", { name: "展开" })
     expect(toggle).toHaveAttribute("aria-expanded", "false")
     expect(list.className).toContain("max-h-16")
     fireEvent.click(toggle)
-    expect(screen.getByRole("button", { name: "Collapse" })).toHaveAttribute(
+    expect(screen.getByRole("button", { name: "收起" })).toHaveAttribute(
       "aria-expanded",
       "true"
     )
     expect(list.className).toContain("max-h-40")
-    fireEvent.click(screen.getByRole("button", { name: "Collapse" }))
-    expect(screen.getByRole("button", { name: "Expand" })).toHaveAttribute(
+    fireEvent.click(screen.getByRole("button", { name: "收起" }))
+    expect(screen.getByRole("button", { name: "展开" })).toHaveAttribute(
       "aria-expanded",
       "false"
     )
@@ -404,10 +398,10 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
     })
     list.scrollTop = 0
     fireEvent.scroll(list)
-    fireEvent.click(screen.getByRole("button", { name: "Expand" }))
+    fireEvent.click(screen.getByRole("button", { name: "展开" }))
 
     expect(
-      screen.queryByRole("button", { name: /New transcript/i })
+      screen.queryByRole("button", { name: /有新转录/ })
     ).not.toBeInTheDocument()
     expect(list.scrollTop).toBe(0)
   })
@@ -491,7 +485,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
         ]}
       />
     )
-    fireEvent.click(screen.getByRole("button", { name: "Expand" }))
+    fireEvent.click(screen.getByRole("button", { name: "展开" }))
     const list = container.querySelector("ol")!
     Object.defineProperties(list, {
       clientHeight: { configurable: true, value: 40 },
@@ -541,7 +535,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
         ]}
       />
     )
-    fireEvent.click(screen.getByRole("button", { name: "Expand" }))
+    fireEvent.click(screen.getByRole("button", { name: "展开" }))
     const list = container.querySelector("ol")!
     Object.defineProperties(list, {
       clientHeight: { configurable: true, value: 40 },
@@ -574,7 +568,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
       />
     )
     expect(list.scrollTop).toBe(0)
-    const jump = screen.getByRole("button", { name: /Jump to latest/i })
+    const jump = screen.getByRole("button", { name: /跳到最新/ })
     fireEvent.click(jump)
     expect(list.scrollTop).toBe(100)
   })

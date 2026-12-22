@@ -215,7 +215,7 @@ describe("RoomContent — narrow-screen composition", () => {
     expect(screen.queryByTestId("room-mobile-sheet")).toBeNull()
     expect(classes(screen.getByTestId("room-stage"))).toContain("hidden")
     expect(screen.getByTestId("room-mobile-overflow")).toHaveTextContent(
-      "← People & Stage"
+      "← 人员与舞台"
     )
 
     fireEvent.click(screen.getByTestId("interaction-tab-task-task-live"))
@@ -243,9 +243,7 @@ describe("RoomContent — narrow-screen composition", () => {
     expect(signal.tagName).toBe("P")
     expect(signal.className).toContain("truncate")
     expect(signal.className).toContain("md:hidden")
-    expect(signal.textContent).toBe(
-      "3 participants · Pi · Waiting for approval"
-    )
+    expect(signal.textContent).toBe("3 位参与者 · Pi · 等待批准")
     roomScope.unmount()
 
     // Nothing is invented when no Agent reports any state at all.
@@ -253,7 +251,7 @@ describe("RoomContent — narrow-screen composition", () => {
       participants: [localParticipant, bobParticipant],
     })
     expect(screen.getByTestId("room-mobile-signal").textContent).toBe(
-      "2 participants"
+      "2 位参与者"
     )
     idle.unmount()
 
@@ -275,7 +273,7 @@ describe("RoomContent — narrow-screen composition", () => {
     })
     fireEvent.click(screen.getByTestId("interaction-tab-task-task-live"))
     expect(screen.getByTestId("room-mobile-signal").textContent).toBe(
-      "2 participants · Codex · Running"
+      "2 位参与者 · Codex · 运行中"
     )
     task.unmount()
   })
@@ -349,11 +347,9 @@ describe("RoomContent — narrow-screen composition", () => {
     expect(classes(mobileLeave)).not.toContain("hidden")
     expect(screen.getAllByRole("button", { name: "复制链接" })).toHaveLength(1)
     expect(
-      screen.getByRole("button", { name: "Invite Agent" })
+      screen.getByRole("button", { name: "邀请 Agent" })
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole("button", { name: "Live Transcript" })
-    ).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "实时转录" })).toBeInTheDocument()
     expect(
       screen.getByRole("button", { name: "开启麦克风" })
     ).toBeInTheDocument()
@@ -527,7 +523,7 @@ describe("RoomContent — narrow-screen composition", () => {
     fireEvent.click(screen.getByTestId("stage-apps-launcher"))
     fireEvent.click(screen.getByTestId("launcher-app-test-app-1"))
     const host = screen.getByTestId("room-app-host")
-    fireEvent.click(within(host).getByRole("button", { name: "Fullscreen" }))
+    fireEvent.click(within(host).getByRole("button", { name: "全屏" }))
 
     // Focus mode is a Room layout state, not a phone sheet: it replaces the
     // initial people-first overlay with the same single panel.

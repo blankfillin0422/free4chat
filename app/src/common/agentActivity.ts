@@ -19,14 +19,14 @@ export function isAgentActivityTurnSequence(value: unknown): value is number {
 export function agentActivityLabel(state: AgentActivityState): string {
   switch (state) {
     case "working":
-      return "Working"
+      return "进行中"
     case "waiting_approval":
-      return "Waiting for approval"
+      return "等待批准"
     case "queued":
-      return "Queued"
+      return "排队中"
   }
 }
 
 export function agentActivityStatus(state: AgentActivityState): string {
-  return state === "working" ? "Working…" : agentActivityLabel(state)
+  return state === "working" ? "进行中…" : agentActivityLabel(state)
 }

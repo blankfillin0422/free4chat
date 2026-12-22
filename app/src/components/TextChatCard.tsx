@@ -147,35 +147,35 @@ const LEGACY_GAME_CARDS = [
     id: "skribbl",
     emoji: "✏️",
     name: "skribbl.io",
-    desc: "You draw, others guess",
+    desc: "你画画，别人猜",
     url: "https://skribbl.io",
   },
   {
     id: "gartic",
     emoji: "🖼️",
     name: "Gartic Phone",
-    desc: "Drawing telephone chaos",
+    desc: "绘画传话大作战",
     url: "https://garticphone.com",
   },
   {
     id: "jklm",
     emoji: "💣",
     name: "BombParty",
-    desc: "Type words before bomb explodes",
+    desc: "在炸弹爆炸前打出单词",
     url: "https://jklm.fun",
   },
   {
     id: "codenames",
     emoji: "🕵️",
     name: "Codenames",
-    desc: "Team word deduction game",
+    desc: "团队词语推理游戏",
     url: "https://codenames.game",
   },
   {
     id: "bga",
     emoji: "🎲",
     name: "Board Game Arena",
-    desc: "800+ board games (account required)",
+    desc: "800+ 桌游（需要账号）",
     url: "https://boardgamearena.com",
   },
 ]
@@ -215,10 +215,10 @@ function CodeBlock({ language, code }: { language: string; code: string }) {
           type="button"
           onClick={handleCopy}
           className="text-[10px] text-gray-400 transition-colors hover:text-white"
-          title="Copy code"
-          aria-label="Copy code"
+          title="复制代码"
+          aria-label="复制代码"
         >
-          {copied ? "Copied!" : "Copy"}
+          {copied ? "已复制！" : "复制"}
         </button>
       </div>
       <pre className="scrollbar-thin overflow-x-auto p-3 text-xs leading-relaxed text-gray-200">
@@ -410,7 +410,7 @@ export function formatAttachmentSize(bytes: number): string {
  * the local send could not even begin. */
 function attachmentErrorMessage(error: unknown): string {
   const detail = error instanceof Error ? error.message.trim() : ""
-  return detail || "Couldn't send this attachment. Try again or remove it."
+  return detail || "无法发送这个附件，请重试或移除它。"
 }
 
 function PollCard({
@@ -472,9 +472,7 @@ function PollCard({
               )}
               <span className="relative text-white">{opt}</span>
               {myVote && (
-                <span className="relative text-white/70">
-                  {count} {count === 1 ? "vote" : "votes"}
-                </span>
+                <span className="relative text-white/70">{count} 票</span>
               )}
             </button>
           )
@@ -482,7 +480,7 @@ function PollCard({
       </div>
       {myVote && (
         <p className="mt-1.5 text-right text-xs text-white/50">
-          {votes.length} total
+          共 {votes.length} 票
         </p>
       )}
     </div>
@@ -610,7 +608,7 @@ function PermissionCard({
           by {resolved.humanName}
         </p>
       ) : lifecycle?.expired ? (
-        <p className="mt-2 text-white/50">Expired — no longer actionable.</p>
+        <p className="mt-2 text-white/50">已过期，不再可操作。</p>
       ) : null}
       <div className="mt-2 flex flex-wrap gap-1.5">
         {permission.options.map((option) => (
@@ -759,8 +757,7 @@ function ActionCard({
                 onClick={() => onViewArtifact(attachmentId)}
                 className="w-full truncate rounded-md bg-blue-600/20 px-2 py-1 text-left text-[11px] text-blue-200 hover:bg-blue-600/40"
               >
-                📎 View artifact{" "}
-                {collab.attachmentIds!.length > 1 ? index + 1 : ""}
+                📎 查看产物 {collab.attachmentIds!.length > 1 ? index + 1 : ""}
               </button>
             ))}
           </div>
@@ -768,8 +765,7 @@ function ActionCard({
         {showRespond && (
           <div className="mt-2 border-t border-white/10 pt-1.5">
             <p className="text-[10px] leading-snug text-gray-400">
-              Your response is shared with the Agent and does not grant new
-              permissions.
+              你的回复会分享给 Agent，不会授予新权限。
             </p>
             <div className="mt-1.5 flex gap-1.5">
               <button
@@ -777,14 +773,14 @@ function ActionCard({
                 onClick={() => onCollabRespond?.(collab.requestId, "accepted")}
                 className="rounded-md bg-emerald-600/90 px-2 py-1 text-[11px] font-medium text-white hover:bg-emerald-500"
               >
-                Accept
+                接受
               </button>
               <button
                 type="button"
                 onClick={() => onCollabRespond?.(collab.requestId, "declined")}
                 className="rounded-md border border-gray-600 px-2 py-1 text-[11px] text-gray-300 hover:bg-gray-800"
               >
-                Decline
+                拒绝
               </button>
             </div>
           </div>
@@ -792,8 +788,7 @@ function ActionCard({
         {!showRespond && showResultControls && (
           <div className="mt-2 border-t border-white/10 pt-1.5">
             <p className="text-[10px] leading-snug text-gray-400">
-              Your result is shared with the Agent and does not grant tools or
-              permissions.
+              你的结果会分享给 Agent，不会授予工具或权限。
             </p>
             <div className="mt-1.5 flex gap-1.5">
               <button
@@ -806,7 +801,7 @@ function ActionCard({
                 }
                 className="rounded-md bg-emerald-600/90 px-2 py-1 text-[11px] font-medium text-white hover:bg-emerald-500"
               >
-                Mark complete
+                标记为已完成
               </button>
               <button
                 type="button"
@@ -818,7 +813,7 @@ function ActionCard({
                 }
                 className="rounded-md border border-gray-600 px-2 py-1 text-[11px] text-gray-300 hover:bg-gray-800"
               >
-                Mark failed
+                标记为失败
               </button>
             </div>
           </div>
@@ -844,7 +839,7 @@ function ActionCard({
           className="flex items-center gap-2 text-white underline-offset-2 hover:underline"
         >
           <span className="text-lg">📋</span>
-          <span className="text-sm font-medium">Open Whiteboard</span>
+          <span className="text-sm font-medium">打开白板</span>
         </a>
       </div>
     )
@@ -903,7 +898,7 @@ function AgentAttachmentCard({
         onClick={() => onPreview(attachment.id)}
         className="mt-1.5 rounded-md bg-blue-600/30 px-2 py-0.5 text-[11px] text-blue-200 hover:bg-blue-600/50"
       >
-        {isImage ? "Preview image" : "Preview"}
+        {isImage ? "预览图片" : "预览"}
       </button>
     </div>
   )
@@ -1283,9 +1278,7 @@ const RoomTimeline = memo(function RoomTimeline({
       className="scrollbar-thin min-h-0 flex-1 overflow-y-auto p-4 text-sm"
     >
       {messages.length === 0 && attachments.length === 0 && (
-        <p className="mt-4 text-center text-xs text-gray-500">
-          No messages yet
-        </p>
+        <p className="mt-4 text-center text-xs text-gray-500">还没有消息</p>
       )}
       {timeline.map((item, index) => {
         const key = timelineKeys[index]
@@ -1371,7 +1364,7 @@ const RoomTimeline = memo(function RoomTimeline({
             >
               {file.error ? (
                 <span className="text-xs text-white/80">
-                  {file.errorMessage ?? "Failed to send"}
+                  {file.errorMessage ?? "发送失败"}
                 </span>
               ) : (
                 <>
@@ -1398,7 +1391,7 @@ const RoomTimeline = memo(function RoomTimeline({
                   <span className="max-w-[140px] truncate text-xs text-white/70">
                     {file.fileName}
                   </span>
-                  <span className="text-xs text-white/40">Sending…</span>
+                  <span className="text-xs text-white/40">发送中…</span>
                 </>
               )}
             </div>
@@ -1424,11 +1417,11 @@ function PollCreator({
 
   return (
     <div className="mb-2 rounded-xl border border-gray-600 bg-gray-900 p-3">
-      <p className="mb-2 text-xs font-semibold text-gray-300">📊 Create Poll</p>
+      <p className="mb-2 text-xs font-semibold text-gray-300">📊 创建投票</p>
       <input
         autoFocus
         className="mb-2 w-full rounded-lg bg-gray-800 px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-gray-500"
-        placeholder="Question..."
+        placeholder="问题…"
         value={question}
         onChange={(e) => setQuestion(e.target.value)}
       />
@@ -1436,7 +1429,7 @@ function PollCreator({
         <input
           key={i}
           className="mb-1.5 w-full rounded-lg bg-gray-800 px-3 py-1.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:ring-1 focus:ring-gray-500"
-          placeholder={`Option ${i + 1}`}
+          placeholder={`选项 ${i + 1}`}
           value={opt}
           onChange={(e) => {
             const next = [...options]
@@ -1451,7 +1444,7 @@ function PollCreator({
           onClick={() => setOptions([...options, ""])}
           className="mb-2 text-xs text-gray-500 hover:text-gray-300"
         >
-          + Add option
+          + 添加选项
         </button>
       )}
       <div className="flex gap-2">
@@ -1466,14 +1459,14 @@ function PollCreator({
           }
           className="flex-1 rounded-lg bg-rose-600 py-1.5 text-xs font-medium text-white hover:bg-rose-500 disabled:opacity-40"
         >
-          Send
+          发送
         </button>
         <button
           type="button"
           onClick={onCancel}
           className="rounded-lg bg-gray-700 px-3 py-1.5 text-xs text-gray-300 hover:bg-gray-600"
         >
-          Cancel
+          取消
         </button>
       </div>
     </div>
@@ -1873,7 +1866,7 @@ const TextChatCard = memo(function TextChatCard({
             role="status"
             className="flex-none border-t border-gray-700 px-3 pt-2 text-xs text-amber-200/80"
           >
-            No participating Agent is currently available.
+            目前没有参与的 Agent 可用。
           </p>
         )}
         {taskScoped && taskRequiresExplicitTarget && (
@@ -1882,7 +1875,7 @@ const TextChatCard = memo(function TextChatCard({
             role="status"
             className="flex-none border-t border-gray-700 px-3 pt-2 text-xs text-amber-200/80"
           >
-            The original Agent left. @ a connected Agent to continue this Task.
+            原来的 Agent 已离开，@ 一个已连接的 Agent 继续这个任务。
           </p>
         )}
         <div className="room-chat-composer relative flex flex-none flex-col border-t border-gray-700 p-3">
@@ -1906,8 +1899,8 @@ const TextChatCard = memo(function TextChatCard({
                 onClick={handleRemoveDraftAttachment}
                 disabled={sendingDraft}
                 className="flex-none rounded px-1 text-gray-400 hover:text-white disabled:opacity-30"
-                title="Remove attachment"
-                aria-label="Remove attachment"
+                title="移除附件"
+                aria-label="移除附件"
               >
                 ×
               </button>
@@ -1970,8 +1963,8 @@ const TextChatCard = memo(function TextChatCard({
                     setSubmenu((v) => (v === "more" ? null : "more"))
                   }
                   className="rounded-full bg-gray-700 p-2.5 text-gray-300 transition hover:bg-gray-600 hover:text-white"
-                  title="More actions"
-                  aria-label="More actions"
+                  title="更多操作"
+                  aria-label="更多操作"
                   aria-expanded={submenu === "more"}
                 >
                   <svg
@@ -2000,7 +1993,7 @@ const TextChatCard = memo(function TextChatCard({
                       className="fixed bottom-0 left-0 right-0 z-30 rounded-t-xl border-t border-gray-600 bg-gray-800 py-1 shadow-xl md:absolute md:bottom-full md:left-0 md:right-auto md:mb-1 md:w-48 md:rounded-lg md:border md:border-gray-600"
                     >
                       <p className="px-3 py-1 text-[10px] uppercase tracking-wide text-gray-500">
-                        Room actions
+                        房间操作
                       </p>
                       <button
                         type="button"
@@ -2012,14 +2005,14 @@ const TextChatCard = memo(function TextChatCard({
                         }}
                         className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-gray-200 hover:bg-gray-700"
                       >
-                        <span>📎</span> Attach file
+                        <span>📎</span> 附加文件
                       </button>
                       <button
                         type="button"
                         onClick={handlePoll}
                         className="flex w-full items-center gap-2 px-3 py-2.5 text-left text-sm text-gray-200 hover:bg-gray-700"
                       >
-                        <span>📊</span> Poll
+                        <span>📊</span> 投票
                       </button>
                     </div>
                   </>
@@ -2035,9 +2028,9 @@ const TextChatCard = memo(function TextChatCard({
                   taskUnavailable || sendingDraft || Boolean(draftAttachment)
                 }
                 className="shrink-0 rounded-lg border border-amber-500/50 px-2 py-1 text-[11px] text-amber-200 transition hover:bg-amber-500/10 disabled:opacity-30"
-                title="Queue this instruction, then stop the current turn"
+                title="先把这条指令排队，再停止当前轮次"
               >
-                Interrupt &amp; send
+                打断并发送
               </button>
             )}
             {taskScoped && onSendTaskFile && (
@@ -2046,8 +2039,8 @@ const TextChatCard = memo(function TextChatCard({
                 onClick={() => fileInputRef.current?.click()}
                 disabled={taskUnavailable || sendingDraft}
                 className="rounded-full bg-gray-700 p-2.5 text-gray-300 transition hover:bg-gray-600 hover:text-white disabled:opacity-30"
-                title="Attach a file to this task"
-                aria-label="Attach a file to this task"
+                title="给这个任务附加文件"
+                aria-label="给这个任务附加文件"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -2092,8 +2085,8 @@ const TextChatCard = memo(function TextChatCard({
               onCompositionEnd={() => {
                 isComposingRef.current = false
               }}
-              placeholder="Message the room or @ an Agent…"
-              aria-label="Message the room or @ an Agent"
+              placeholder="给房间发消息，或 @ 一个 Agent…"
+              aria-label="给房间发消息，或 @ 一个 Agent"
             />
             <button
               type="button"
@@ -2104,8 +2097,8 @@ const TextChatCard = memo(function TextChatCard({
                 sendingDraft
               }
               className="rounded-lg bg-blue-600 p-2 transition hover:bg-blue-500 disabled:opacity-30"
-              title="Send"
-              aria-label="Send message"
+              title="发送"
+              aria-label="发送消息"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

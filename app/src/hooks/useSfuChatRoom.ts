@@ -470,41 +470,40 @@ const TASK_SESSION_CLIENT_TIMEOUT_MS = 25_000
 function userFacingRoomError(error: string | undefined): string {
   switch (error) {
     case "runtime_provider_claim_limit":
-      return "A Runtime connection is already waiting. Try again after it finishes or expires."
+      return "已有 Runtime 连接在等待，请等它完成或过期后再试。"
     case "runtime_provider_claim_expired":
     case "runtime_provider_claim_not_found":
-      return "Runtime connection expired. Try again."
+      return "Runtime 连接已过期，请重试。"
     case "runtime_provider_claim_human_invalid":
     case "runtime_provider_proof_required":
     case "runtime_provider_handle_invalid":
-      return "Runtime connection is no longer available. Try again."
+      return "Runtime 连接已不可用，请重试。"
     case "target_not_in_room":
-      return "That Agent is no longer in this Room."
+      return "那个 Agent 已不在这个房间里。"
     case "target_not_agent":
-      return "Choose a connected Agent to start a task."
+      return "请选择一个已连接的 Agent 来开始任务。"
     case "summary_required":
-      return "Add a short instruction for the Agent."
+      return "请给 Agent 加一条简短指令。"
     default:
-      if (error?.startsWith("runtime_"))
-        return "Runtime connection unavailable."
-      return error || "SFU room error"
+      if (error?.startsWith("runtime_")) return "Runtime 连接不可用。"
+      return error || "房间连接出错"
   }
 }
 
 function taskLocalErrorMessage(error: string | undefined): string {
   switch (error) {
     case "task_target_not_in_room":
-      return "No connected Agent is available for this task. Choose one to continue."
+      return "没有已连接的 Agent 可以做这个任务，请选一个继续。"
     case "task_target_not_agent":
-      return "Choose a connected Agent for this task."
+      return "请为这个任务选择一个已连接的 Agent。"
     case "unknown_task_request":
-      return "This task is no longer available."
+      return "这个任务已不可用。"
     case "task_agent_not_reachable":
-      return "This task's Agent is not reachable right now."
+      return "这个任务的 Agent 现在无法联系。"
     case "instruction_queued_interrupt_unavailable":
-      return "Your instruction was queued, but the current turn could not be interrupted."
+      return "你的指令已排队，但当前轮次无法打断。"
     default:
-      return "This task could not complete that action."
+      return "这个任务无法完成这个操作。"
   }
 }
 
@@ -517,19 +516,19 @@ function isAgentImage(file: File): boolean {
 function taskAttachmentErrorMessage(error: unknown): string {
   switch (error) {
     case "attachment_too_large":
-      return "Task attachments are limited to 768 KB"
+      return "任务附件限制为 768 KB"
     case "unsupported_image_type":
     case "unsupported_attachment_type":
-      return "Only images and text files can be attached to a task"
+      return "任务只能附加图片和文本文件"
     case "task_target_not_in_room":
     case "unknown_task_request":
-      return "This task is no longer active"
+      return "这个任务已不再活跃"
     case "task_attachment_not_participant":
       return "This task is no longer available"
     case "room_expired":
-      return "This Room has expired"
+      return "这个房间已过期"
     default:
-      return "Couldn't attach the file to this task"
+      return "无法把文件附加到这个任务"
   }
 }
 
@@ -567,7 +566,7 @@ async function createAgentVisionCopy(file: File): Promise<Blob> {
       canvas.width = Math.max(1, Math.round(sourceWidth * scale))
       canvas.height = Math.max(1, Math.round(sourceHeight * scale))
       const context = canvas.getContext("2d")
-      if (!context) throw new Error("Canvas is unavailable")
+      if (!context) throw new Error("画布不可用")
       context.drawImage(image, 0, 0, canvas.width, canvas.height)
       for (const quality of [0.82, 0.68, 0.52, 0.38]) {
         const blob = await new Promise<Blob | null>((resolve) =>
@@ -577,7 +576,7 @@ async function createAgentVisionCopy(file: File): Promise<Blob> {
       }
       scale *= 0.75
     }
-    throw new Error("Image is too large for Agent vision")
+    throw new Error("图片太大，Agent 无法查看")
   } finally {
     URL.revokeObjectURL(sourceUrl)
   }
@@ -4456,9 +4455,7 @@ export function useSfuChatRoom(
           clearTimeout(reconnectTimerRef.current)
           reconnectTimerRef.current = null
         }
-        setError(
-          "This room has closed after being empty for a while. Please open a new room."
-        )
+        setError("这个房间空置一段时间后已关闭，请打开一个新房间。")
         setConnectionStatus("failed")
       } else if (message.type === "error") {
         if (typeof message.taskRequestId === "string") {
@@ -4931,7 +4928,7 @@ export function useSfuChatRoom(
     const attempt = mediaReconnectAttemptsRef.current++
     if (attempt >= 5) {
       roomAppDiagnostic.record({ event: "media_reconnect_failed" })
-      setError("SFU media connection lost. Reload to start a new session.")
+      setError("媒体连接已断开，重新加载以开始新会话。")
       setConnectionStatus("failed")
       return
     }
@@ -4961,7 +4958,7 @@ export function useSfuChatRoom(
             setError(
               freshAdmissionError instanceof Error
                 ? freshAdmissionError.message
-                : "Unable to create SFU session"
+                : "无法创建媒体会话"
             )
             setConnectionStatus(
               freshAdmissionError instanceof TurnstileVerificationError
@@ -4973,11 +4970,7 @@ export function useSfuChatRoom(
         }
         if (attempt >= 4) {
           roomAppDiagnostic.record({ event: "media_reconnect_failed" })
-          setError(
-            err instanceof Error
-              ? err.message
-              : "Unable to reconnect to SFU media"
-          )
+          setError(err instanceof Error ? err.message : "无法重新连接媒体")
           setConnectionStatus("failed")
           return
         }
@@ -5010,9 +5003,7 @@ export function useSfuChatRoom(
           setConnectionStatus("verification_failed")
           return
         }
-        setError(
-          err instanceof Error ? err.message : "Unable to connect to SFU"
-        )
+        setError(err instanceof Error ? err.message : "无法连接媒体")
         setConnectionStatus("failed")
       }
     }
@@ -5164,7 +5155,7 @@ export function useSfuChatRoom(
         video: false,
       })
       const track = media.getAudioTracks()[0] ?? null
-      if (!track) throw new Error("No microphone track available")
+      if (!track) throw new Error("没有可用的麦克风轨道")
       attachLocalMicrophoneTrack(track)
       publicationStarted = true
       addLocalMediaTrack(pc, track, new MediaStream([track]))
@@ -5288,9 +5279,7 @@ export function useSfuChatRoom(
         // asking the poisoned one to negotiate a second video m-line.
         void mediaReconnectRef.current?.()
       }
-      setError(
-        err instanceof Error ? err.message : "Screen sharing was not started"
-      )
+      setError(err instanceof Error ? err.message : "屏幕共享未启动")
     }
   }, [
     closePublishedTrack,
@@ -5909,7 +5898,7 @@ export function useSfuChatRoom(
     async (attachmentId: string): Promise<RoomAttachmentRead> => {
       if (!attachmentId) throw new Error("attachmentId is required")
       const session = sessionRef.current
-      if (!session) throw new Error("Not connected to the room")
+      if (!session) throw new Error("未连接到房间")
       const response = await fetch("/api/room/attachments/read", {
         method: "POST",
         headers: {
@@ -6076,8 +6065,7 @@ export function useSfuChatRoom(
         },
         body: uploadBody,
       })
-      if (!response.ok)
-        throw new Error("Couldn't publish the Agent-readable copy of this file")
+      if (!response.ok) throw new Error("无法发布这个文件的 Agent 可读副本")
     },
     [roomName]
   )
@@ -6089,8 +6077,7 @@ export function useSfuChatRoom(
       const id = crypto.randomUUID()
       const mime = file.type || "application/octet-stream"
       const send = async () => {
-        if (file.size > MAX_FILE_SIZE)
-          throw new Error("File exceeds the 20 MB limit")
+        if (file.size > MAX_FILE_SIZE) throw new Error("文件超过 20 MB 上限")
         const channel = localFileChannelRef.current
         if (!channel) throw new Error("SFU file data channel is unavailable")
         await waitForDataChannelOpen(channel)
@@ -6192,10 +6179,10 @@ export function useSfuChatRoom(
       wakeAgent: boolean
     ): Promise<void> => {
       const requestId = taskRequestId.trim()
-      if (!requestId) throw new Error("This task is no longer active")
+      if (!requestId) throw new Error("这个任务已不再活跃")
       const session = sessionRef.current
-      if (!session) throw new Error("Not connected to the room")
-      if (file.size === 0) throw new Error("Empty files can't be attached")
+      if (!session) throw new Error("未连接到房间")
+      if (file.size === 0) throw new Error("空文件无法附加")
       let uploadType = agentTextMime(file)
       let uploadBody: ArrayBuffer | Blob = file
       if (isAgentImage(file)) {
@@ -6205,16 +6192,15 @@ export function useSfuChatRoom(
         // screenshot therefore works here too.
         const visionCopy = await createAgentVisionCopy(file)
         if (visionCopy.size > MAX_AGENT_ATTACHMENT_BYTES)
-          throw new Error("Task attachments are limited to 768 KB")
+          throw new Error("任务附件限制为 768 KB")
         uploadType = visionCopy.type || file.type
         uploadBody = await visionCopy.arrayBuffer()
       } else if (file.size > MAX_AGENT_ATTACHMENT_BYTES) {
         // A text-like source has no derived copy, so the raw Agent-readable
         // bound still applies to it.
-        throw new Error("Task attachments are limited to 768 KB")
+        throw new Error("任务附件限制为 768 KB")
       }
-      if (!uploadType)
-        throw new Error("Only images and text files can be attached to a task")
+      if (!uploadType) throw new Error("任务只能附加图片和文本文件")
       const response = await fetch("/api/room/attachments", {
         method: "POST",
         headers: {

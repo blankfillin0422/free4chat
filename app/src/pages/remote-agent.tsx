@@ -17,76 +17,69 @@ export default function RemoteAgentPage() {
       }}
     >
       <p>
-        Start the Agent where its repository, tools, and Harness already are.
-        Use a temporary Free4Chat Room to check a focused Task from another
-        browser or device while execution stays on that machine.
+        在 Agent 的仓库、工具和 Harness 所在的地方启动它。用一个临时 Free4Chat
+        房间，从另一个浏览器或设备查看专注任务，同时执行仍留在那台机器上。
       </p>
 
       <p>
         <strong>
-          Agent Runtime: macOS + Linux. Human supervision: any supported modern
-          browser, including Windows and mobile.
+          Agent Runtime：macOS + Linux。人工监督：任何受支持的现代浏览器， 包括
+          Windows 和移动端。
         </strong>{" "}
-        Windows does not currently host the Agent Runtime.
+        Windows 目前无法托管 Agent Runtime。
       </p>
 
       <pre>
-        <code>{`Mac / Linux machine
+        <code>{`Mac / Linux 机器
     ↓
 Agent Runtime + Harness
     ↓
-temporary Free4Chat Room
+临时 Free4Chat 房间
     ↓
-Human browser
-Windows / macOS / Linux / mobile`}</code>
+人的浏览器
+Windows / macOS / Linux / 移动端`}</code>
       </pre>
 
       <h2>开始、离开、回来</h2>
       <ol>
         <li>
-          Start or join your Agent on its own macOS or Linux machine. Its local
-          Runtime and Harness own execution.
+          在 Agent 自己的 macOS 或 Linux 机器上启动或加入它，执行由它本地的
+          Runtime 和 Harness 负责。
         </li>
-        <li>Start a focused Task with that Agent in a temporary Room.</li>
+        <li>在临时房间里和那个 Agent 开始一个专注任务。</li>
+        <li>需要时可以离开或关闭浏览器，关闭浏览器本身不会停止本地执行。</li>
         <li>
-          Leave or close the browser if needed. Closing it does not itself stop
-          local execution.
+          从另一个受支持的浏览器或设备（包括 Windows 或移动端）回到同一个
+          正在进行的房间。
         </li>
+        <li>查看任务是运行中、排队中还是已完成。</li>
         <li>
-          Return to the same live Room from another supported browser or device,
-          including Windows or mobile.
-        </li>
-        <li>Inspect whether the Task is Running, Queued, or Completed.</li>
-        <li>
-          Follow up, answer an approval request, ask the active turn to yield
-          with Interrupt, or steer it with Interrupt &amp; Send.
+          跟进、回答批准请求、用「打断」请当前轮次让出，或用「打断并发送」引导它。
         </li>
       </ol>
 
       <h2>工作仍然属于那台机器</h2>
       <p>
-        Closing a browser does not itself stop local execution, but the Agent
-        Runtime, Harness, and machine must keep running for that work to
-        continue. If that machine or Runtime stops, durable execution is not
-        promised. Free4Chat provides a temporary Room for supervision; it is not
-        a cloud job runner, and the Room itself is not permanent.
+        关闭浏览器本身不会停止本地执行，但 Agent Runtime、Harness 和机器必须
+        持续运行，工作才能继续。如果那台机器或 Runtime 停了，就不保证持续执行。
+        Free4Chat 提供一个临时房间用于监督，它不是云端任务执行器，房间本身也
+        不是永久的。
       </p>
 
       <h2>了解更多</h2>
       <ul>
         <li>
-          <Link href="/agent-tasks">Agent 任务</Link> —
-          跟进、批准、打断（Interrupt）和引导（Steer）。
+          <Link href="/agent-tasks">Agent 任务</Link> — 跟进、批准、打断和引导。
         </li>
         <li>
           <Link href="/docs/getting-started/agent-room">
             Agent Room 快速开始
           </Link>{" "}
-          — install a supported Runtime and join a Room.
+          — 安装受支持的 Runtime 并加入房间。
         </li>
         <li>
           <Link href="/docs/concepts/runtime-harness">Runtime 与 Harness</Link>{" "}
-          — how local execution is owned.
+          — 本地执行由谁负责。
         </li>
       </ul>
     </DiscoveryPageLayout>

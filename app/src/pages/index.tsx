@@ -93,7 +93,7 @@ export default function Home() {
               任务、离开、回来，并从另一台设备监督进度。无需注册，也没有永久工作区。
             </p>
             <p className="mx-auto mt-1 font-mono text-xs text-emerald-600 sm:leading-relaxed">
-              没有永久房间历史（No permanent Room history）—— 空房间会自动过期。
+              没有永久房间历史——空房间会自动过期。
             </p>
 
             <div className="mx-auto mt-8 w-full max-w-xl lg:max-w-5xl">
@@ -492,7 +492,7 @@ export default function Home() {
             </section>
 
             <nav
-              aria-label="Explore Free4Chat"
+              aria-label="探索 Free4Chat"
               className="w-full border-t border-emerald-900/60 py-10 text-left"
             >
               <p className="text-center font-mono text-xs font-bold uppercase tracking-widest text-emerald-600">

@@ -275,7 +275,7 @@ function ScreenShareViewer({
       <button
         className="absolute bottom-2 right-2 rounded bg-black/60 p-1 text-white hover:bg-black/80"
         onClick={enterFullscreen}
-        title="Fullscreen"
+        title="全屏"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -1125,9 +1125,7 @@ export default function RoomContent({
     // (buildParticipants is the single source of truth), so its length is the
     // connected count the participant grid already shows.
     const connectedCount = participants.length
-    const parts = [
-      `${connectedCount} participant${connectedCount === 1 ? "" : "s"}`,
-    ]
+    const parts = [`${connectedCount} 位参与者`]
     const taskActivity = activeTaskActivities[0]
     const roomActivity = activeTask
       ? undefined
@@ -1851,9 +1849,7 @@ export default function RoomContent({
           if (!started) {
             // FAIL CLOSED: no Task was created and the Human's brief is still
             // staged, so a Task can never start with missing context.
-            setTaskError(
-              "Could not attach the brief, so the task was not started. Your text is still here."
-            )
+            setTaskError("无法附加简报，任务未启动。你的文字还在。")
             return
           }
           pendingLocalTaskSummaries.current.push(briefSummary)
@@ -1884,7 +1880,7 @@ export default function RoomContent({
         // The New session path is structurally unchanged.
         const sent = sendCollabRequest(taskAgent.peerId, taskInstruction)
         if (!sent) {
-          setTaskError("Could not start the task. Check your connection.")
+          setTaskError("无法启动任务，请检查网络连接。")
           return
         }
         pendingLocalTaskSummaries.current.push(taskInstruction.trim())
@@ -1893,7 +1889,7 @@ export default function RoomContent({
       }
       const selection = taskSessionSelection
       if (!selection) {
-        setTaskError("Choose a local session to continue.")
+        setTaskError("请选择一个本地会话继续。")
         return
       }
       setTaskError("")
@@ -2294,8 +2290,7 @@ export default function RoomContent({
   const wrappedSendFile = useCallback(
     async (file: File): Promise<void> => {
       const id = `${Date.now()}-${file.name}`
-      if (file.size > MAX_FILE_SIZE)
-        throw new Error("File exceeds the 20 MB limit")
+      if (file.size > MAX_FILE_SIZE) throw new Error("文件超过 20 MB 上限")
       umamiEvent("ChatActivity", {
         type: file.type.startsWith("image/") ? "image" : "file",
         roomHash: hashRoom(roomName),
@@ -2326,9 +2321,7 @@ export default function RoomContent({
           markFailed?.(error)
           setPendingFiles((prev) =>
             prev.map((f) =>
-              f.id === id
-                ? { ...f, error: true, errorMessage: "Failed to send" }
-                : f
+              f.id === id ? { ...f, error: true, errorMessage: "发送失败" } : f
             )
           )
           setTimeout(
@@ -2355,7 +2348,7 @@ export default function RoomContent({
       wakeAgent: boolean
     ): Promise<void> => {
       if (!activeTaskRequestId || activeTaskRequestId !== taskRequestId)
-        throw new Error("This task is no longer active")
+        throw new Error("这个任务已不再活跃")
       await sendTaskAttachment(file, taskRequestId, wakeAgent)
     },
     [activeTaskRequestId, sendTaskAttachment]
@@ -2372,7 +2365,7 @@ export default function RoomContent({
         (p) => p.screenShareEnabled
       ).length
       if (sharingCount >= 3) {
-        setScreenShareWarning("Max 3 screen shares allowed at once.")
+        setScreenShareWarning("最多同时允许 3 个屏幕共享。")
         setTimeout(() => setScreenShareWarning(""), 3000)
         return
       }
@@ -2618,9 +2611,9 @@ export default function RoomContent({
             aria-live="polite"
           >
             {diagnosticsCopyStatus === "copied"
-              ? "Copied"
+              ? "已复制"
               : diagnosticsCopyStatus === "failed"
-              ? "Copy failed"
+              ? "复制失败"
               : "复制诊断信息"}
           </button>
         </div>
@@ -2955,7 +2948,7 @@ export default function RoomContent({
                 Boolean(activeTaskGeneratedApp)) && (
                 <div
                   role="tablist"
-                  aria-label="Stage"
+                  aria-label="舞台"
                   data-testid="stage-switcher"
                   className={`scrollbar-thin z-10 flex-none gap-1 overflow-x-auto border-b border-gray-800 bg-gray-950/80 p-2 ${
                     isStageAppFullscreen ? "hidden" : "flex"
@@ -3446,7 +3439,7 @@ export default function RoomContent({
         >
           <div
             role="tablist"
-            aria-label="Room interactions"
+            aria-label="房间互动"
             data-testid="interaction-tablist"
             className="scrollbar-thin flex flex-none gap-1 overflow-x-auto border-b border-gray-800 bg-gray-950/60 px-3 py-2"
           >
@@ -3474,7 +3467,7 @@ export default function RoomContent({
                 onClick={() => setActiveInteraction(task.requestId)}
                 title={
                   taskIsUnavailable(task, participants)
-                    ? `${task.title} — unavailable`
+                    ? `${task.title} — 不可用`
                     : task.title
                 }
                 className={`flex max-w-52 shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-xs transition ${
@@ -3485,7 +3478,7 @@ export default function RoomContent({
               >
                 <span className="min-w-0 flex-1 truncate">{task.title}</span>
                 <span
-                  aria-label={`Status ${task.status}`}
+                  aria-label={`状态 ${task.status}`}
                   className="text-[10px] opacity-70"
                 >
                   {task.status === "Completed"
@@ -3851,7 +3844,7 @@ export default function RoomContent({
                     <label className="mb-3 block text-xs text-gray-300">
                       模式
                       <select
-                        aria-label="Harness-native mode"
+                        aria-label="Harness 原生模式"
                         value={taskSessionModeId}
                         disabled={taskStarting}
                         onChange={(event) =>
