@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react"
+import {
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react"
 import { describe, expect, it, vi } from "vitest"
 
 vi.mock("next/router", () => ({
@@ -81,8 +87,11 @@ describe("Home page", () => {
     expect(
       screen.getByRole("link", { name: "AI Agent 房间 →" })
     ).toHaveAttribute("href", "/ai-agent-room")
+    const exploreNav = screen.getByRole("navigation", {
+      name: "探索 Free4Chat",
+    })
     expect(
-      screen.getByRole("link", { name: "多 Agent 协作 →" })
+      within(exploreNav).getByRole("link", { name: "多 Agent 协作 →" })
     ).toHaveAttribute("href", "/multi-agent-collaboration")
     expect(screen.getByRole("link", { name: "Room App →" })).toHaveAttribute(
       "href",
