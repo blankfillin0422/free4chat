@@ -20,6 +20,8 @@ export function buildRoomInvite(roomId: string): RoomInviteDescriptorV1 {
     kind: ROOM_INVITE_KIND,
     version: 1,
     roomId,
-    roomUrl: `https://chat.bf1.bbroot.com/room?id=${encodeURIComponent(roomId)}`,
+    roomUrl: `https://chat.bf1.bbroot.com/room?id=${encodeURIComponent(
+      roomId
+    )}`,
   }
 }

@@ -15,7 +15,7 @@ const docsNav = JSON.parse(
   readFileSync(join(ROOT, "../docs/en/navigation.json"), "utf-8")
 ) as DocsNavigation
 const docsUrls = flattenDocsPages(docsNav).map(
-  (page) => `https://www.free4.chat${docsPathFromSlug(page.slug)}`
+  (page) => `https://chat.bf1.bbroot.com${docsPathFromSlug(page.slug)}`
 )
 
 describe("robots.txt", () => {
@@ -37,10 +37,10 @@ describe("robots.txt", () => {
 
   it("points to the sitemap", () => {
     expect(robots).toMatch(
-      /Sitemap:\s*https:\/\/www\.free4\.chat\/sitemap\.xml/
+      /Sitemap:\s*https:\/\/chat.bf1.bbroot.com\/sitemap\.xml/
     )
     expect(robots).toMatch(
-      /Sitemap:\s*https:\/\/www\.free4\.chat\/apps-sitemap\.xml/
+      /Sitemap:\s*https:\/\/chat.bf1.bbroot.com\/apps-sitemap\.xml/
     )
   })
 })
@@ -58,14 +58,14 @@ describe("sitemap.xml", () => {
   it("lists exactly the shipped public/discovery pages plus every docs route", () => {
     expect(new Set(locs)).toEqual(
       new Set([
-        "https://www.free4.chat/",
-        "https://www.free4.chat/use-cases",
-        "https://www.free4.chat/remote-agent",
-        "https://www.free4.chat/temporary-chat-room",
-        "https://www.free4.chat/agent-tasks",
-        "https://www.free4.chat/ai-agent-room",
-        "https://www.free4.chat/multi-agent-collaboration",
-        "https://www.free4.chat/privacy",
+        "https://chat.bf1.bbroot.com/",
+        "https://chat.bf1.bbroot.com/use-cases",
+        "https://chat.bf1.bbroot.com/remote-agent",
+        "https://chat.bf1.bbroot.com/temporary-chat-room",
+        "https://chat.bf1.bbroot.com/agent-tasks",
+        "https://chat.bf1.bbroot.com/ai-agent-room",
+        "https://chat.bf1.bbroot.com/multi-agent-collaboration",
+        "https://chat.bf1.bbroot.com/privacy",
         ...docsUrls,
       ])
     )
@@ -74,13 +74,13 @@ describe("sitemap.xml", () => {
   it("leaves App discovery and its sitemap to the Lab control plane", () => {
     expect(existsSync(join(ROOT, "src/pages/apps/index.tsx"))).toBe(false)
     expect(existsSync(join(ROOT, "src/pages/apps/whiteboard.tsx"))).toBe(false)
-    expect(locs).not.toContain("https://www.free4.chat/apps")
-    expect(locs).not.toContain("https://www.free4.chat/apps/whiteboard")
+    expect(locs).not.toContain("https://chat.bf1.bbroot.com/apps")
+    expect(locs).not.toContain("https://chat.bf1.bbroot.com/apps/whiteboard")
   })
 
   it("treats /docs/reference/mcp as the canonical MCP URL, never the legacy /developers/mcp", () => {
-    expect(locs).not.toContain("https://www.free4.chat/developers/mcp")
-    expect(locs).toContain("https://www.free4.chat/docs/reference/mcp")
+    expect(locs).not.toContain("https://chat.bf1.bbroot.com/developers/mcp")
+    expect(locs).toContain("https://chat.bf1.bbroot.com/docs/reference/mcp")
   })
 
   it("covers every docs navigation entry, so a new docs page without a sitemap entry fails here", () => {
@@ -94,9 +94,9 @@ describe("sitemap.xml", () => {
     for (const loc of locs) {
       // Anchored to the site-root /room page: /docs/concepts/room is a
       // legitimate static docs route, ephemeral room URLs are not.
-      expect(loc).not.toMatch(/^https:\/\/www\.free4\.chat\/room\b/)
+      expect(loc).not.toMatch(/^https:\/\/chat.bf1.bbroot.com\/room\b/)
       expect(loc).not.toContain("?")
-      expect(loc).not.toBe("https://www.free4.chat/mcp")
+      expect(loc).not.toBe("https://chat.bf1.bbroot.com/mcp")
     }
   })
 
@@ -124,7 +124,7 @@ describe("_document.tsx", () => {
 
   it("advertises the site-wide llms.txt through the standard describedby link relation", () => {
     expect(source).toContain('rel="describedby"')
-    expect(source).toContain('href="https://www.free4.chat/llms.txt"')
+    expect(source).toContain('href="https://chat.bf1.bbroot.com/llms.txt"')
   })
 })
 

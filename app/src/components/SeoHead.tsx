@@ -1,6 +1,6 @@
 import Head from "next/head"
 
-const SITE_ORIGIN = "https://www.free4.chat"
+const SITE_ORIGIN = "https://chat.bf1.bbroot.com"
 
 export interface SeoHeadProps {
   title: string

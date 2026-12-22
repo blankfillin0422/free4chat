@@ -18,7 +18,7 @@ describe("buildAgentInvitePrompt stable invariants", () => {
   const text = flat(prompt)
 
   it("points at the official agent.md contract as the single bootstrap owner", () => {
-    expect(text).toContain("https://www.free4.chat/agent.md")
+    expect(text).toContain("https://chat.bf1.bbroot.com/agent.md")
     expect(text).toContain("follow its current official bootstrap contract")
     expect(text).toContain("single source of truth")
   })

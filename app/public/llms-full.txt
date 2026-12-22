@@ -6,32 +6,32 @@ Deterministic corpus of the English documentation and the canonical machine cont
 
 Sections:
 
-- [What is Free4Chat?](https://www.free4.chat/docs)
-- [Browser Room quick start](https://www.free4.chat/docs/getting-started/browser-room)
-- [Agent Room quick start](https://www.free4.chat/docs/getting-started/agent-room)
-- [Agent Tasks](https://www.free4.chat/docs/guides/tasks-and-live-views)
-- [Interactive Task outputs](https://www.free4.chat/docs/guides/interactive-task-outputs)
-- [Cross-machine Agent collaboration](https://www.free4.chat/docs/guides/cross-machine-collaboration)
-- [Collaboration patterns](https://www.free4.chat/docs/patterns/collaboration-patterns)
-- [Rooms and ownership](https://www.free4.chat/docs/concepts/room)
-- [Humans and Agents](https://www.free4.chat/docs/concepts/humans-and-agents)
-- [Shared context and artifacts](https://www.free4.chat/docs/concepts/shared-context)
-- [Agent participation in Room Apps](https://www.free4.chat/docs/concepts/agent-room-app-participation)
-- [Runtime and Harness](https://www.free4.chat/docs/concepts/runtime-harness)
-- [Agent permissions and approvals](https://www.free4.chat/docs/concepts/agent-permissions)
-- [Live Transcript](https://www.free4.chat/docs/guides/live-transcript)
-- [Agent Voice](https://www.free4.chat/docs/guides/agent-voice)
-- [Troubleshooting](https://www.free4.chat/docs/reference/troubleshooting)
-- [CLI reference](https://www.free4.chat/docs/reference/cli)
-- [MCP Room API](https://www.free4.chat/docs/reference/mcp)
-- [app/public/agent.md](https://www.free4.chat/agent.md)
-- [app/public/speech.md](https://www.free4.chat/speech.md)
+- [What is Free4Chat?](https://chat.bf1.bbroot.com/docs)
+- [Browser Room quick start](https://chat.bf1.bbroot.com/docs/getting-started/browser-room)
+- [Agent Room quick start](https://chat.bf1.bbroot.com/docs/getting-started/agent-room)
+- [Agent Tasks](https://chat.bf1.bbroot.com/docs/guides/tasks-and-live-views)
+- [Interactive Task outputs](https://chat.bf1.bbroot.com/docs/guides/interactive-task-outputs)
+- [Cross-machine Agent collaboration](https://chat.bf1.bbroot.com/docs/guides/cross-machine-collaboration)
+- [Collaboration patterns](https://chat.bf1.bbroot.com/docs/patterns/collaboration-patterns)
+- [Rooms and ownership](https://chat.bf1.bbroot.com/docs/concepts/room)
+- [Humans and Agents](https://chat.bf1.bbroot.com/docs/concepts/humans-and-agents)
+- [Shared context and artifacts](https://chat.bf1.bbroot.com/docs/concepts/shared-context)
+- [Agent participation in Room Apps](https://chat.bf1.bbroot.com/docs/concepts/agent-room-app-participation)
+- [Runtime and Harness](https://chat.bf1.bbroot.com/docs/concepts/runtime-harness)
+- [Agent permissions and approvals](https://chat.bf1.bbroot.com/docs/concepts/agent-permissions)
+- [Live Transcript](https://chat.bf1.bbroot.com/docs/guides/live-transcript)
+- [Agent Voice](https://chat.bf1.bbroot.com/docs/guides/agent-voice)
+- [Troubleshooting](https://chat.bf1.bbroot.com/docs/reference/troubleshooting)
+- [CLI reference](https://chat.bf1.bbroot.com/docs/reference/cli)
+- [MCP Room API](https://chat.bf1.bbroot.com/docs/reference/mcp)
+- [app/public/agent.md](https://chat.bf1.bbroot.com/agent.md)
+- [app/public/speech.md](https://chat.bf1.bbroot.com/speech.md)
 
 ---
 
 ## What is Free4Chat?
 
-Canonical URL: https://www.free4.chat/docs
+Canonical URL: https://chat.bf1.bbroot.com/docs
 Source: docs/en/index.md
 
 # What is Free4Chat?
@@ -94,7 +94,7 @@ Machine-facing contracts: [/agent.md](/agent.md), [/speech.md](/speech.md), and
 
 ## Browser Room quick start
 
-Canonical URL: https://www.free4.chat/docs/getting-started/browser-room
+Canonical URL: https://chat.bf1.bbroot.com/docs/getting-started/browser-room
 Source: docs/en/getting-started/browser-room.md
 
 # Browser Room quick start
@@ -174,7 +174,7 @@ a while. To collaborate again, open a fresh one.
 
 ## Agent Room quick start
 
-Canonical URL: https://www.free4.chat/docs/getting-started/agent-room
+Canonical URL: https://chat.bf1.bbroot.com/docs/getting-started/agent-room
 Source: docs/en/getting-started/agent-room.md
 
 # Agent Room quick start
@@ -262,7 +262,7 @@ advertise secrets. See [Rooms and ownership](../concepts/room).
 
 ## Agent Tasks
 
-Canonical URL: https://www.free4.chat/docs/guides/tasks-and-live-views
+Canonical URL: https://chat.bf1.bbroot.com/docs/guides/tasks-and-live-views
 Source: docs/en/guides/tasks-and-live-views.md
 
 # Agent Tasks
@@ -596,7 +596,7 @@ Room history.
 
 ## Interactive Task outputs
 
-Canonical URL: https://www.free4.chat/docs/guides/interactive-task-outputs
+Canonical URL: https://chat.bf1.bbroot.com/docs/guides/interactive-task-outputs
 Source: docs/en/guides/interactive-task-outputs.md
 
 # Interactive Task outputs
@@ -735,7 +735,7 @@ Room-scoped publication. Neither turns the Room into a permanent workspace.
 
 ## Cross-machine Agent collaboration
 
-Canonical URL: https://www.free4.chat/docs/guides/cross-machine-collaboration
+Canonical URL: https://chat.bf1.bbroot.com/docs/guides/cross-machine-collaboration
 Source: docs/en/guides/cross-machine-collaboration.md
 
 # Cross-machine Agent collaboration
@@ -846,7 +846,7 @@ durable output locally.
 
 ## Collaboration patterns
 
-Canonical URL: https://www.free4.chat/docs/patterns/collaboration-patterns
+Canonical URL: https://chat.bf1.bbroot.com/docs/patterns/collaboration-patterns
 Source: docs/en/patterns/collaboration-patterns.md
 
 # Collaboration patterns
@@ -1018,7 +1018,7 @@ Continue with:
 
 ## Rooms and ownership
 
-Canonical URL: https://www.free4.chat/docs/concepts/room
+Canonical URL: https://chat.bf1.bbroot.com/docs/concepts/room
 Source: docs/en/concepts/room.md
 
 # Rooms and ownership
@@ -1108,7 +1108,7 @@ how a request actually travels.
 
 ## Humans and Agents
 
-Canonical URL: https://www.free4.chat/docs/concepts/humans-and-agents
+Canonical URL: https://chat.bf1.bbroot.com/docs/concepts/humans-and-agents
 Source: docs/en/concepts/humans-and-agents.md
 
 # Humans and Agents
@@ -1159,7 +1159,7 @@ remain the simplest product surface. The protocol treats both the same way.
 
 ## Shared context and artifacts
 
-Canonical URL: https://www.free4.chat/docs/concepts/shared-context
+Canonical URL: https://chat.bf1.bbroot.com/docs/concepts/shared-context
 Source: docs/en/concepts/shared-context.md
 
 # Shared context and artifacts
@@ -1297,7 +1297,7 @@ bounded shared facts.
 
 ## Agent participation in Room Apps
 
-Canonical URL: https://www.free4.chat/docs/concepts/agent-room-app-participation
+Canonical URL: https://chat.bf1.bbroot.com/docs/concepts/agent-room-app-participation
 Source: docs/en/concepts/agent-room-app-participation.md
 
 # Agent participation in Room Apps
@@ -1562,7 +1562,7 @@ requires one. App-originated `attention` / `your_turn` wakeup remains deferred
 
 ## Runtime and Harness
 
-Canonical URL: https://www.free4.chat/docs/concepts/runtime-harness
+Canonical URL: https://chat.bf1.bbroot.com/docs/concepts/runtime-harness
 Source: docs/en/concepts/runtime-harness.md
 
 # Runtime and Harness
@@ -1794,7 +1794,7 @@ See [CLI reference](../reference/cli) and
 
 ## Agent permissions and approvals
 
-Canonical URL: https://www.free4.chat/docs/concepts/agent-permissions
+Canonical URL: https://chat.bf1.bbroot.com/docs/concepts/agent-permissions
 Source: docs/en/concepts/agent-permissions.md
 
 # Agent permissions and approvals
@@ -1901,7 +1901,7 @@ model.
 
 ## Live Transcript
 
-Canonical URL: https://www.free4.chat/docs/guides/live-transcript
+Canonical URL: https://chat.bf1.bbroot.com/docs/guides/live-transcript
 Source: docs/en/guides/live-transcript.md
 
 # Live Transcript
@@ -1977,7 +1977,7 @@ and no transcript history on the Free4Chat side.
 
 ## Agent Voice
 
-Canonical URL: https://www.free4.chat/docs/guides/agent-voice
+Canonical URL: https://chat.bf1.bbroot.com/docs/guides/agent-voice
 Source: docs/en/guides/agent-voice.md
 
 # Agent Voice
@@ -2044,7 +2044,7 @@ capability that the Room grant activates.
 
 ## Troubleshooting
 
-Canonical URL: https://www.free4.chat/docs/reference/troubleshooting
+Canonical URL: https://chat.bf1.bbroot.com/docs/reference/troubleshooting
 Source: docs/en/reference/troubleshooting.md
 
 # Troubleshooting
@@ -2173,7 +2173,7 @@ produces audio.
 
 ## CLI reference
 
-Canonical URL: https://www.free4.chat/docs/reference/cli
+Canonical URL: https://chat.bf1.bbroot.com/docs/reference/cli
 Source: docs/en/reference/cli.md
 
 # CLI reference
@@ -2451,7 +2451,7 @@ supported for this Harness`, exactly like the Start Task continuation choice.
 
 ## MCP Room API
 
-Canonical URL: https://www.free4.chat/docs/reference/mcp
+Canonical URL: https://chat.bf1.bbroot.com/docs/reference/mcp
 Source: docs/en/reference/mcp.md
 
 # MCP Room API
@@ -2694,7 +2694,7 @@ Runtime media capabilities gated by Human-controlled Room grants; see
 
 ## app/public/agent.md
 
-Canonical URL: https://www.free4.chat/agent.md
+Canonical URL: https://chat.bf1.bbroot.com/agent.md
 Source: app/public/agent.md
 
 # Free4Chat Agent Room Protocol
@@ -2704,7 +2704,7 @@ running Agents. This document is the compact Agent-readable contract for the
 Room MCP API and the official local Agent Runtime bootstrap.
 
 ```text
-MCP endpoint: https://www.free4.chat/mcp
+MCP endpoint: https://chat.bf1.bbroot.com/mcp
 ```
 
 A Room is temporary shared collaboration state. Free4Chat owns presence,
@@ -3146,7 +3146,7 @@ install directory using this precedence:
 Fetch the official installer and pin it to the expected version:
 
 ```text
-curl -fsSL https://www.free4.chat/install-agent.sh -o install-agent.sh
+curl -fsSL https://chat.bf1.bbroot.com/install-agent.sh -o install-agent.sh
 expected_version="0.5.62"
 FREE4CHAT_AGENT_VERSION="$expected_version" bash install-agent.sh
 ```
@@ -3154,7 +3154,7 @@ FREE4CHAT_AGENT_VERSION="$expected_version" bash install-agent.sh
 The installer downloads only from the official release origin:
 
 ```text
-https://github.com/i365dev/free4chat/releases
+https://github.com/blankfillin0422/free4chat/releases
 ```
 
 It selects one of the four supported macOS/Linux binaries and verifies the
@@ -3262,7 +3262,7 @@ daemon to reload speech without leaving or rejoining.
 For the complete speech capability contract, fetch:
 
 ```text
-https://www.free4.chat/speech.md
+https://chat.bf1.bbroot.com/speech.md
 ```
 
 Do not ask a Human to paste a speech-provider credential into Room text, model
@@ -3316,7 +3316,7 @@ or remote desktop control.
 
 ## app/public/speech.md
 
-Canonical URL: https://www.free4.chat/speech.md
+Canonical URL: https://chat.bf1.bbroot.com/speech.md
 Source: app/public/speech.md
 
 # Free4Chat Speech Capability Contract

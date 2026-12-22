@@ -18,7 +18,7 @@ import {
 } from "../../common/docsNav"
 
 const ROOT = process.cwd()
-const SITE_ORIGIN = "https://www.free4.chat"
+const SITE_ORIGIN = "https://chat.bf1.bbroot.com"
 
 const nav: DocsNavigation = loadDocsNavigation()
 const pages = flattenDocsPages(nav)
@@ -184,7 +184,7 @@ describe("llms.txt", () => {
       `${SITE_ORIGIN}/docs/reference/mcp`,
       `${SITE_ORIGIN}/agent.md`,
       `${SITE_ORIGIN}/speech.md`,
-      "https://github.com/i365dev/free4chat",
+      "https://github.com/blankfillin0422/free4chat",
     ]) {
       expect(llms).toContain(`(${link})`)
     }

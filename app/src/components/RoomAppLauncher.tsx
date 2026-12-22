@@ -21,7 +21,7 @@ import type { RoomAppDefinition } from "../common/roomApp"
  */
 
 /** The existing public App discovery page. Reached only by explicit click. */
-export const ROOM_APP_DISCOVERY_URL = "https://www.free4.chat/apps"
+export const ROOM_APP_DISCOVERY_URL = "https://chat.bf1.bbroot.com/apps"
 
 interface RoomAppLauncherProps {
   /** The current canonical catalog (Lab-owned; Core renders labels verbatim). */

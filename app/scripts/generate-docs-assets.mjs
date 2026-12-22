@@ -19,8 +19,8 @@ const here = dirname(fileURLToPath(import.meta.url))
 const appRoot = resolve(here, "..")
 const repoRoot = resolve(appRoot, "..")
 
-const SITE_ORIGIN = "https://www.free4.chat"
-const GITHUB_REPO = "https://github.com/i365dev/free4chat"
+const SITE_ORIGIN = "https://chat.bf1.bbroot.com"
+const GITHUB_REPO = "https://github.com/blankfillin0422/free4chat"
 
 const DOCS_EN_DIR = join(repoRoot, "docs", "en")
 const PUBLIC_DIR = join(appRoot, "public")
