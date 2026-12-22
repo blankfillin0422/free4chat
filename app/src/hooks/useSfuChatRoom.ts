@@ -125,7 +125,7 @@ class StaleReconnectCapabilityError extends Error {
   }
 }
 
-const MAX_FILE_SIZE = 20 * 1024 * 1024
+const MAX_FILE_SIZE = 100 * 1024 * 1024
 const FILE_CHUNK_SIZE = 32 * 1024
 const FILE_BUFFER_HIGH_WATER_MARK = 256 * 1024
 const FILE_BUFFER_LOW_WATER_MARK = 64 * 1024
@@ -589,7 +589,7 @@ async function createAgentVisionCopy(file: File): Promise<Blob> {
  * to this file, after that bounded copy has been published. It receives an
  * error instead when an applicable bounded copy could not be published, so the
  * composer keeps its draft truthful rather than releasing text into an Agent
- * context that is missing the attachment. The full 20 MB transfer is
+ * context that is missing the attachment. The full 100 MB transfer is
  * deliberately never awaited here.
  */
 interface RoomFileSendHooks {
@@ -6041,7 +6041,7 @@ export function useSfuChatRoom(
 
   /** #363 review (point 1): publish the bounded Agent-readable copy of one
    * Human Room file. This resolves only once the Room has accepted it, which
-   * is what the composer's release edge waits for — never the whole 20 MB
+   * is what the composer's release edge waits for — never the whole 100 MB
    * DataChannel transfer. */
   const publishAgentReadableCopy = useCallback(
     async (session: SfuSession, file: File): Promise<void> => {
@@ -6077,7 +6077,7 @@ export function useSfuChatRoom(
       const id = crypto.randomUUID()
       const mime = file.type || "application/octet-stream"
       const send = async () => {
-        if (file.size > MAX_FILE_SIZE) throw new Error("文件超过 20 MB 上限")
+        if (file.size > MAX_FILE_SIZE) throw new Error("文件超过 100 MB 上限")
         const channel = localFileChannelRef.current
         if (!channel) throw new Error("SFU file data channel is unavailable")
         await waitForDataChannelOpen(channel)
@@ -6097,7 +6097,7 @@ export function useSfuChatRoom(
         )
         // #363 review (point 1): decide the bounded Agent-readable copy up
         // front and publish it concurrently with the Human transfer, so the
-        // composer's release edge never waits for the whole 20 MB transfer. A
+        // composer's release edge never waits for the whole 100 MB transfer. A
         // file with no applicable bounded copy keeps today's plain initiation
         // edge, and a failed applicable copy is reported truthfully instead of
         // silently releasing the text.
@@ -6161,7 +6161,7 @@ export function useSfuChatRoom(
 
   // #363 A2: Human attachment inside an ACTIVE Task. This deliberately reuses
   // the existing bounded, task-correlated Room attachment API (same 768 KB
-  // Agent-readable bound, same ephemeral Room store) instead of the 20 MB
+  // Agent-readable bound, same ephemeral Room store) instead of the 100 MB
   // Human DataChannel transfer, and it always carries the exact active
   // taskRequestId so the Room can fail closed on a stale or unknown Task.
   //

@@ -355,7 +355,7 @@ describe("Active Task composer attachments (#363 A2)", () => {
 
     // Attachment only: the composer asks the Room to wake the Task Agent.
     expect(onSendTaskFile).toHaveBeenCalledWith(file, "task-42", true)
-    // Never the ordinary 20 MB Room DataChannel transfer.
+    // Never the ordinary 100 MB Room DataChannel transfer.
     expect(onSendFile).not.toHaveBeenCalled()
     expect(screen.queryByTestId("composer-attachment")).toBeNull()
   })

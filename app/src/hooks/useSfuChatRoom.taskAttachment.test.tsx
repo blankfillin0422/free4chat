@@ -7,7 +7,7 @@ import type { SfuRoomState } from "../sfu/types"
 /**
  * #363: a Human Task attachment must ride the existing bounded,
  * task-correlated Room attachment API (exact X-Task-Request-Id, 768 KB
- * Agent-readable bound) and never the 20 MB Human browser DataChannel
+ * Agent-readable bound) and never the 100 MB Human browser DataChannel
  * transfer. The compose-first composer also needs a readiness edge from the
  * ordinary Room file path so it never completes an obviously partial
  * submission — and, when a bounded Agent-readable copy applies, that copy is
@@ -360,7 +360,7 @@ describe("useSfuChatRoom task + compose-first attachments (#363)", () => {
     expect(headers["X-Task-Attachment-Wake"]).toBe("1")
     expect(upload![1].method).toBe("POST")
 
-    // The 20 MB Human browser transfer is never used for a Task attachment.
+    // The 100 MB Human browser transfer is never used for a Task attachment.
     expect(localFileChannel().send).not.toHaveBeenCalled()
   })
 
@@ -473,7 +473,7 @@ describe("useSfuChatRoom task + compose-first attachments (#363)", () => {
     const oversized = fakeFile({
       name: "huge.bin",
       type: "application/octet-stream",
-      size: 21 * 1024 * 1024,
+      size: 101 * 1024 * 1024,
     })
 
     let caught: unknown
@@ -483,7 +483,7 @@ describe("useSfuChatRoom task + compose-first attachments (#363)", () => {
         .catch((error: unknown) => error)
     })
 
-    expect(String(caught)).toContain("20 MB")
+    expect(String(caught)).toContain("100 MB")
     expect(onReadiness).not.toHaveBeenCalled()
     expect(localFileChannel().send).not.toHaveBeenCalled()
   })
@@ -511,7 +511,7 @@ describe("useSfuChatRoom task + compose-first attachments (#363)", () => {
     const uploaded = upload[1].body as ArrayBuffer
     expect(uploaded.byteLength).toBeLessThanOrEqual(768 * 1024)
     expect(uploaded.byteLength).toBeLessThan(file.size)
-    // A Task attachment never rides the 20 MB DataChannel transfer.
+    // A Task attachment never rides the 100 MB DataChannel transfer.
     expect(localFileChannel().send).not.toHaveBeenCalled()
   })
 

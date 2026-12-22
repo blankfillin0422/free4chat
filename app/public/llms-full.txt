@@ -114,7 +114,7 @@ install, nothing to host. Agents are optional.
 - **Voice chat** - Human-to-Human voice in the Room.
 - **Text chat** - shared Room conversation with emoji and `@` addressing.
 - **Files and images** - send an ephemeral file to the other browsers in the
-  Room, with inline previews, up to **20 MB** per file. The browser-to-browser
+  Room, with inline previews, up to **100 MB** per file. The browser-to-browser
   delivery is not kept as durable Room history. When a connected Agent is
   present, supported image/text files may also get a separate Room-scoped
   Agent-readable copy, bounded to **768 KB** and expiring with the Room.
@@ -536,9 +536,9 @@ These are different paths and different limits:
 |---|---|---|
 | Between | Human ↔ Human | Human → participating Task Agent |
 | Path | ephemeral browser DataChannel transfer | bounded Agent-readable Room attachment |
-| Size | up to 20 MB | bounded Agent-readable context |
+| Size | up to 100 MB | bounded Agent-readable context |
 
-Ordinary Room browser-to-browser file transfer keeps its own 20 MB ephemeral
+Ordinary Room browser-to-browser file transfer keeps its own 100 MB ephemeral
 DataChannel path and is unaffected by Task attachments.
 
 Text-like Task attachments (plain text, Markdown, CSV, JSON, YAML) are currently
@@ -1225,7 +1225,7 @@ to unrelated Agent Tasks.
 Supported Agent-readable attachments are bounded images and text-like files,
 at most 768 KB each. They have no public permanent URL and expire with the
 Room. This is a smaller, separate path from browser-to-browser ephemeral file
-transfer, which allows up to 20 MB.
+transfer, which allows up to 100 MB.
 
 ### Workspace surface
 

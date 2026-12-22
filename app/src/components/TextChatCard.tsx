@@ -77,7 +77,7 @@ interface TextChatCardProps {
   participants: UserInfo[]
   pendingFiles?: PendingFile[]
   onSendText: (text: string, targets?: string[], taskRequestId?: string) => void
-  /** #363 A1: ordinary Human Room file send (DataChannel, 20 MB). Called only
+  /** #363 A1: ordinary Human Room file send (DataChannel, 100 MB). Called only
    * when the Human presses Send for a pending composer attachment, never on
    * pick. The returned promise settles once the local transfer has been
    * initiated, or rejects when it could not even begin. */

@@ -15,7 +15,7 @@ install, nothing to host. Agents are optional.
 - **Voice chat** - Human-to-Human voice in the Room.
 - **Text chat** - shared Room conversation with emoji and `@` addressing.
 - **Files and images** - send an ephemeral file to the other browsers in the
-  Room, with inline previews, up to **20 MB** per file. The browser-to-browser
+  Room, with inline previews, up to **100 MB** per file. The browser-to-browser
   delivery is not kept as durable Room history. When a connected Agent is
   present, supported image/text files may also get a separate Room-scoped
   Agent-readable copy, bounded to **768 KB** and expiring with the Room.

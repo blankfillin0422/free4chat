@@ -101,7 +101,7 @@ function taskSessionConfigLabel(
   return collisionCount > 1 ? `${label} (${option.id})` : label
 }
 
-const MAX_FILE_SIZE = 20 * 1024 * 1024
+const MAX_FILE_SIZE = 100 * 1024 * 1024
 
 type TaskAgent = { peerId: string; name: string }
 
@@ -2283,14 +2283,14 @@ export default function RoomContent({
   // #363 review (point 1): the composer awaits this promise only until the
   // submission is ready to be released — the local DataChannel transfer has
   // genuinely begun and, when a bounded Agent-readable copy applies, that
-  // bounded copy has been published. The full 20 MB transfer is never awaited;
+  // bounded copy has been published. The full 100 MB transfer is never awaited;
   // the existing ephemeral "Sending…" timeline bubble keeps tracking it
   // exactly as before. A failed applicable copy rejects this promise so the
   // composer keeps a truthful draft instead of releasing the text.
   const wrappedSendFile = useCallback(
     async (file: File): Promise<void> => {
       const id = `${Date.now()}-${file.name}`
-      if (file.size > MAX_FILE_SIZE) throw new Error("文件超过 20 MB 上限")
+      if (file.size > MAX_FILE_SIZE) throw new Error("文件超过 100 MB 上限")
       umamiEvent("ChatActivity", {
         type: file.type.startsWith("image/") ? "image" : "file",
         roomHash: hashRoom(roomName),
@@ -2335,7 +2335,7 @@ export default function RoomContent({
   )
 
   // #363 A2: a Human attachment inside the ACTIVE Task rides the existing
-  // bounded, task-correlated Room attachment API — never the 20 MB Room
+  // bounded, task-correlated Room attachment API — never the 100 MB Room
   // DataChannel transfer — and never falls back to Room scope. The composer
   // owns the wake intent: an attachment-only submission wakes the Task Agent,
   // an attachment + text submission keeps the attachment as Task context so

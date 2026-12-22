@@ -24,7 +24,7 @@ import type { RoomAttachmentProjection } from "../room/types"
 
 /**
  * #363: Room/active-Task attachment wiring. The Room composer keeps the
- * existing 20 MB DataChannel transfer, the active Task composer uses the
+ * existing 100 MB DataChannel transfer, the active Task composer uses the
  * bounded task-correlated attachment API instead, and a Human Task
  * attachment is visible only inside its own Task interaction.
  */
@@ -273,20 +273,20 @@ describe("Room composer attachment transfer (#363 A1)", () => {
     expect(sendTextMessage).not.toHaveBeenCalled()
   })
 
-  it("keeps the draft and reports the 20 MB bound without starting a transfer", async () => {
+  it("keeps the draft and reports the 100 MB bound without starting a transfer", async () => {
     const sendFileMessage = vi.fn()
     const { container } = renderRoom({ sendFileMessage })
     const oversized = {
       name: "huge.bin",
       type: "application/octet-stream",
-      size: 21 * 1024 * 1024,
+      size: 101 * 1024 * 1024,
     } as unknown as File
 
     pickFile(container, oversized)
     fireEvent.click(screen.getByLabelText("发送消息"))
 
     await waitFor(() =>
-      expect(screen.getByRole("alert")).toHaveTextContent("20 MB")
+      expect(screen.getByRole("alert")).toHaveTextContent("100 MB")
     )
     expect(sendFileMessage).not.toHaveBeenCalled()
     expect(screen.getByTestId("composer-attachment")).toBeInTheDocument()

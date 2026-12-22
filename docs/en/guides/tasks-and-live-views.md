@@ -269,9 +269,9 @@ These are different paths and different limits:
 |---|---|---|
 | Between | Human ↔ Human | Human → participating Task Agent |
 | Path | ephemeral browser DataChannel transfer | bounded Agent-readable Room attachment |
-| Size | up to 20 MB | bounded Agent-readable context |
+| Size | up to 100 MB | bounded Agent-readable context |
 
-Ordinary Room browser-to-browser file transfer keeps its own 20 MB ephemeral
+Ordinary Room browser-to-browser file transfer keeps its own 100 MB ephemeral
 DataChannel path and is unaffected by Task attachments.
 
 Text-like Task attachments (plain text, Markdown, CSV, JSON, YAML) are currently
