@@ -3,10 +3,15 @@ import { join } from "node:path"
 
 import { describe, expect, it } from "vitest"
 
-// #406 PR 1: a production fresh-Human session must stay Turnstile-protected.
-// These are contract assertions over the checked-in deploy workflow and the
-// deterministic local E2E seam, so re-introducing a *default* production
-// bypass fails here instead of silently reaching the deployed Worker.
+// FORK: this fork deliberately disables Turnstile admission in production.
+// The Worker already skips Siteverify (TURNSTILE_DISABLED=true in
+// wrangler.jsonc), so the browser widget provides no protection — it only
+// loads the challenge script and logs a postMessage origin error on every
+// join. The deploy workflow therefore sets the client-side kill switch, and
+// these contract assertions pin that fork policy in place instead of the
+// upstream "admission stays enabled" guard. Re-enabling Turnstile here means
+// removing the bypass on both sides (wrangler.jsonc AND deploy-web.yml) and
+// flipping this test back.
 //
 // Deliberately not a YAML parse: the invariant is "no production step sets a
 // Turnstile disable switch or materializes the server secret", which a few
@@ -26,13 +31,13 @@ function effectiveLines(file: string): string {
     .join("\n")
 }
 
-describe("production deploy keeps Turnstile admission enabled", () => {
+describe("production deploy keeps Turnstile admission disabled (fork policy)", () => {
   const deployWorkflow = effectiveLines(
     read("../.github/workflows/deploy-web.yml")
   )
 
-  it("never sets the client-side Turnstile kill switch in a production build", () => {
-    expect(deployWorkflow).not.toContain("NEXT_PUBLIC_TURNSTILE_DISABLED")
+  it("sets the client-side Turnstile kill switch in a production build", () => {
+    expect(deployWorkflow).toContain('NEXT_PUBLIC_TURNSTILE_DISABLED: "1"')
   })
 
   it("never passes the server-side Turnstile bypass to wrangler deploy", () => {
