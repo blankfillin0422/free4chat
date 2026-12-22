@@ -119,6 +119,8 @@ jobs:
         working-directory: app
         env:
           NEXT_PUBLIC_TURNSTILE_SITE_KEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITE_KEY }}
+          NEXT_PUBLIC_TURNSTILE_DISABLED: "1"
+          NEXT_PUBLIC_ROOM_APPS_DISABLED: "1"
 
       # Copy prerendered pages (the /docs routes) into the Workers static
       # assets bundle. The deploy job bypasses `opennextjs-cloudflare deploy`
