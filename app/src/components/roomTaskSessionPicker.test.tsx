@@ -154,7 +154,7 @@ describe("Start Task with an existing local session (#409)", () => {
     expect(await screen.findByTestId("task-session-list")).toBeInTheDocument()
     expect(screen.getByText("Fix shooter interpolation")).toBeInTheDocument()
     expect(
-      screen.getByText(/~\/workspace\/free4chat · 38 min ago/)
+      screen.getByText(/~\/workspace\/free4chat · 38 分钟前/)
     ).toBeInTheDocument()
   })
 

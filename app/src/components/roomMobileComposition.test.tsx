@@ -350,9 +350,7 @@ describe("RoomContent — narrow-screen composition", () => {
       screen.getByRole("button", { name: "邀请 Agent" })
     ).toBeInTheDocument()
     expect(screen.getByRole("button", { name: "实时转录" })).toBeInTheDocument()
-    expect(
-      screen.getByRole("button", { name: "开启麦克风" })
-    ).toBeInTheDocument()
+    expect(screen.getByTestId("room-mic-control")).toBeInTheDocument()
     expect(screen.getAllByRole("button", { name: "离开" })).toHaveLength(2)
     expect(screen.queryByRole("button", { name: "房间聊天" })).toBeNull()
     expect(screen.queryByTestId("room-mobile-sheet-close")).toBeNull()

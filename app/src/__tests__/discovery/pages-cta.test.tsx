@@ -67,7 +67,7 @@ describe("Discovery pages — CTA analytics", () => {
     },
     {
       Component: MultiAgentCollaborationPage,
-      label: "Bring your Agent",
+      label: "带上你的 Agent",
       page: "multi-agent-collaboration",
       target: "bring-agent",
     },

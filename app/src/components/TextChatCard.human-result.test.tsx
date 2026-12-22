@@ -126,7 +126,7 @@ describe("Human terminal result wiring (#121)", () => {
 
     // Clicking Mark failed opens the composer; fill the note and submit.
     fireEvent.click(screen.getByText("标记为失败"))
-    const field = screen.getByPlaceholderText("Why did this fail?")
+    const field = screen.getByPlaceholderText("为什么失败了？")
     fireEvent.change(field, {
       target: { value: "  Could not verify: login page broken.  " },
     })

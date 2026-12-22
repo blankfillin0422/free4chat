@@ -411,7 +411,7 @@ describe("secondary action menu", () => {
     fireEvent.change(screen.getByPlaceholderText("问题…"), {
       target: { value: "Lunch?" },
     })
-    const options = screen.getAllByPlaceholderText(/Option/)
+    const options = screen.getAllByPlaceholderText(/选项/)
     fireEvent.change(options[0], { target: { value: "A" } })
     fireEvent.change(options[1], { target: { value: "B" } })
     fireEvent.click(screen.getByText("发送"))

@@ -396,7 +396,7 @@ describe("useSfuChatRoom task + compose-first attachments (#363)", () => {
         .catch((error: unknown) => error)
     })
 
-    expect(String(caught)).toContain("no longer active")
+    expect(String(caught)).toContain("不再活跃")
     const upload = taskUploadCall()
     expect(
       (upload![1].headers as Record<string, string>)["X-Task-Request-Id"]
@@ -417,7 +417,7 @@ describe("useSfuChatRoom task + compose-first attachments (#363)", () => {
         .catch((error: unknown) => error)
     })
 
-    expect(String(caught)).toContain("no longer active")
+    expect(String(caught)).toContain("不再活跃")
     expect(taskUploadCall()).toBeUndefined()
     expect(localFileChannel().send).not.toHaveBeenCalled()
   })

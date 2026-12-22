@@ -127,7 +127,7 @@ describe("compact Agent card density (#348)", () => {
       <UserCard {...agentCard({ voiceEnabled: true })} />
     )
 
-    const voice = getByRole("button", { name: "Mute Pi" })
+    const voice = getByRole("button", { name: "静音 Pi" })
     const row = getByTestId("compact-agent-controls")
     expect(voice.parentElement).toBe(row)
     expect(row).toHaveClass("flex-nowrap")

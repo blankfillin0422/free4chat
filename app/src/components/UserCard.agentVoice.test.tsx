@@ -39,7 +39,7 @@ describe("UserCard Agent Voice", () => {
     const { getByRole, queryByRole, rerender } = render(
       <UserCard {...card({ voiceEnabled: true })} />
     )
-    expect(getByRole("button", { name: "Mute Pi" })).not.toBeDisabled()
+    expect(getByRole("button", { name: "静音 Pi" })).not.toBeDisabled()
     rerender(<UserCard {...card({ voiceAvailable: false })} />)
     expect(queryByRole("button", { name: "Voice unavailable" })).toBeNull()
   })
