@@ -12,6 +12,7 @@ import {
   buildRoomInviteUrl,
   currentRoomAppCatalog,
   createRoomAppCatalogLoader,
+  loadProductionRoomAppCatalog,
   decodeRoomAppClientMessage,
   decodeRoomAppEnvelope,
   decodeRoomAppUnicastEnvelope,
@@ -230,6 +231,23 @@ describe("Room App host contract", () => {
       vi.fn(async () => new Response("{not-json", { status: 200 }))
     )
     await expect(malformedLoader()).resolves.toEqual(EMPTY_ROOM_APP_CATALOG)
+  })
+
+  it("never fetches the Lab catalog when Room Apps are disabled for the deployment", async () => {
+    vi.stubEnv("NEXT_PUBLIC_ROOM_APPS_DISABLED", "1")
+    const fetchCatalog = vi.fn(async () => {
+      throw new Error("fetch must not run")
+    })
+    vi.stubGlobal("fetch", fetchCatalog)
+    try {
+      await expect(loadProductionRoomAppCatalog()).resolves.toEqual(
+        EMPTY_ROOM_APP_CATALOG
+      )
+      expect(fetchCatalog).not.toHaveBeenCalled()
+    } finally {
+      vi.unstubAllEnvs()
+      vi.unstubAllGlobals()
+    }
   })
 
   it("loads and accepts a valid catalog when AbortSignal.timeout is unavailable", async () => {

@@ -108,8 +108,8 @@ export async function enterLocalRoom(
   page: Page,
   nickname: string
 ): Promise<Page> {
-  await page.getByLabel("Nickname").fill(nickname)
-  await page.getByRole("button", { name: /Go/i }).click()
+  await page.getByLabel("昵称").fill(nickname)
+  await page.getByRole("button", { name: "进入" }).click()
   // The Room is joined once the self participant card is mounted. On narrow
   // screens the Stage is intentionally display-hidden until the overflow opens,
   // so visibility is no longer a valid joined-state invariant (#430).

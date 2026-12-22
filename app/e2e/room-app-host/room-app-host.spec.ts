@@ -1,6 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
-import { FIXTURE_ROOM_APP_DOCUMENT } from "../fixtures/fixture-room-app-document"
 import {
   enterLocalRoom,
   installMediaShim,
@@ -12,10 +11,11 @@ import {
   FIXTURE_ROOM_APP_EXTRA_IDS,
   FIXTURE_ROOM_APP_EXTRA_LABELS,
   FIXTURE_ROOM_APP_ID,
-  FIXTURE_ROOM_APP_ORIGIN,
-  FIXTURE_ROOM_APP_PATHS,
-  fixtureRoomAppCatalogJson,
 } from "../fixtures/room-app-fixture"
+import {
+  installExternalRuntimeStubs,
+  installFixtureRoomApp,
+} from "../fixtures/external-stubs"
 
 /**
  * Core Room App host compatibility gate (#398).
@@ -43,66 +43,6 @@ const WARP_VIEWPORTS = [
   { name: "phone", width: 390, height: 844 },
 ] as const
 
-/** External runtime resources used by the production document. Fulfilling them
- * locally keeps this gate hermetic (no Google Fonts, no analytics) and keeps CI
- * traffic out of the production analytics property. Content types must match
- * what the document requested: WebKit refuses a stylesheet served as script. */
-const EXTERNAL_RUNTIME_RESOURCES: Array<{
-  pattern: string
-  contentType: string
-}> = [
-  { pattern: "https://fonts.googleapis.com/**", contentType: "text/css" },
-  { pattern: "https://fonts.gstatic.com/**", contentType: "font/woff2" },
-  { pattern: "https://umami.bmpi.dev/**", contentType: "text/javascript" },
-  {
-    pattern: "https://www.googletagmanager.com/**",
-    contentType: "text/javascript",
-  },
-  {
-    pattern: "https://www.google-analytics.com/**",
-    contentType: "text/javascript",
-  },
-]
-
-function installExternalRuntimeStubs(page: Page) {
-  return Promise.all(
-    EXTERNAL_RUNTIME_RESOURCES.map(({ pattern, contentType }) =>
-      page.route(pattern, (route) =>
-        route.fulfill({ status: 200, contentType, body: "" })
-      )
-    )
-  )
-}
-
-/** Serves the fixture catalog and the fixture App at the trusted App origin. */
-async function installFixtureRoomApp(page: Page) {
-  await page.route(`${FIXTURE_ROOM_APP_ORIGIN}/**`, async (route) => {
-    const { pathname } = new URL(route.request().url())
-    if (pathname === "/_catalog.json") {
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        headers: { "access-control-allow-origin": "*" },
-        body: fixtureRoomAppCatalogJson(),
-      })
-      return
-    }
-    if (FIXTURE_ROOM_APP_PATHS.includes(pathname)) {
-      await route.fulfill({
-        status: 200,
-        contentType: "text/html; charset=utf-8",
-        body: FIXTURE_ROOM_APP_DOCUMENT,
-      })
-      return
-    }
-    await route.fulfill({
-      status: 404,
-      contentType: "text/plain",
-      body: "fixture: no such resource",
-    })
-  })
-}
-
 const host = (page: Page) => page.getByTestId("room-app-host")
 const appIframe = (page: Page) => page.getByTestId("room-app-iframe")
 const launcherEntry = (page: Page) => page.getByTestId("stage-apps-launcher")
@@ -128,11 +68,9 @@ async function openRoomAppFromLauncher(page: Page) {
   await expect(launcher(page)).toHaveCount(0)
 }
 const exitControl = (page: Page) =>
-  page.locator(
-    '[data-testid="room-app-host"] button[aria-label="Exit fullscreen"]'
-  )
+  page.locator('[data-testid="room-app-host"] button[aria-label="退出全屏"]')
 const enterControl = (page: Page) =>
-  page.locator('[data-testid="room-app-host"] button[aria-label="Fullscreen"]')
+  page.locator('[data-testid="room-app-host"] button[aria-label="全屏"]')
 
 /** The control must fit inside the profile's viewport, not merely exist. */
 async function expectInsideViewport(page: Page, target: Locator, what: string) {
@@ -184,7 +122,7 @@ async function expectReceivesPointer(
     `${what} must own the pointer at its center (hit ${
       hit ? hit.tag : "nothing"
     })`
-  ).toBe("Exit fullscreen")
+  ).toBe("退出全屏")
 }
 
 const roomStage = (page: Page) => page.getByTestId("room-stage")
@@ -394,8 +332,8 @@ test("joining warp fills desktop and phone viewports", async ({
 
     try {
       await openLocalRoom(page, `warp-geometry-${viewport.name}-${Date.now()}`)
-      await page.getByLabel("Nickname").fill("Warp geometry")
-      await page.getByRole("button", { name: /Go/i }).click()
+      await page.getByLabel("昵称").fill("Warp geometry")
+      await page.getByRole("button", { name: "进入" }).click()
       await sessionRequestSeen
 
       const warp = page.getByTestId("room-joining-warp")
@@ -461,15 +399,15 @@ test("320px phone toolbar controls fit in a two-row grid", async ({
 
   const toolbar = page.getByTestId("room-header-toolbar")
   await expect(toolbar).toBeVisible()
-  for (const name of [
-    "Copy link",
-    "Invite Agent",
-    "Live Transcript",
-    "Enable microphone",
-  ]) {
-    await expect(page.getByRole("button", { name })).toBeVisible()
+  for (const name of ["复制链接", "邀请 Agent", "实时转录", "开启麦克风"]) {
+    // The fullscreen mic control shares the header mic's accessible name,
+    // so the lookup must stay inside the toolbar or strict mode sees two.
+    await expect(toolbar.getByRole("button", { name })).toBeVisible()
   }
-  await expect(page.getByRole("button", { name: "Leave" })).toBeVisible()
+  // Leave lives outside the toolbar (a mobile-sheet copy and a desktop
+  // header copy); exactly one is visible per breakpoint, so assert on the
+  // visible one instead of a name lookup that resolves to both.
+  await expect(page.locator("button.room-header-leave:visible")).toBeVisible()
   const geometry = await toolbar.evaluate((element) => {
     const buttons = Array.from(element.children).map((child) => {
       const { x, y, width, height } = child.getBoundingClientRect()
@@ -507,8 +445,8 @@ test("320px phone toolbar controls fit in a two-row grid", async ({
     path: testInfo.outputPath("room-layout-320x844.png"),
   })
   for (const [buttonName, dialogName] of [
-    ["Invite Agent", "Invite an Agent"],
-    ["Live Transcript", "Live Transcript"],
+    ["邀请 Agent", "邀请 Agent"],
+    ["实时转录", "实时转录"],
   ]) {
     await page.getByRole("button", { name: buttonName }).click()
     const dialog = page.getByRole("dialog", { name: dialogName })
@@ -519,7 +457,7 @@ test("320px phone toolbar controls fit in a two-row grid", async ({
     expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(320)
     await page.keyboard.press("Escape")
     await expect(dialog).toHaveCount(0)
-    if (buttonName === "Invite Agent") {
+    if (buttonName === "邀请 Agent") {
       await page.getByTestId("room-mobile-overflow").click()
       await expect(page.getByTestId("room-mobile-sheet")).toBeVisible()
     }
@@ -536,13 +474,10 @@ test("520px phone toolbar controls fit with full labels on one row", async ({
 
   const toolbar = page.getByTestId("room-header-toolbar")
   await expect(toolbar).toBeVisible()
-  for (const name of [
-    "Copy link",
-    "Invite Agent",
-    "Live Transcript",
-    "Enable microphone",
-  ]) {
-    await expect(page.getByRole("button", { name })).toBeVisible()
+  for (const name of ["复制链接", "邀请 Agent", "实时转录", "开启麦克风"]) {
+    // The fullscreen mic control shares the header mic's accessible name,
+    // so the lookup must stay inside the toolbar or strict mode sees two.
+    await expect(toolbar.getByRole("button", { name })).toBeVisible()
   }
   const geometry = await toolbar.evaluate((element) => {
     const controls = Array.from(element.children).flatMap((child) =>
@@ -770,13 +705,10 @@ test("Room App host contract survives open, fullscreen, exit, hide and reopen", 
           .length
     )
     expect(roomierColumns).toBe(2)
-    for (const name of [
-      "Copy link",
-      "Invite Agent",
-      "Live Transcript",
-      "Enable microphone",
-    ]) {
-      await expect(page.getByRole("button", { name })).toBeVisible()
+    for (const name of ["复制链接", "邀请 Agent", "实时转录", "开启麦克风"]) {
+      // The fullscreen mic control shares the header mic's accessible name,
+      // so the lookup must stay inside the toolbar or strict mode sees two.
+      await expect(toolbar.getByRole("button", { name })).toBeVisible()
     }
     await page.screenshot({
       path: testInfo.outputPath("room-layout-390x844.png"),
@@ -787,8 +719,8 @@ test("Room App host contract survives open, fullscreen, exit, hide and reopen", 
     if (isTwoPaneRoom(page)) return
 
     for (const [trigger, dialogName] of [
-      ["Invite Agent", "Invite an Agent"],
-      ["Live Transcript", "Live Transcript"],
+      ["邀请 Agent", "邀请 Agent"],
+      ["实时转录", "实时转录"],
     ]) {
       await page.getByRole("button", { name: trigger }).click()
       const dialog = page.getByRole("dialog", { name: dialogName })
@@ -826,7 +758,7 @@ test("Room App host contract survives open, fullscreen, exit, hide and reopen", 
     await expect(appIframe(page)).toBeVisible()
     await expect(host(page)).toHaveAttribute("data-layout", "stage")
     // The real bootstrap handshake completed inside the real sandbox.
-    await expect(host(page).getByText("ready")).toBeVisible()
+    await expect(host(page).getByText("就绪")).toBeVisible()
     await expect(fixtureFrame().getByTestId("fixture-status")).toHaveText(
       "ready"
     )
@@ -841,7 +773,7 @@ test("Room App host contract survives open, fullscreen, exit, hide and reopen", 
     await expectInsideViewport(page, appIframe(page), "App iframe")
     await expectInsideViewport(
       page,
-      host(page).getByRole("button", { name: "Fullscreen" }),
+      host(page).getByRole("button", { name: "全屏" }),
       "fullscreen control"
     )
     // Opening the App must not destroy the Room conversation.
@@ -879,7 +811,7 @@ test("Room App host contract survives open, fullscreen, exit, hide and reopen", 
       "false"
     )
     await expect(page.getByTestId("room-mobile-overflow")).toHaveText(
-      "← People & Stage"
+      "← 人员与舞台"
     )
 
     await page.getByTestId("room-mobile-overflow").click()
@@ -890,7 +822,7 @@ test("Room App host contract survives open, fullscreen, exit, hide and reopen", 
       "true"
     )
     await expect(page.getByTestId("room-mobile-overflow")).toHaveText(
-      "Room chat →"
+      "房间聊天 →"
     )
     expect(await stageIdentityStatus(page)).toBe("people-first")
     expect(await iframeIdentityStatus(page)).toBe("before-fullscreen")
@@ -967,7 +899,7 @@ test("Room App host contract survives open, fullscreen, exit, hide and reopen", 
   })
 
   await test.step("hide the App and keep the Room usable", async () => {
-    await host(page).getByRole("button", { name: "Close" }).click()
+    await host(page).getByRole("button", { name: "关闭" }).click()
     await expect(appIframe(page)).toBeHidden()
     await expect(page.getByTestId("room-stage")).toBeVisible()
     await expect(page.getByTestId("room-timeline")).toBeVisible()
@@ -986,13 +918,13 @@ test("Room App host contract survives open, fullscreen, exit, hide and reopen", 
     await stageAppButton(page).click()
     await expect(appIframe(page)).toBeVisible()
     await expect(host(page)).toHaveAttribute("data-layout", "stage")
-    await expect(host(page).getByText("ready")).toBeVisible()
+    await expect(host(page).getByText("就绪")).toBeVisible()
     await expect(fixtureFrame().getByTestId("fixture-status")).toHaveText(
       "ready"
     )
     await expectInsideViewport(
       page,
-      host(page).getByRole("button", { name: "Fullscreen" }),
+      host(page).getByRole("button", { name: "全屏" }),
       "fullscreen control after reopen"
     )
     await expectNoPageOverflow(page, "App reopened")
@@ -1000,7 +932,7 @@ test("Room App host contract survives open, fullscreen, exit, hide and reopen", 
 
   await test.step("the launcher is a searchable, bounded catalog surface", async () => {
     // Start from the Room: the launcher must be reachable without an App open.
-    await host(page).getByRole("button", { name: "Close" }).click()
+    await host(page).getByRole("button", { name: "关闭" }).click()
     await expect(appIframe(page)).toBeHidden()
     await launcherEntry(page).click()
     await expect(launcher(page)).toBeVisible()

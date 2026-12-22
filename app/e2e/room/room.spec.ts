@@ -9,6 +9,10 @@ import {
   joinLocalRoom,
   microphoneRequestCount,
 } from "../fixtures/local-room"
+import {
+  installExternalRuntimeStubs,
+  installFixtureRoomApp,
+} from "../fixtures/external-stubs"
 
 /**
  * Room control-plane E2E (#275) — two REAL browser pages, one REAL local
@@ -86,6 +90,16 @@ test("two browsers exchange a text message through the real local DO", async ({
     })
   }
 
+  // Hermetic like the Room App host gate: the production document loads
+  // Google Fonts, analytics and the Room App catalog from third-party
+  // origins. Fulfilling them locally keeps this test off the network — a
+  // flaky or blocked origin otherwise fails the strict no-console-errors
+  // assertion with tunnel errors that have nothing to do with the Room.
+  for (const page of [pageA, pageB]) {
+    await installExternalRuntimeStubs(page)
+    await installFixtureRoomApp(page)
+  }
+
   // #402: this is a non-voice Room flow; joining must never request a
   // microphone, so no synthetic device is installed and the counter must stay 0.
   for (const page of [pageA, pageB]) await installMicrophoneCallCounter(page)
@@ -103,7 +117,7 @@ test("two browsers exchange a text message through the real local DO", async ({
   })
 
   // Alice sends one text message.
-  await pageA.getByPlaceholder("Message the room or @ an Agent…").fill(MESSAGE)
+  await pageA.getByPlaceholder("给房间发消息，或 @ 一个 Agent…").fill(MESSAGE)
   await pageA.keyboard.press("Enter")
 
   // Bob renders Alice's message — it crossed the real WS/DO path.
@@ -123,7 +137,7 @@ test("two browsers exchange a text message through the real local DO", async ({
   expect(controlConnections).toBeGreaterThan(1)
   const recoveredMessage = "hello after control reconnect"
   await pageA
-    .getByPlaceholder("Message the room or @ an Agent…")
+    .getByPlaceholder("给房间发消息，或 @ 一个 Agent…")
     .fill(recoveredMessage)
   await pageA.keyboard.press("Enter")
   await expect(pageB.getByText(recoveredMessage).first()).toBeVisible({
@@ -137,7 +151,7 @@ test("two browsers exchange a text message through the real local DO", async ({
       new URL(response.url()).pathname === "/api/sfu/datachannels/close" &&
       response.request().method() === "PUT"
   )
-  await pageB.getByRole("button", { name: "Leave" }).first().click()
+  await pageB.getByRole("button", { name: "离开" }).first().click()
   await expect(pageA.getByText("Bob").first()).toBeHidden({
     timeout: 15_000,
   })

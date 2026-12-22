@@ -316,7 +316,17 @@ const serviceCatalogLoaders = new WeakMap<
 export function loadProductionRoomAppCatalog(
   service?: RoomAppCatalogService
 ): Promise<readonly RoomAppDefinition[]> {
-  if (!service) return loadBrowserRoomAppCatalog()
+  if (!service) {
+    // Fork/local stacks without a Lab catalog set
+    // NEXT_PUBLIC_ROOM_APPS_DISABLED=1: never fetch the author's catalog.
+    // It CORS-fails from any other origin, and the browser logs every failed
+    // request, so each room join (and each catalog refresh) would print a
+    // console error for an outcome the loader already handles as an empty
+    // catalog. This returns that same empty catalog without the request.
+    if (process.env.NEXT_PUBLIC_ROOM_APPS_DISABLED === "1")
+      return Promise.resolve(EMPTY_ROOM_APP_CATALOG)
+    return loadBrowserRoomAppCatalog()
+  }
   let loader = serviceCatalogLoaders.get(service)
   if (!loader) {
     loader = createRoomAppCatalogLoader((input, init) =>

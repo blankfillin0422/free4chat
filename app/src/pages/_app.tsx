@@ -25,7 +25,14 @@ function MyApp({ Component, pageProps }: AppProps): React.JSX.Element {
 
   return (
     <>
-      <Script src="https://cdnjs.cloudflare.com/ajax/libs/webrtc-adapter/8.1.2/adapter.js" />
+      {/*
+        WebRTC adapter shim, vendored as public/webrtc-adapter.js
+        (webrtc-adapter 8.1.2, previously loaded from cdnjs). Self-hosted so
+        a Room never depends on the CDN: when it is unreachable the browser
+        logs a failed request on every page load, and nothing in the app
+        needs the CDN copy — the file is identical, served same-origin.
+      */}
+      <Script src="/webrtc-adapter.js" />
       <div
         className={isRoomSurface ? "min-h-screen" : "retro-scope min-h-screen"}
       >
