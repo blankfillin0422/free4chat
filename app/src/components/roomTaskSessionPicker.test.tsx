@@ -94,7 +94,7 @@ function openModal(name = "Start task with Pi") {
 }
 
 function typeInstruction(text: string) {
-  fireEvent.change(screen.getByLabelText("What should this Agent do?"), {
+  fireEvent.change(screen.getByLabelText("这个 Agent 应该做什么？"), {
     target: { value: text },
   })
 }
@@ -115,7 +115,7 @@ describe("Start Task with an existing local session (#409)", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument()
     expect(screen.queryByTestId("task-session-mode")).toBeNull()
     expect(screen.queryByTestId("task-session-list")).toBeNull()
-    expect(screen.getByRole("button", { name: "Send" })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "发送" })).toBeInTheDocument()
   })
 
   it("offers New and Continue for a supporting Agent, defaulting to New with no discovery", () => {
@@ -137,9 +137,7 @@ describe("Start Task with an existing local session (#409)", () => {
     expect(hook.requestTaskSessions).not.toHaveBeenCalled()
     expect(screen.queryByTestId("task-session-list")).toBeNull()
     // New session keeps the ordinary submit label semantics.
-    expect(
-      screen.getByRole("button", { name: "Start task" })
-    ).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "开始任务" })).toBeInTheDocument()
   })
 
   it("discovers lazily and renders the recent sessions", async () => {
@@ -374,7 +372,7 @@ describe("Start Task with an existing local session (#409)", () => {
       "aria-selected",
       "true"
     )
-    expect(screen.getByLabelText("What should this Agent do?")).toHaveValue(
+    expect(screen.getByLabelText("这个 Agent 应该做什么？")).toHaveValue(
       "Continue fixing the interpolation bug"
     )
   })
@@ -396,10 +394,10 @@ describe("Start Task with an existing local session (#409)", () => {
     typeInstruction("Continue this work")
     fireEvent.click(screen.getByTestId("task-session-mode-continue"))
     fireEvent.click(await screen.findByTestId("task-session-row"))
-    fireEvent.click(screen.getByRole("button", { name: "Start task" }))
+    fireEvent.click(screen.getByRole("button", { name: "开始任务" }))
 
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Starting…" })).toBeDisabled()
+      expect(screen.getByRole("button", { name: "启动中…" })).toBeDisabled()
     )
     // The New-session path must NOT be used for a Continue start.
     expect(hook.sendCollabRequest).not.toHaveBeenCalled()
@@ -430,7 +428,7 @@ describe("Start Task with an existing local session (#409)", () => {
     typeInstruction("Continue this work")
     fireEvent.click(screen.getByTestId("task-session-mode-continue"))
     fireEvent.click(await screen.findByTestId("task-session-row"))
-    fireEvent.click(screen.getByRole("button", { name: "Start task" }))
+    fireEvent.click(screen.getByRole("button", { name: "开始任务" }))
 
     expect(
       await screen.findByText(
@@ -438,7 +436,7 @@ describe("Start Task with an existing local session (#409)", () => {
       )
     ).toBeInTheDocument()
     expect(screen.getByRole("dialog")).toBeInTheDocument()
-    expect(screen.getByLabelText("What should this Agent do?")).toHaveValue(
+    expect(screen.getByLabelText("这个 Agent 应该做什么？")).toHaveValue(
       "Continue this work"
     )
     expect(hook.sendCollabRequest).not.toHaveBeenCalled()
@@ -454,7 +452,7 @@ describe("Start Task with an existing local session (#409)", () => {
     typeInstruction("Continue this work")
     fireEvent.click(screen.getByTestId("task-session-mode-continue"))
     await screen.findByTestId("task-session-list")
-    expect(screen.getByRole("button", { name: "Start task" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "开始任务" })).toBeDisabled()
   })
 
   it("uses the ordinary collaboration request while New session is selected", async () => {
@@ -465,7 +463,7 @@ describe("Start Task with an existing local session (#409)", () => {
     )
     openModal()
     typeInstruction("A brand new task")
-    fireEvent.click(screen.getByRole("button", { name: "Start task" }))
+    fireEvent.click(screen.getByRole("button", { name: "开始任务" }))
     await waitFor(() =>
       expect(hook.sendCollabRequest).toHaveBeenCalledWith(
         "agent-pi",

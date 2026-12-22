@@ -12,7 +12,7 @@ describe("Home page", () => {
     render(<Home />)
 
     const heroHeading = screen.getByRole("heading", {
-      name: /open a room\. bring people and agents together\./i,
+      name: /打开一个房间。把人和 agent 聚在一起。/i,
     })
     expect(heroHeading).toBeInTheDocument()
     const pageContent = heroHeading.closest("main")?.firstElementChild
@@ -24,15 +24,15 @@ describe("Home page", () => {
       screen.getByText("FREE4CHAT://RELAY — LINK READY")
     ).toBeInTheDocument()
     const joinButton = screen.getByRole("button", {
-      name: "Warp In — Join Room",
+      name: "进入房间",
     })
     expect(joinButton).toBeInTheDocument()
-    expect(joinButton).toHaveTextContent("WARP IN →")
-    expect(screen.getByPlaceholderText("room_name")).toBeInTheDocument()
-    expect(screen.getByPlaceholderText("nickname")).toBeInTheDocument()
+    expect(joinButton).toHaveTextContent("进入房间 →")
+    expect(screen.getByPlaceholderText("房间名")).toBeInTheDocument()
+    expect(screen.getByPlaceholderText("昵称")).toBeInTheDocument()
     expect(
       screen.getByRole("link", {
-        name: "Create and join Rooms from the terminal →",
+        name: "从终端创建并加入 Room →",
       })
     ).toHaveAttribute("href", "/docs/getting-started/agent-room")
     expect(
@@ -40,28 +40,28 @@ describe("Home page", () => {
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        "Agent Runtime: macOS + Linux. Human supervision: supported browsers, including Windows and mobile."
+        "Agent Runtime：macOS + Linux。人工监督：支持的浏览器，包括 Windows 和移动设备。"
       )
     ).toBeInTheDocument()
 
     expect(
       screen.getByText(
-        "A bounded sandboxed mini-app with Room-shared state and explicit access to the originating Runtime's bounded local capabilities."
+        "一个有范围的沙箱小应用，带有 Room 共享状态，并可经明确操作访问来源 Runtime 有范围的本地能力。"
       )
     ).toBeInTheDocument()
     expect(
       screen.getByRole("heading", {
-        name: "Bring a local capability into the Room without moving it to the cloud.",
+        name: "把本地能力带进 Room，而不必把它搬上云。",
       })
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        "A Runtime can project a bounded semantic capability from an external Adapter. A Generated Task App can use it on an explicit Human action while local endpoints and credentials stay local."
+        "Runtime 可以通过外部 Adapter 投射一个有范围的语义能力。生成的任务 App 可以在人明确操作时使用它，而本地端点和凭证仍留在本地。"
       )
     ).toBeInTheDocument()
     expect(
       screen.getByRole("link", {
-        name: "How interactive Task outputs work →",
+        name: "交互式任务输出如何工作 →",
       })
     ).toHaveAttribute("href", "/docs/guides/interactive-task-outputs")
     expect(
@@ -74,25 +74,27 @@ describe("Home page", () => {
     // The homepage explore slots answer "what can I do with Free4Chat?" and
     // route to the product pages; docs and API entry points stay in the
     // footer, and the Agent quick start owns the developer card above.
+    expect(screen.getByRole("link", { name: "临时房间 →" })).toHaveAttribute(
+      "href",
+      "/temporary-chat-room"
+    )
     expect(
-      screen.getByRole("link", { name: "Temporary Rooms →" })
-    ).toHaveAttribute("href", "/temporary-chat-room")
-    expect(
-      screen.getByRole("link", { name: "AI Agent Rooms →" })
+      screen.getByRole("link", { name: "AI Agent 房间 →" })
     ).toHaveAttribute("href", "/ai-agent-room")
     expect(
-      screen.getByRole("link", { name: "Multi-Agent Collaboration →" })
+      screen.getByRole("link", { name: "多 Agent 协作 →" })
     ).toHaveAttribute("href", "/multi-agent-collaboration")
-    expect(screen.getByRole("link", { name: "Room Apps →" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Room App →" })).toHaveAttribute(
       "href",
       "/apps"
     )
     expect(
-      screen.getByRole("link", { name: "Explore use cases →" })
+      screen.getByRole("link", { name: "探索使用场景 →" })
     ).toHaveAttribute("href", "/use-cases")
-    expect(
-      screen.getByRole("link", { name: "Documentation →" })
-    ).toHaveAttribute("href", "/docs")
+    expect(screen.getByRole("link", { name: "文档 →" })).toHaveAttribute(
+      "href",
+      "/docs"
+    )
 
     // The stale immediate-expiry wording must not come back.
     expect(
@@ -109,19 +111,19 @@ describe("Home page", () => {
     render(<Home />)
 
     await waitFor(() => {
-      const room = screen.getByLabelText("Room") as HTMLInputElement
-      const nickname = screen.getByLabelText("Nickname") as HTMLInputElement
+      const room = screen.getByLabelText("房间名") as HTMLInputElement
+      const nickname = screen.getByLabelText("昵称") as HTMLInputElement
       expect(room.value).toMatch(/^[a-z]+-[a-z]+-[a-z0-9]+$/)
       expect(nickname.value).toMatch(/^[A-Z][a-z]+$/)
     })
 
-    fireEvent.click(screen.getByTitle("Randomize room name"))
-    fireEvent.click(screen.getByTitle("Randomize nickname"))
-    expect((screen.getByLabelText("Room") as HTMLInputElement).value).toMatch(
+    fireEvent.click(screen.getByTitle("随机生成房间名"))
+    fireEvent.click(screen.getByTitle("随机生成昵称"))
+    expect((screen.getByLabelText("房间名") as HTMLInputElement).value).toMatch(
       /^[a-z]+-[a-z]+-[a-z0-9]+$/
     )
-    expect(
-      (screen.getByLabelText("Nickname") as HTMLInputElement).value
-    ).toMatch(/^[A-Z][a-z]+$/)
+    expect((screen.getByLabelText("昵称") as HTMLInputElement).value).toMatch(
+      /^[A-Z][a-z]+$/
+    )
   })
 })

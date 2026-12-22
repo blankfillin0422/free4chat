@@ -98,10 +98,10 @@ describe("simplified Human/Agent room wiring (#305)", () => {
       screen.getByRole("button", { name: "Start task with Agent B" })
     )
     expect(screen.getByRole("dialog")).toBeTruthy()
-    fireEvent.change(screen.getByLabelText("What should this Agent do?"), {
+    fireEvent.change(screen.getByLabelText("这个 Agent 应该做什么？"), {
       target: { value: "Review TASK_T_MARKER" },
     })
-    fireEvent.click(screen.getByRole("button", { name: "Send" }))
+    fireEvent.click(screen.getByRole("button", { name: "发送" }))
     expect(sendCollabRequest).toHaveBeenCalledWith(
       "agent-b",
       "Review TASK_T_MARKER"

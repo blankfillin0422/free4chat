@@ -88,7 +88,7 @@ function openModal() {
 }
 
 function textarea() {
-  return screen.getByLabelText("What should this Agent do?")
+  return screen.getByLabelText("这个 Agent 应该做什么？")
 }
 
 function paste(text: string) {
@@ -119,7 +119,7 @@ describe("Start Task with a large pasted brief (#421)", () => {
     fireEvent.change(textarea(), {
       target: { value: "Fix the flaky task settlement test" },
     })
-    fireEvent.click(screen.getByRole("button", { name: "Send" }))
+    fireEvent.click(screen.getByRole("button", { name: "发送" }))
 
     expect(screen.queryByTestId("task-brief-chip")).toBeNull()
     expect(startTaskWithBrief).not.toHaveBeenCalled()
@@ -154,7 +154,7 @@ describe("Start Task with a large pasted brief (#421)", () => {
     )
 
     // A brief-only start is reachable: no empty Task trick required.
-    const submit = screen.getByRole("button", { name: "Send" })
+    const submit = screen.getByRole("button", { name: "发送" })
     expect(submit).toBeEnabled()
     fireEvent.click(submit)
 
@@ -183,7 +183,7 @@ describe("Start Task with a large pasted brief (#421)", () => {
     fireEvent.change(textarea(), {
       target: { value: "Ship the migration only" },
     })
-    fireEvent.click(screen.getByRole("button", { name: "Send" }))
+    fireEvent.click(screen.getByRole("button", { name: "发送" }))
 
     await screen.findByRole("button", { name: "Start task with Pi" })
     expect(startTaskWithBrief).toHaveBeenCalledTimes(1)
@@ -208,7 +208,7 @@ describe("Start Task with a large pasted brief (#421)", () => {
     openModal()
 
     paste(`# Context\n\n${"z".repeat(TASK_PASTE_ATTACHMENT_THRESHOLD + 10)}`)
-    fireEvent.click(screen.getByRole("button", { name: "Send" }))
+    fireEvent.click(screen.getByRole("button", { name: "发送" }))
 
     expect(
       await screen.findByText(/the task was not started/i)
@@ -236,7 +236,7 @@ describe("Start Task with a large pasted brief (#421)", () => {
       screen.getByText(/larger than a task brief can hold/i)
     ).toBeInTheDocument()
     // Nothing silently started; the primary action stays unavailable.
-    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled()
+    expect(screen.getByRole("button", { name: "发送" })).toBeDisabled()
     expect(startTaskWithBrief).not.toHaveBeenCalled()
   })
 
@@ -254,13 +254,11 @@ describe("Start Task with a large pasted brief (#421)", () => {
     openModal()
 
     paste(`# Context\n\n${"q".repeat(TASK_PASTE_ATTACHMENT_THRESHOLD + 10)}`)
-    fireEvent.click(
-      screen.getByRole("button", { name: "Remove the attached brief" })
-    )
+    fireEvent.click(screen.getByRole("button", { name: "移除已附加的简报" }))
     expect(screen.queryByTestId("task-brief-chip")).toBeNull()
 
     fireEvent.change(textarea(), { target: { value: "Short brief" } })
-    fireEvent.click(screen.getByRole("button", { name: "Send" }))
+    fireEvent.click(screen.getByRole("button", { name: "发送" }))
 
     expect(startTaskWithBrief).not.toHaveBeenCalled()
     expect(sendCollabRequest).toHaveBeenCalledWith("agent-pi", "Short brief")

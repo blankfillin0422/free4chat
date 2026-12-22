@@ -130,26 +130,26 @@ function RoomMicControl({
     micState === "requesting"
       ? fullscreen
         ? "…"
-        : "Enabling…"
+        : "开启中…"
       : micState === "live"
       ? fullscreen
-        ? "Mic"
-        : "Mic on"
+        ? "麦克风"
+        : "麦克风已开"
       : micState === "muted"
-      ? "Muted"
+      ? "已静音"
       : micState === "unavailable"
-      ? "Retry mic"
-      : "Enable mic"
+      ? "重试麦克风"
+      : "开启麦克风"
   const action =
     micState === "live"
-      ? "Mute microphone"
+      ? "关闭麦克风"
       : micState === "muted"
-      ? "Unmute microphone"
+      ? "取消麦克风静音"
       : micState === "requesting"
-      ? "Requesting microphone access"
+      ? "正在请求麦克风权限"
       : micState === "unavailable"
-      ? "Retry microphone access"
-      : "Enable microphone"
+      ? "重试麦克风权限"
+      : "开启麦克风"
   const tone =
     micState === "live"
       ? "border-emerald-600/60 text-emerald-200"
@@ -2441,17 +2441,15 @@ export default function RoomContent({
   if (connectionStatus === "failed") {
     return (
       <main className="flex min-h-screen flex-col items-center justify-center bg-gray-950 text-white">
-        <p className="mb-2 text-xl font-semibold text-gray-200">
-          Connection lost
-        </p>
+        <p className="mb-2 text-xl font-semibold text-gray-200">连接已断开</p>
         <p className="mb-6 text-sm text-gray-500">
-          {error || "Could not reconnect after multiple attempts."}
+          {error || "多次重连失败。"}
         </p>
         <button
           onClick={() => window.location.reload()}
           className="rounded-md bg-rose-600 px-6 py-2 text-sm font-medium text-white hover:bg-rose-500 focus:outline-none focus:ring focus:ring-yellow-400"
         >
-          Reload page
+          重新加载页面
         </button>
       </main>
     )
@@ -2480,18 +2478,15 @@ export default function RoomContent({
           <div className="flex flex-col items-center justify-center gap-4">
             {hasVerificationFailed ? (
               <>
-                <p className="text-lg font-semibold text-gray-200">
-                  Verification failed
-                </p>
+                <p className="text-lg font-semibold text-gray-200">验证失败</p>
                 <p className="max-w-sm text-sm text-gray-500">
-                  {error ||
-                    "We couldn't verify you're human. Please try again."}
+                  {error || "我们无法确认你是真人，请重试。"}
                 </p>
               </>
             ) : (
               <>
                 <div className="h-16 w-16 animate-spin rounded-full border-4 border-gray-700 border-t-green-500" />
-                <p className="text-sm text-gray-500">Verifying…</p>
+                <p className="text-sm text-gray-500">验证中…</p>
               </>
             )}
             {hasVerificationFailed && (
@@ -2501,7 +2496,7 @@ export default function RoomContent({
                   onClick={retryVerification}
                   className="rounded-md bg-rose-600 px-6 py-2 text-sm font-medium text-white hover:bg-rose-500 focus:outline-none focus:ring focus:ring-yellow-400"
                 >
-                  Try again
+                  重试
                 </button>
                 <button
                   type="button"
@@ -2510,10 +2505,10 @@ export default function RoomContent({
                   aria-live="polite"
                 >
                   {diagnosticsCopyStatus === "copied"
-                    ? "Copied"
+                    ? "已复制"
                     : diagnosticsCopyStatus === "failed"
-                    ? "Copy failed"
-                    : "Copy diagnostics"}
+                    ? "复制失败"
+                    : "复制诊断信息"}
                 </button>
               </>
             )}
@@ -2551,7 +2546,7 @@ export default function RoomContent({
             aria-hidden="true"
             className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
           />
-          <span>Preparing verification…</span>
+          <span>正在准备验证…</span>
         </div>
       )}
       <div
@@ -2577,7 +2572,7 @@ export default function RoomContent({
           className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/60"
         >
           <div className="mb-4 h-10 w-10 animate-spin rounded-full border-4 border-gray-700 border-t-yellow-400" />
-          <p className="text-sm text-gray-400">Reconnecting...</p>
+          <p className="text-sm text-gray-400">重新连接中…</p>
         </div>
       )}
       {connectionStatus === "disconnected" && (
@@ -2587,16 +2582,14 @@ export default function RoomContent({
           aria-live="assertive"
           className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-gray-950/95 px-4 text-center"
         >
-          <p className="text-xl font-semibold text-gray-200">
-            Connection interrupted
-          </p>
-          <p className="text-sm text-gray-400">Waiting for network…</p>
+          <p className="text-xl font-semibold text-gray-200">连接中断</p>
+          <p className="text-sm text-gray-400">等待网络…</p>
           <button
             type="button"
             onClick={retryRoomConnection}
             className="mt-2 rounded-md bg-yellow-500 px-6 py-2 text-sm font-medium text-gray-950 hover:bg-yellow-400 focus:outline-none focus:ring focus:ring-yellow-300"
           >
-            Try again
+            重试
           </button>
         </div>
       )}
@@ -2607,18 +2600,16 @@ export default function RoomContent({
           aria-live="assertive"
           className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-gray-950/95 px-4 text-center"
         >
-          <p className="text-lg font-semibold text-gray-200">
-            Verification failed
-          </p>
+          <p className="text-lg font-semibold text-gray-200">验证失败</p>
           <p className="max-w-sm text-sm text-gray-500">
-            {error || "We couldn't verify you're human. Please try again."}
+            {error || "我们无法确认你是真人，请重试。"}
           </p>
           <button
             type="button"
             onClick={retryVerification}
             className="rounded-md bg-rose-600 px-6 py-2 text-sm font-medium text-white hover:bg-rose-500 focus:outline-none focus:ring focus:ring-yellow-400"
           >
-            Try again
+            重试
           </button>
           <button
             type="button"
@@ -2630,7 +2621,7 @@ export default function RoomContent({
               ? "Copied"
               : diagnosticsCopyStatus === "failed"
               ? "Copy failed"
-              : "Copy diagnostics"}
+              : "复制诊断信息"}
           </button>
         </div>
       )}
@@ -2674,16 +2665,16 @@ export default function RoomContent({
             aria-label={
               mobileSheetVisible
                 ? mobileSheetReturnTask
-                  ? "Open Task chat"
-                  : "Open Room chat"
-                : "Return to people and Stage"
+                  ? "打开任务聊天"
+                  : "打开房间聊天"
+                : "返回人员与舞台"
             }
             title={
               mobileSheetVisible
                 ? mobileSheetReturnTask
-                  ? "Open Task chat"
-                  : "Open Room chat"
-                : "Return to people and Stage"
+                  ? "打开任务聊天"
+                  : "打开房间聊天"
+                : "返回人员与舞台"
             }
             onClick={() => {
               if (mobileSheetVisible) {
@@ -2709,9 +2700,9 @@ export default function RoomContent({
           >
             {mobileSheetVisible
               ? mobileSheetReturnTask
-                ? "Task chat →"
-                : "Room chat →"
-              : "← People & Stage"}
+                ? "任务聊天 →"
+                : "房间聊天 →"
+              : "← 人员与舞台"}
           </button>
           <button
             type="button"
@@ -2723,7 +2714,7 @@ export default function RoomContent({
               mobileSheetVisible ? "inline-flex" : "hidden"
             } shrink-0 rounded-md border border-gray-700 bg-gray-800 px-3 py-1 text-xs text-gray-300 hover:bg-gray-700 lg:hidden`}
           >
-            Leave
+            离开
           </button>
         </div>
         <div
@@ -2745,7 +2736,7 @@ export default function RoomContent({
               type="button"
               onClick={copyRoomLink}
               className="flex min-w-0 items-center justify-center gap-1 rounded-md border border-gray-700 bg-gray-800 px-2 py-1 text-xs text-gray-300 hover:bg-gray-700"
-              title="Copy room link"
+              title="复制房间链接"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -2762,7 +2753,7 @@ export default function RoomContent({
                 />
               </svg>
               <span className="truncate">
-                {roomLinkCopied ? "Copied!" : "Copy link"}
+                {roomLinkCopied ? "已复制！" : "复制链接"}
               </span>
             </button>
             <AgentInviteControl
@@ -2799,7 +2790,7 @@ export default function RoomContent({
             }}
             className="room-header-leave hidden shrink-0 rounded-md border border-gray-700 bg-gray-800 px-3 py-1 text-xs text-gray-300 hover:bg-gray-700 lg:inline-flex"
           >
-            Leave
+            离开
           </button>
         </div>
       </header>
@@ -2905,7 +2896,7 @@ export default function RoomContent({
           {mobileSheetVisible && (
             <div className="flex flex-none items-center border-b border-gray-800 bg-gray-950/80 px-3 py-1.5">
               <span className="min-w-0 truncate text-[11px] uppercase tracking-wide text-gray-400">
-                People in this Room
+                房间里的人
               </span>
             </div>
           )}
@@ -2949,7 +2940,7 @@ export default function RoomContent({
                 <div className="room-stage-intro" aria-hidden="true">
                   <span>01 / DEEP SPACE RELAY</span>
                   <span>
-                    {String(participants.length).padStart(2, "0")} ONLINE
+                    {String(participants.length).padStart(2, "0")} 在线
                   </span>
                 </div>
               )}
@@ -3031,7 +3022,7 @@ export default function RoomContent({
                           : "text-gray-400 hover:bg-gray-800"
                       }`}
                     >
-                      Screen
+                      屏幕
                     </button>
                   )}
                   {activeTaskLiveView && (
@@ -3048,7 +3039,7 @@ export default function RoomContent({
                           : "text-gray-400 hover:bg-gray-800"
                       }`}
                     >
-                      Live View
+                      实时视图
                     </button>
                   )}
                   {activeTaskGeneratedApp && (
@@ -3067,8 +3058,8 @@ export default function RoomContent({
                     >
                       {generatedAppLoading ===
                       activeTaskGeneratedApp.appInstanceId
-                        ? "Loading App…"
-                        : "Task App"}
+                        ? "加载应用…"
+                        : "任务应用"}
                     </button>
                   )}
                   {roomApps.length > 0 && (
@@ -3081,7 +3072,7 @@ export default function RoomContent({
                         data-testid="stage-apps-launcher"
                         aria-haspopup="dialog"
                         aria-expanded={roomAppsLauncherOpen}
-                        title="Search all Room Apps"
+                        title="搜索全部 Room App"
                         onClick={() => setRoomAppsLauncherOpen((open) => !open)}
                         className={`rounded px-2 py-1 text-xs ${
                           roomAppsLauncherOpen
@@ -3089,7 +3080,7 @@ export default function RoomContent({
                             : "text-gray-400 hover:bg-gray-800 hover:text-gray-200"
                         }`}
                       >
-                        Apps…
+                        应用…
                       </button>
                       {roomAppsLauncherOpen && (
                         <RoomAppLauncher
@@ -3471,7 +3462,7 @@ export default function RoomContent({
                   : "text-gray-400 hover:bg-gray-800 hover:text-gray-200"
               }`}
             >
-              Room
+              房间
             </button>
             {taskProjections.map((task) => (
               <button
@@ -3505,7 +3496,7 @@ export default function RoomContent({
                 </span>
                 {taskIsUnavailable(task, participants) && (
                   <span
-                    aria-label="Task unavailable"
+                    aria-label="任务不可用"
                     className="text-[10px] text-amber-300"
                   >
                     !
@@ -3569,8 +3560,7 @@ export default function RoomContent({
                     data-testid="task-execution-ambiguous"
                     className="text-amber-200"
                   >
-                    Multiple Agents are running this Task; interrupt is
-                    unavailable.
+                    多个 Agent 正在执行这个任务，无法打断。
                   </span>
                 )}
                 {/* #421 Fix G: benign control outcomes are transient LOCAL
@@ -3595,7 +3585,7 @@ export default function RoomContent({
                 ) : null}
                 {activeTask && activeTaskInterrupting && (
                   <span data-testid="task-interrupting" className="sr-only">
-                    Interrupting
+                    打断中
                   </span>
                 )}
                 {activeTask && activeTaskTurn !== undefined && (
@@ -3613,11 +3603,9 @@ export default function RoomContent({
                       handleTaskInterrupt(activeTask.requestId, activeTaskTurn)
                     }
                     className="ml-auto rounded border border-gray-700 px-2 py-0.5 text-[11px] text-gray-300 hover:border-red-500/60 hover:text-red-200"
-                    aria-label={`Interrupt ${activeTask.title}`}
+                    aria-label={`打断 ${activeTask.title}`}
                   >
-                    {taskInterruptFailed
-                      ? "Interrupt unavailable"
-                      : "Interrupt"}
+                    {taskInterruptFailed ? "无法打断" : "打断"}
                   </button>
                 )}
               </div>
@@ -3631,7 +3619,7 @@ export default function RoomContent({
               >
                 <div className="min-w-0">
                   <div className="text-xs font-medium text-blue-100">
-                    Task App
+                    任务应用
                   </div>
                   <div className="truncate text-xs text-gray-400">
                     {activeTaskGeneratedApp.title}
@@ -3643,8 +3631,8 @@ export default function RoomContent({
                   onClick={() => void openGeneratedApp(activeTaskGeneratedApp)}
                 >
                   {generatedAppLoading === activeTaskGeneratedApp.appInstanceId
-                    ? "Loading…"
-                    : "Open App"}
+                    ? "加载中…"
+                    : "打开应用"}
                 </button>
               </div>
             )}
@@ -3728,17 +3716,17 @@ export default function RoomContent({
             <div className="mb-4 flex items-start justify-between gap-4">
               <div>
                 <h2 id="start-task-title" className="text-base font-semibold">
-                  Start task with {taskAgent.name}
+                  与 {taskAgent.name} 开始任务
                 </h2>
                 <p className="mt-1 text-xs text-gray-400">
-                  Give this Agent one thing to work on.
+                  给这个 Agent 一件专注的事。
                 </p>
               </div>
               <button
                 type="button"
                 onClick={closeTaskComposer}
                 className="text-gray-400 hover:text-white"
-                aria-label="Close"
+                aria-label="关闭"
               >
                 ×
               </button>
@@ -3754,13 +3742,9 @@ export default function RoomContent({
                 data-testid="task-session-mode"
               >
                 <legend className="mb-2 block text-sm text-gray-200">
-                  Session
+                  会话
                 </legend>
-                <div
-                  role="radiogroup"
-                  aria-label="Session"
-                  className="flex gap-2"
-                >
+                <div role="radiogroup" aria-label="会话" className="flex gap-2">
                   <button
                     type="button"
                     role="radio"
@@ -3773,7 +3757,7 @@ export default function RoomContent({
                         : "border-gray-700 text-gray-300 hover:bg-gray-800"
                     }`}
                   >
-                    New session
+                    新会话
                   </button>
                   <button
                     type="button"
@@ -3787,7 +3771,7 @@ export default function RoomContent({
                         : "border-gray-700 text-gray-300 hover:bg-gray-800"
                     }`}
                   >
-                    Continue session
+                    继续会话
                   </button>
                 </div>
                 {taskSessionMode === "continue" && (
@@ -3829,8 +3813,8 @@ export default function RoomContent({
                   className="rounded-md border border-gray-700 px-3 py-1.5 text-xs text-gray-200 hover:bg-gray-800 disabled:opacity-50"
                 >
                   {taskSessionStatus === "idle"
-                    ? "Choose a local project"
-                    : "Refresh local projects"}
+                    ? "选择本地项目"
+                    : "刷新本地项目"}
                 </button>
                 {taskSessionStatus !== "idle" && (
                   <div className="mt-2">
@@ -3861,11 +3845,11 @@ export default function RoomContent({
                 taskSessionProjectToken !== null) && (
                 <fieldset className="mb-4 rounded-md border border-gray-800 p-3">
                   <legend className="px-1 text-xs text-gray-400">
-                    Harness-native session controls
+                    Harness 原生会话控制
                   </legend>
                   {taskSessionControls.modes.length > 0 && (
                     <label className="mb-3 block text-xs text-gray-300">
-                      Mode
+                      模式
                       <select
                         aria-label="Harness-native mode"
                         value={taskSessionModeId}
@@ -3875,7 +3859,7 @@ export default function RoomContent({
                         }
                         className="mt-1 block w-full rounded border border-gray-700 bg-gray-900 px-2 py-1.5 text-sm text-white"
                       >
-                        <option value="">Keep current mode</option>
+                        <option value="">保持当前模式</option>
                         {taskSessionControls.modes.map((mode) => (
                           <option key={mode.id} value={mode.id}>
                             {mode.name || mode.id}
@@ -3910,7 +3894,7 @@ export default function RoomContent({
                           }
                           className="mt-1 block w-full rounded border border-gray-700 bg-gray-900 px-2 py-1.5 text-sm text-white"
                         >
-                          <option value="">Keep current value</option>
+                          <option value="">保持当前值</option>
                           {option.options.map((value) => (
                             <option key={value.value} value={value.value}>
                               {value.name || value.value}
@@ -3925,7 +3909,7 @@ export default function RoomContent({
               htmlFor="start-task-instruction"
               className="mb-2 block text-sm text-gray-200"
             >
-              What should this Agent do?
+              这个 Agent 应该做什么？
             </label>
             <textarea
               id="start-task-instruction"
@@ -3948,8 +3932,8 @@ export default function RoomContent({
               >
                 <span aria-hidden="true">📎</span>
                 <span className="min-w-0 flex-1 break-words">
-                  {taskBrief.name} · {taskBriefText.current.length} characters
-                  attached as this task&apos;s brief
+                  {taskBrief.name} · {taskBriefText.current.length}{" "}
+                  字符，已作为本次任务的简报附加
                 </span>
                 <button
                   type="button"
@@ -3960,7 +3944,7 @@ export default function RoomContent({
                   }}
                   disabled={taskStarting}
                   className="shrink-0 text-gray-400 hover:text-white disabled:opacity-50"
-                  aria-label="Remove the attached brief"
+                  aria-label="移除已附加的简报"
                 >
                   ×
                 </button>
@@ -3982,7 +3966,7 @@ export default function RoomContent({
                 onClick={closeTaskComposer}
                 className="rounded-md border border-gray-700 px-3 py-2 text-sm text-gray-300 hover:bg-gray-800"
               >
-                Cancel
+                取消
               </button>
               <button
                 type="submit"
@@ -3999,10 +3983,10 @@ export default function RoomContent({
                 className="rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {taskStarting
-                  ? "Starting…"
+                  ? "启动中…"
                   : taskAgentContinuation
-                  ? "Start task"
-                  : "Send"}
+                  ? "开始任务"
+                  : "发送"}
               </button>
             </div>
           </form>

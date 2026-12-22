@@ -192,9 +192,9 @@ describe("RoomContent — narrow-screen composition", () => {
       "true"
     )
     expect(screen.getByTestId("room-mobile-overflow")).toHaveTextContent(
-      "Room chat →"
+      "房间聊天 →"
     )
-    expect(within(sheet).getByText("People in this Room")).toBeInTheDocument()
+    expect(within(sheet).getByText("房间里的人")).toBeInTheDocument()
     expect(within(sheet).getByTestId("room-stage")).toBeInTheDocument()
 
     // The interaction remains mounted, but it no longer wins the initial phone
@@ -288,9 +288,9 @@ describe("RoomContent — narrow-screen composition", () => {
 
     // Every header control exists exactly once below `md` today; the sheet must
     // not add a second copy of any of them.
-    expect(screen.getAllByRole("button", { name: "Copy link" })).toHaveLength(1)
+    expect(screen.getAllByRole("button", { name: "复制链接" })).toHaveLength(1)
     expect(screen.getAllByTestId("room-mic-control")).toHaveLength(1)
-    const leaveBefore = screen.getAllByRole("button", { name: "Leave" }).length
+    const leaveBefore = screen.getAllByRole("button", { name: "离开" }).length
     // Both Leave controls are pre-existing responsive copies (the phone header
     // row and the `lg`-only toolbar one) — not something this composition adds.
     expect(leaveBefore).toBe(2)
@@ -319,9 +319,9 @@ describe("RoomContent — narrow-screen composition", () => {
     )
 
     // Nothing was duplicated to make the sheet work.
-    expect(screen.getAllByRole("button", { name: "Copy link" })).toHaveLength(1)
+    expect(screen.getAllByRole("button", { name: "复制链接" })).toHaveLength(1)
     expect(screen.getAllByTestId("room-mic-control")).toHaveLength(1)
-    expect(screen.getAllByRole("button", { name: "Leave" })).toHaveLength(
+    expect(screen.getAllByRole("button", { name: "离开" })).toHaveLength(
       leaveBefore
     )
 
@@ -337,7 +337,7 @@ describe("RoomContent — narrow-screen composition", () => {
 
     const toolbar = screen.getByTestId("room-header-toolbar")
     const mobileLeave = screen
-      .getAllByRole("button", { name: "Leave" })
+      .getAllByRole("button", { name: "离开" })
       .find((button) => classes(button).includes("room-header-leave"))!
 
     // The default people-first surface reveals the one existing control row.
@@ -347,7 +347,7 @@ describe("RoomContent — narrow-screen composition", () => {
     expect(classes(toolbar)).toContain("min-[520px]:grid-cols-4")
     expect(classes(mobileLeave)).toContain("inline-flex")
     expect(classes(mobileLeave)).not.toContain("hidden")
-    expect(screen.getAllByRole("button", { name: "Copy link" })).toHaveLength(1)
+    expect(screen.getAllByRole("button", { name: "复制链接" })).toHaveLength(1)
     expect(
       screen.getByRole("button", { name: "Invite Agent" })
     ).toBeInTheDocument()
@@ -355,15 +355,15 @@ describe("RoomContent — narrow-screen composition", () => {
       screen.getByRole("button", { name: "Live Transcript" })
     ).toBeInTheDocument()
     expect(
-      screen.getByRole("button", { name: "Enable microphone" })
+      screen.getByRole("button", { name: "开启麦克风" })
     ).toBeInTheDocument()
-    expect(screen.getAllByRole("button", { name: "Leave" })).toHaveLength(2)
-    expect(screen.queryByRole("button", { name: "Room chat" })).toBeNull()
+    expect(screen.getAllByRole("button", { name: "离开" })).toHaveLength(2)
+    expect(screen.queryByRole("button", { name: "房间聊天" })).toBeNull()
     expect(screen.queryByTestId("room-mobile-sheet-close")).toBeNull()
     const surfaceSwitch = screen.getByTestId("room-mobile-overflow")
-    expect(surfaceSwitch).toHaveTextContent("Room chat →")
-    expect(surfaceSwitch).toHaveAccessibleName("Open Room chat")
-    expect(surfaceSwitch).toHaveAttribute("title", "Open Room chat")
+    expect(surfaceSwitch).toHaveTextContent("房间聊天 →")
+    expect(surfaceSwitch).toHaveAccessibleName("打开房间聊天")
+    expect(surfaceSwitch).toHaveAttribute("title", "打开房间聊天")
 
     // The header surface switch owns navigation out of the people sheet.
     fireEvent.click(screen.getByTestId("room-mobile-overflow"))

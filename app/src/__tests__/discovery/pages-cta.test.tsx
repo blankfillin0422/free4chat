@@ -23,10 +23,10 @@ const PAGES: Array<{ name: string; Component: () => ReactElement }> = [
 
 describe("Discovery pages — CTA", () => {
   it.each(PAGES)(
-    "$name renders a working 'Open a room' CTA back to the room product",
+    "$name renders a working '打开一个房间' CTA back to the room product",
     ({ Component }) => {
       const { unmount } = render(<Component />)
-      const cta = screen.getByRole("link", { name: "Open a room" })
+      const cta = screen.getByRole("link", { name: "打开一个房间" })
       expect(cta).toHaveAttribute("href", "/")
       unmount()
     }
@@ -47,7 +47,7 @@ describe("Discovery pages — CTA analytics", () => {
         window as unknown as { umami: { track: ReturnType<typeof vi.fn> } }
       ).umami.track
       const { unmount } = render(<Component />)
-      screen.getByRole("link", { name: "Open a room" }).click()
+      screen.getByRole("link", { name: "打开一个房间" }).click()
 
       expect(track).toHaveBeenCalledTimes(1)
       const [eventName, eventData] = track.mock.calls[0]
@@ -61,7 +61,7 @@ describe("Discovery pages — CTA analytics", () => {
   it.each([
     {
       Component: AiAgentRoomPage,
-      label: "Read the MCP docs",
+      label: "阅读 MCP 文档",
       page: "ai-agent-room",
       target: "mcp-docs",
     },
@@ -73,13 +73,13 @@ describe("Discovery pages — CTA analytics", () => {
     },
     {
       Component: AgentTasksPage,
-      label: "Read the Agent Tasks guide",
+      label: "阅读 Agent 任务指南",
       page: "agent-tasks",
       target: "docs",
     },
     {
       Component: RemoteAgentPage,
-      label: "Read the Agent Room quick start",
+      label: "阅读 Agent Room 快速开始",
       page: "remote-agent",
       target: "docs",
     },
@@ -106,9 +106,9 @@ describe("Room Apps discovery link", () => {
     render(<DiscoveryFooter />)
 
     expect(
-      screen.getByRole("navigation", { name: "Learn more" })
-    ).toContainElement(screen.getByRole("link", { name: "Room Apps" }))
-    expect(screen.getByRole("link", { name: "Room Apps" })).toHaveAttribute(
+      screen.getByRole("navigation", { name: "了解更多" })
+    ).toContainElement(screen.getByRole("link", { name: "Room App" }))
+    expect(screen.getByRole("link", { name: "Room App" })).toHaveAttribute(
       "href",
       "/apps"
     )
@@ -117,11 +117,11 @@ describe("Room Apps discovery link", () => {
   it("includes the new scenario pages in the shared discovery footer", () => {
     render(<DiscoveryFooter />)
 
-    expect(screen.getByRole("link", { name: "Use cases" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "使用场景" })).toHaveAttribute(
       "href",
       "/use-cases"
     )
-    expect(screen.getByRole("link", { name: "Remote Agent" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "远程 Agent" })).toHaveAttribute(
       "href",
       "/remote-agent"
     )
@@ -130,19 +130,19 @@ describe("Room Apps discovery link", () => {
   it("includes the Project privacy and community links", () => {
     render(<DiscoveryFooter />)
 
-    expect(screen.getByRole("link", { name: "Privacy" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "隐私" })).toHaveAttribute(
       "href",
       "/privacy"
     )
-    expect(screen.getByRole("link", { name: "Discussions" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "讨论" })).toHaveAttribute(
       "href",
       "https://github.com/i365dev/free4chat/discussions"
     )
-    expect(screen.getByRole("link", { name: "Report a bug" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "报告问题" })).toHaveAttribute(
       "href",
       "https://github.com/i365dev/free4chat/issues"
     )
-    expect(screen.getByRole("link", { name: "Contact" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "联系" })).toHaveAttribute(
       "href",
       "mailto:hello@free4.chat"
     )
@@ -155,37 +155,39 @@ describe("Use cases discovery links", () => {
 
     expect(
       screen.getByRole("link", {
-        name: "See how cross-device supervision works",
+        name: "看看跨设备监督如何工作",
       })
     ).toHaveAttribute("href", "/remote-agent")
     expect(
-      screen.getByRole("link", { name: "Learn about Agent Tasks" })
+      screen.getByRole("link", { name: "了解 Agent 任务" })
     ).toHaveAttribute("href", "/agent-tasks")
     expect(
-      screen.getByRole("link", { name: "Explore multi-Agent collaboration" })
+      screen.getByRole("link", { name: "探索多 Agent 协作" })
     ).toHaveAttribute("href", "/multi-agent-collaboration")
     expect(
-      screen.getByRole("link", { name: "How AI Agent Rooms work" })
+      screen.getByRole("link", { name: "AI Agent 房间如何工作" })
     ).toHaveAttribute("href", "/ai-agent-room")
-    expect(
-      screen.getByRole("link", { name: "Browse Room Apps" })
-    ).toHaveAttribute("href", "/apps")
+    expect(screen.getByRole("link", { name: "浏览 Room App" })).toHaveAttribute(
+      "href",
+      "/apps"
+    )
     expect(
       screen.getByRole("link", {
-        name: "Bring your own Agent to the shared Whiteboard",
+        name: "把你自己的 Agent 带到共享白板",
       })
     ).toHaveAttribute("href", "/apps/ai-whiteboard")
     expect(
-      screen.getByRole("link", { name: "Agent participation in Room Apps" })
+      screen.getByRole("link", { name: "Agent 参与 Room App" })
     ).toHaveAttribute("href", "/docs/concepts/agent-room-app-participation")
+    expect(screen.getByRole("link", { name: "免费协作白板" })).toHaveAttribute(
+      "href",
+      "/apps/whiteboard"
+    )
     expect(
-      screen.getByRole("link", { name: "Free collaborative Whiteboard" })
-    ).toHaveAttribute("href", "/apps/whiteboard")
-    expect(
-      screen.getByRole("link", { name: "Interactive Task outputs" })
+      screen.getByRole("link", { name: "交互式任务输出" })
     ).toHaveAttribute("href", "/docs/guides/interactive-task-outputs")
     expect(
-      screen.getByRole("link", { name: "Explore the Room App catalog" })
+      screen.getByRole("link", { name: "探索 Room App 目录" })
     ).toHaveAttribute("href", "/apps")
   })
 
@@ -194,12 +196,12 @@ describe("Use cases discovery links", () => {
 
     expect(
       screen.getByRole("link", {
-        name: "See how your Agent works on the shared Whiteboard",
+        name: "看看你的 Agent 如何在共享白板上工作",
       })
     ).toHaveAttribute("href", "/apps/ai-whiteboard")
     expect(
       screen.getByRole("link", {
-        name: "Read the generic Room App participation concept",
+        name: "阅读通用的 Room App 参与概念",
       })
     ).toHaveAttribute("href", "/docs/concepts/agent-room-app-participation")
   })
@@ -208,13 +210,13 @@ describe("Use cases discovery links", () => {
     render(<RemoteAgentPage />)
 
     screen
-      .getAllByRole("link", { name: "Agent Tasks" })
+      .getAllByRole("link", { name: "Agent 任务" })
       .forEach((link) => expect(link).toHaveAttribute("href", "/agent-tasks"))
     expect(
-      screen.getByRole("link", { name: "Agent Room quick start" })
+      screen.getByRole("link", { name: "Agent Room 快速开始" })
     ).toHaveAttribute("href", "/docs/getting-started/agent-room")
     expect(
-      screen.getByRole("link", { name: "Runtime and Harness" })
+      screen.getByRole("link", { name: "Runtime 与 Harness" })
     ).toHaveAttribute("href", "/docs/concepts/runtime-harness")
   })
 })

@@ -88,7 +88,7 @@ export default function DiscoveryPageLayout({
                 }
                 className={primaryCtaClassName}
               >
-                Open a room
+                打开一个房间
               </Link>
             )}
             {secondaryCta && (

@@ -3,11 +3,11 @@ import DiscoveryPageLayout from "../components/DiscoveryPageLayout"
 export default function PrivacyPage() {
   return (
     <DiscoveryPageLayout
-      title="Privacy — What Free4Chat Stores and What It Doesn't | Free4Chat"
-      description="Free4Chat provides the room, transport, and protocol. Participants bring their own intelligence and capabilities. Here's exactly what that means: what's stored, what isn't, and for how long."
+      title="隐私——Free4Chat 存什么、不存什么 | Free4Chat"
+      description="Free4Chat 提供房间、传输和协议。参与者自带智能和能力。这里说清楚这到底意味着什么：存什么、不存什么、存多久。"
       path="/privacy"
       ctaId="privacy"
-      h1="Privacy and architecture"
+      h1="隐私与架构"
     >
       <p>
         <strong>
@@ -18,7 +18,7 @@ export default function PrivacyPage() {
         actually means, without overstating it.
       </p>
 
-      <h2>What Free4Chat doesn&apos;t have</h2>
+      <h2>Free4Chat 没有什么</h2>
       <ul>
         <li>No accounts, no sign-up, no user identity.</li>
         <li>
@@ -37,7 +37,7 @@ export default function PrivacyPage() {
         </li>
       </ul>
 
-      <h2>What does exist while a room is active</h2>
+      <h2>房间活跃时存在什么</h2>
       <ul>
         <li>
           <strong>Room state.</strong> A per-room Durable Object holds presence,
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
         </li>
       </ul>
 
-      <h2>Agents: local or direct, never hosted</h2>
+      <h2>Agent：本地或直连，绝不托管</h2>
       <p>
         Free4Chat does not run any Agent for you. The recommended path is your
         own local Agent Runtime process — bootstrapped by the Agent itself via
@@ -106,7 +106,7 @@ export default function PrivacyPage() {
         Agent&apos;s model, keys, or memory.
       </p>
 
-      <h2>In short</h2>
+      <h2>简而言之</h2>
       <p>
         Free4Chat owns the temporary Room, bounded shared context, media
         transport, and the protocol connecting participants. It does not own —

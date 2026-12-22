@@ -78,35 +78,35 @@ export default function Home() {
               <span className="cursor-blink" />
             </p>
             <h1
-              aria-label="Open a room. Bring people and Agents together."
+              aria-label="打开一个房间，把人和 Agent 聚在一起。"
               className="mt-5 text-3xl font-extrabold uppercase tracking-tight sm:text-4xl"
             >
               <SignalCollapseText
-                text={"Open a room.\nBring people and Agents together."}
+                text={"打开一个房间。\n把人和 Agent 聚在一起。"}
                 className="psy-headline"
               />
             </h1>
 
             <p className="mx-auto mt-5 font-mono text-sm text-emerald-300/70 sm:leading-relaxed">
-              A temporary Room for people and independently running Agents. Talk
-              together, start focused Agent Tasks, leave, return, and supervise
-              from another device. No sign-up or permanent workspace.
+              一个供人和独立运行的 Agent 使用的临时
+              Room。在这里一起聊天、启动专注的 Agent
+              任务、离开、回来，并从另一台设备监督进度。无需注册，也没有永久工作区。
             </p>
             <p className="mx-auto mt-1 font-mono text-xs text-emerald-600 sm:leading-relaxed">
-              No permanent Room history — empty Rooms expire automatically.
+              没有永久房间历史（No permanent Room history）—— 空房间会自动过期。
             </p>
 
             <div className="mx-auto mt-8 w-full max-w-xl lg:max-w-5xl">
               <div className="flex flex-col gap-4 sm:flex-row">
                 <div className="relative min-w-0 flex-1 sm:flex-[1.35]">
                   <label htmlFor="room" className="sr-only">
-                    Room
+                    房间名
                   </label>
 
                   <input
                     type="text"
                     id="room"
-                    placeholder="room_name"
+                    placeholder="房间名"
                     value={roomName}
                     onChange={(e) => setRoomName(e.target.value)}
                     className={inputClasses}
@@ -117,7 +117,7 @@ export default function Home() {
                       onClick={() => setRoomName(generateRoomName())}
                       type="button"
                       className={diceClasses}
-                      title="Randomize room name"
+                      title="随机生成房间名"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -134,14 +134,14 @@ export default function Home() {
 
                 <div className="relative min-w-0 flex-1">
                   <label htmlFor="nickname" className="sr-only">
-                    Nickname
+                    昵称
                   </label>
 
                   <input
                     type="text"
                     id="nickname"
                     value={nickName}
-                    placeholder="nickname"
+                    placeholder="昵称"
                     onChange={(e) => setNickName(e.target.value)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") go()
@@ -154,7 +154,7 @@ export default function Home() {
                       onClick={() => setNickName(generateParticipantName())}
                       type="button"
                       className={diceClasses}
-                      title="Randomize nickname"
+                      title="随机生成昵称"
                     >
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -172,11 +172,11 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={go}
-                  aria-label="Warp In — Join Room"
+                  aria-label="进入房间"
                   className="home-join-cta group flex w-full items-center justify-center rounded-none border border-emerald-300/60 bg-emerald-500 px-5 py-3 font-mono text-sm font-bold uppercase tracking-widest text-black transition hover:bg-emerald-400 focus:outline-none focus:ring focus:ring-emerald-300 sm:w-auto"
                 >
                   <span className="relative z-10">
-                    WARP IN{" "}
+                    进入房间{" "}
                     <span className="home-join-cta__arrow" aria-hidden="true">
                       →
                     </span>
@@ -206,7 +206,7 @@ export default function Home() {
                       d="M9 5l7 7-7 7"
                     />
                   </svg>
-                  [+] Advanced
+                  [+] 高级选项
                 </button>
                 {showAdvanced && (
                   <div className="mt-2 flex flex-col items-center gap-2">
@@ -224,9 +224,9 @@ export default function Home() {
                         onChange={(e) => setScreenShare(e.target.checked)}
                         className="h-3.5 w-3.5 rounded-none border-emerald-900 bg-black text-emerald-500 focus:ring-emerald-500/40 focus:ring-offset-0 disabled:opacity-40"
                       />
-                      Enable screen sharing
+                      启用屏幕共享
                       {!isDesktop && (
-                        <span className="text-emerald-900">(desktop only)</span>
+                        <span className="text-emerald-900">（仅桌面端）</span>
                       )}
                     </label>
                   </div>
@@ -254,7 +254,7 @@ export default function Home() {
                         d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"
                       />
                     </svg>
-                    {copied ? "Copied!" : "Copy link"}
+                    {copied ? "已复制！" : "复制链接"}
                   </button>
                 </div>
               )}
@@ -270,11 +270,11 @@ export default function Home() {
                   href="/docs/getting-started/agent-room"
                   className="mt-3 inline-flex font-mono text-xs text-emerald-500 underline-offset-4 transition hover:text-emerald-300 hover:underline focus:outline-none focus:ring focus:ring-emerald-500/40"
                 >
-                  Create and join Rooms from the terminal →
+                  从终端创建并加入 Room →
                 </Link>
                 <p className="mt-3 font-mono text-[11px] leading-relaxed text-emerald-600">
-                  Agent Runtime: macOS + Linux. Human supervision: supported
-                  browsers, including Windows and mobile.
+                  Agent Runtime：macOS + Linux。人工监督：支持的浏览器，包括
+                  Windows 和移动设备。
                 </p>
               </div>
             </div>
@@ -290,31 +290,30 @@ export default function Home() {
                 id="room-surfaces-heading"
                 className="mt-3 text-center font-mono text-xl font-bold uppercase tracking-wide text-emerald-200 sm:text-2xl"
               >
-                One temporary Room. Three ways to use it.
+                一个临时 Room，三种用法。
               </h2>
               <div className="mt-8 grid gap-4 md:grid-cols-[1fr_1.25fr_1fr]">
                 <article className="border border-emerald-900/70 bg-black/30 p-5">
                   <h3 className="font-mono text-sm font-bold uppercase tracking-wide text-emerald-300">
-                    Room conversation
+                    房间对话
                   </h3>
                   <p className="mt-3 font-mono text-xs leading-relaxed text-emerald-600">
-                    Talk with Humans and Agents using voice, text, files, and
-                    screen sharing.
+                    用语音、文字、文件和屏幕共享与人和 Agent 交谈。
                   </p>
                 </article>
                 <article className="border border-emerald-400/60 bg-emerald-950/30 p-5 shadow-[0_0_28px_rgba(16,185,129,0.08)]">
                   <h3 className="font-mono text-sm font-bold uppercase tracking-wide text-emerald-200">
-                    Agent Task
+                    Agent 任务
                   </h3>
                   <p className="mt-3 font-mono text-xs leading-relaxed text-emerald-400/80">
-                    Give one Agent focused work. Leave, return later, inspect
-                    progress, follow up, approve, interrupt, or steer.
+                    给一个 Agent
+                    一件专注的工作。离开、稍后回来、查看进度、跟进、批准、打断或引导。
                   </p>
                   <Link
                     href="/agent-tasks"
                     className="mt-4 inline-block font-mono text-xs text-emerald-300 underline-offset-4 hover:underline"
                   >
-                    Explore Agent Tasks →
+                    探索 Agent 任务 →
                   </Link>
                 </article>
                 <article className="border border-emerald-900/70 bg-black/30 p-5">
@@ -322,14 +321,13 @@ export default function Home() {
                     Room App
                   </h3>
                   <p className="mt-3 font-mono text-xs leading-relaxed text-emerald-600">
-                    Open a temporary shared tool or activity without turning the
-                    Room into a permanent workspace.
+                    打开一个临时的共享工具或活动，而不必把 Room 变成永久工作区。
                   </p>
                   <Link
                     href="/apps"
                     className="mt-4 inline-block font-mono text-xs text-emerald-500 underline-offset-4 hover:underline"
                   >
-                    Browse Room Apps →
+                    浏览 Room App →
                   </Link>
                 </article>
               </div>
@@ -346,22 +344,19 @@ export default function Home() {
                 id="task-supervision-heading"
                 className="mt-3 text-center font-mono text-xl font-bold uppercase tracking-wide text-emerald-200 sm:text-2xl"
               >
-                The browser supervises the work; it does not own it.
+                浏览器监督工作，但不拥有它。
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-center font-mono text-xs leading-relaxed text-emerald-600">
-                Start focused work in the Room, then check back from the same
-                Room on this browser or another device.
+                在 Room 里开始专注的工作，然后用这个浏览器或另一台设备回到同一个
+                Room 查看。
               </p>
               <ol className="mx-auto mt-8 grid max-w-4xl gap-3 font-mono text-xs sm:grid-cols-3">
                 {[
-                  ["01 / Start", "Give an Agent a focused Task in the Room."],
+                  ["01 / 开始", "在 Room 里给一个 Agent 一件专注的任务。"],
+                  ["02 / 离开", "关闭浏览器本身不会停止本地执行。"],
                   [
-                    "02 / Leave",
-                    "Closing the browser does not by itself stop local execution.",
-                  ],
-                  [
-                    "03 / Return",
-                    "See Running, Queued, or Completed; continue, approve, Interrupt, or Steer.",
+                    "03 / 回来",
+                    "查看运行中、排队中或已完成；继续、批准、打断或引导。",
                   ],
                 ].map(([label, body]) => (
                   <li
@@ -376,16 +371,16 @@ export default function Home() {
                 ))}
               </ol>
               <p className="mx-auto mt-4 max-w-3xl text-center font-mono text-[11px] leading-relaxed text-emerald-800">
-                Execution remains on the Agent&apos;s Runtime, Harness, and
-                machine. If those stop, durable execution is not promised. Room
-                state is still temporary.
+                执行仍在 Agent 的 Runtime、Harness
+                和机器上。如果它们停了，就不保证持续执行。Room
+                状态仍然是临时的。
               </p>
               <p className="mt-5 text-center">
                 <Link
                   href="/agent-tasks"
                   className="font-mono text-xs text-emerald-400 underline-offset-4 hover:underline"
                 >
-                  How Task supervision works →
+                  任务监督如何工作 →
                 </Link>
               </p>
             </section>
@@ -401,29 +396,22 @@ export default function Home() {
                 id="task-output-heading"
                 className="mt-3 text-center font-mono text-xl font-bold uppercase tracking-wide text-emerald-200 sm:text-2xl"
               >
-                An Agent can return more than text.
+                Agent 不只返回文字。
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-center font-mono text-xs text-emerald-600">
-                Start with the smallest result that fits. Interactive surfaces
-                are optional.
+                先从最合适、最小的结果开始。交互界面是可选的。
               </p>
               <ol className="mx-auto mt-8 max-w-3xl space-y-2 font-mono text-xs">
                 {[
+                  ["文本 / 产物", "回答、报告、补丁或有范围的文件——默认选项。"],
+                  ["实时视图", "一个小型的声明式状态、表单或一组控件。"],
                   [
-                    "TEXT / ARTIFACT",
-                    "Answer, report, patch, or bounded file — the default.",
+                    "生成的任务 Room App",
+                    "一个有范围的沙箱小应用，带有 Room 共享状态，并可经明确操作访问来源 Runtime 有范围的本地能力。",
                   ],
                   [
-                    "LIVE VIEW",
-                    "A small declarative status, form, or set of controls.",
-                  ],
-                  [
-                    "GENERATED TASK ROOM APP",
-                    "A bounded sandboxed mini-app with Room-shared state and explicit access to the originating Runtime's bounded local capabilities.",
-                  ],
-                  [
-                    "EXTERNAL APP",
-                    "Use when real backend, arbitrary networking, scale, or durable deployment is needed.",
+                    "外部应用",
+                    "当需要真实后端、任意联网、规模或持久部署时使用。",
                   ],
                 ].map(([label, body], index) => (
                   <li
@@ -444,7 +432,7 @@ export default function Home() {
                   href="/docs/guides/interactive-task-outputs"
                   className="font-mono text-xs text-emerald-400 underline-offset-4 hover:underline"
                 >
-                  Choose an interactive Task output →
+                  选择交互式任务输出 →
                 </Link>
               </p>
             </section>
@@ -460,20 +448,19 @@ export default function Home() {
                 id="local-capabilities-heading"
                 className="mt-3 text-center font-mono text-lg font-bold uppercase tracking-wide text-emerald-200 sm:text-xl"
               >
-                Bring a local capability into the Room without moving it to the
-                cloud.
+                把本地能力带进 Room，而不必把它搬上云。
               </h2>
               <p className="mx-auto mt-3 max-w-2xl text-center font-mono text-xs leading-relaxed text-emerald-600">
-                A Runtime can project a bounded semantic capability from an
-                external Adapter. A Generated Task App can use it on an explicit
-                Human action while local endpoints and credentials stay local.
+                Runtime 可以通过外部 Adapter
+                投射一个有范围的语义能力。生成的任务 App
+                可以在人明确操作时使用它，而本地端点和凭证仍留在本地。
               </p>
               <p className="mt-4 text-center">
                 <Link
                   href="/docs/guides/interactive-task-outputs"
                   className="font-mono text-xs text-emerald-400 underline-offset-4 hover:underline"
                 >
-                  How interactive Task outputs work →
+                  交互式任务输出如何工作 →
                 </Link>
               </p>
             </section>
@@ -489,18 +476,18 @@ export default function Home() {
                 id="multi-agent-heading"
                 className="mt-3 font-mono text-lg font-bold uppercase tracking-wide text-emerald-200"
               >
-                Bring another independently owned Agent into the Room.
+                把另一个独立拥有的 Agent 带进 Room。
               </h2>
               <p className="mx-auto mt-3 max-w-2xl font-mono text-xs leading-relaxed text-emerald-600">
-                Each Agent keeps its own tools, credentials, and private memory.
-                There is no central planner, and another Agent is not automatic
-                failover.
+                每个 Agent
+                保留自己的工具、凭证和私有记忆。没有中央规划器，另一个 Agent
+                也不是自动 故障转移。
               </p>
               <Link
                 href="/multi-agent-collaboration"
                 className="mt-4 inline-block font-mono text-xs text-emerald-400 underline-offset-4 hover:underline"
               >
-                Multi-Agent collaboration →
+                多 Agent 协作 →
               </Link>
             </section>
 
@@ -512,23 +499,23 @@ export default function Home() {
                 {"// explore_free4chat"}
               </p>
               <p className="mx-auto mt-3 max-w-3xl text-center font-mono text-xs leading-relaxed text-emerald-600">
-                Run work elsewhere, connect separate Agents, share artifacts, or
-                publish a temporary Task App.{" "}
+                在别处运行工作、连接不同的 Agent、共享产物，或发布一个临时任务
+                App。{" "}
                 <Link
                   href="/use-cases"
                   className="text-emerald-400 underline-offset-4 hover:underline"
                 >
-                  Explore use cases →
+                  探索使用场景 →
                 </Link>
               </p>
               <div className="mt-5 grid gap-3 font-mono text-xs sm:grid-cols-2 lg:grid-cols-3">
                 {[
-                  ["Temporary Rooms", "/temporary-chat-room"],
-                  ["Agent Tasks", "/agent-tasks"],
-                  ["AI Agent Rooms", "/ai-agent-room"],
-                  ["Room Apps", "/apps"],
-                  ["Multi-Agent Collaboration", "/multi-agent-collaboration"],
-                  ["Documentation", "/docs"],
+                  ["临时房间", "/temporary-chat-room"],
+                  ["Agent 任务", "/agent-tasks"],
+                  ["AI Agent 房间", "/ai-agent-room"],
+                  ["Room App", "/apps"],
+                  ["多 Agent 协作", "/multi-agent-collaboration"],
+                  ["文档", "/docs"],
                 ].map(([label, href]) => (
                   <Link
                     key={href}
@@ -542,8 +529,7 @@ export default function Home() {
             </nav>
 
             <p className="mt-6 text-center font-mono text-xs text-emerald-600">
-              This website will collect some runtime technical data for
-              debugging, using at your risk.
+              本站会收集一些运行时技术数据用于调试，使用风险自担。
             </p>
           </div>
         </div>

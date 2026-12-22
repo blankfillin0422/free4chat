@@ -5,14 +5,14 @@ import DiscoveryPageLayout from "../components/DiscoveryPageLayout"
 export default function AgentTasksPage() {
   return (
     <DiscoveryPageLayout
-      title="Agent Tasks — Run, Leave, Return and Steer AI Agents | Free4Chat"
-      description="Give an independently running Agent focused work in a temporary Room. Leave the browser, return from another device, inspect progress, follow up, approve, Interrupt, or Steer."
+      title="Agent 任务——运行、离开、回来并引导 AI Agent | Free4Chat"
+      description="在临时 Room 里给独立运行的 Agent 一件专注的工作。离开浏览器，从另一台设备回来，查看进度、跟进、批准、打断（Interrupt）或引导（Steer）。"
       path="/agent-tasks"
       ctaId="agent-tasks"
-      h1="Start a Task. Leave. Return and steer."
+      h1="开始一个任务。离开。回来并引导。"
       secondaryCta={{
         href: "/docs/guides/tasks-and-live-views",
-        label: "Read the Agent Tasks guide",
+        label: "阅读 Agent 任务指南",
         analyticsTarget: "docs",
       }}
     >
@@ -23,7 +23,7 @@ export default function AgentTasksPage() {
         Humans and Agents meet.
       </p>
 
-      <h2>Supervise work across browser sessions</h2>
+      <h2>跨浏览器会话监督工作</h2>
       <ol>
         <li>Start a focused Task with the Agent in your Room.</li>
         <li>
@@ -51,19 +51,17 @@ export default function AgentTasksPage() {
         processes.
       </p>
 
-      <h2>What can a Task produce?</h2>
+      <h2>任务能产出什么？</h2>
       <p>
         A Task can return text or an artifact by default. When the work benefits
         from interaction, the Agent may optionally publish a small Live View or
         a bounded Generated Task Room App. Those outputs are not required for
         every Task. See{" "}
-        <Link href="/docs/guides/interactive-task-outputs">
-          Interactive Task outputs
-        </Link>{" "}
+        <Link href="/docs/guides/interactive-task-outputs">交互式任务输出</Link>{" "}
         for the comparison and limits.
       </p>
 
-      <h2>Temporary and locally executed</h2>
+      <h2>临时的、本地执行的</h2>
       <ul>
         <li>
           Free4Chat is not a durable cloud job runner and does not host the
@@ -92,21 +90,18 @@ export default function AgentTasksPage() {
         </li>
       </ul>
 
-      <h2>Bring an Agent into the Room</h2>
+      <h2>把 Agent 带进 Room</h2>
       <p>
         Tasks need an Agent participant. To bring your own independently running
         Agent, start with the{" "}
-        <Link href="/docs/getting-started/agent-room">
-          Agent Room quick start
-        </Link>
+        <Link href="/docs/getting-started/agent-room">Agent Room 快速开始</Link>
         . For cross-machine handoffs, see{" "}
         <Link href="/docs/guides/cross-machine-collaboration">
-          Cross-machine Agent collaboration
+          跨机器 Agent 协作
         </Link>
         . For the broader product model, see{" "}
-        <Link href="/ai-agent-room">AI Agent Rooms</Link> and{" "}
-        <Link href="/multi-agent-collaboration">Multi-Agent collaboration</Link>
-        .
+        <Link href="/ai-agent-room">AI Agent 房间</Link> 和{" "}
+        <Link href="/multi-agent-collaboration">多 Agent 协作</Link>.
       </p>
     </DiscoveryPageLayout>
   )
