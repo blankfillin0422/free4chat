@@ -210,9 +210,7 @@ describe("Start Task with a large pasted brief (#421)", () => {
     paste(`# Context\n\n${"z".repeat(TASK_PASTE_ATTACHMENT_THRESHOLD + 10)}`)
     fireEvent.click(screen.getByRole("button", { name: "发送" }))
 
-    expect(
-      await screen.findByText(/任务未启动/)
-    ).toBeInTheDocument()
+    expect(await screen.findByText(/任务未启动/)).toBeInTheDocument()
     // The modal stays open with the brief intact, and NO Task was created.
     expect(screen.getByRole("dialog")).toBeInTheDocument()
     expect(screen.getByTestId("task-brief-chip")).toBeInTheDocument()
