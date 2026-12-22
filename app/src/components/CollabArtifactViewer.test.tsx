@@ -57,7 +57,7 @@ describe("CollabArtifactViewer (#117)", () => {
     const url = (screen.getByRole("img") as HTMLImageElement).src
     expect(url.startsWith("blob:")).toBe(true)
 
-    fireEvent.click(screen.getByText("Close"))
+    fireEvent.click(screen.getByText("关闭"))
     expect(onClose).toHaveBeenCalledTimes(1)
     // Closing revokes exactly the one object URL this viewer owned.
     expect(urls).toContain(url)

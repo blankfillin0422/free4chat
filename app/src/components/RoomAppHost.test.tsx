@@ -426,7 +426,7 @@ describe("RoomAppHost", () => {
     render(<RoomAppHost {...props} app={malformed} />)
     expect(screen.queryByTestId("room-app-iframe")).not.toBeInTheDocument()
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "This Room App is not allowlisted."
+      "这个 Room App 未列入白名单。"
     )
   })
 
@@ -1173,7 +1173,7 @@ describe("RoomAppHost App-instance transport lifetime", () => {
     const first = catalogRevision()
     const { rendered, iframe, frameWindow } = mountApp(first, { send })
     const { port } = handshake(iframe, frameWindow)
-    expect(screen.getByText("ready")).toBeInTheDocument()
+    expect(screen.getByText("就绪")).toBeInTheDocument()
 
     // The refresh: same logical catalog, brand-new object identity.
     const refreshed = catalogRevision()
@@ -1189,7 +1189,7 @@ describe("RoomAppHost App-instance transport lifetime", () => {
     expect(frameWindow.postMessage).toHaveBeenCalledTimes(1)
     expect(lastChannel!.port1).toBe(port)
     expect(port.close).not.toHaveBeenCalled()
-    expect(screen.getByText("ready")).toBeInTheDocument()
+    expect(screen.getByText("就绪")).toBeInTheDocument()
 
     // App → host still reaches the Room transport.
     act(() => {
@@ -1372,7 +1372,7 @@ describe("RoomAppHost App-instance transport lifetime", () => {
     expect(nextBootstrap.type).toBe("room-app-bootstrap")
     expect(nextBootstrap.handshakeToken).not.toBe(bootstrap.handshakeToken)
     // Truthful status: the old bridge is gone until the new one handshakes.
-    expect(screen.getByText("connecting…")).toBeInTheDocument()
+    expect(screen.getByText("连接中…")).toBeInTheDocument()
 
     act(() => {
       lastChannel!.port1.emit({
@@ -1381,7 +1381,7 @@ describe("RoomAppHost App-instance transport lifetime", () => {
         handshakeToken: nextBootstrap.handshakeToken,
       })
     })
-    expect(screen.getByText("ready")).toBeInTheDocument()
+    expect(screen.getByText("就绪")).toBeInTheDocument()
     act(() => {
       lastChannel!.port1.emit({
         type: "sendRealtime",
@@ -1412,7 +1412,7 @@ describe("RoomAppHost App-instance transport lifetime", () => {
     const definition = catalogRevision()
     const { rendered, iframe, frameWindow } = mountApp(definition)
     const { port } = handshake(iframe, frameWindow)
-    expect(screen.getByText("ready")).toBeInTheDocument()
+    expect(screen.getByText("就绪")).toBeInTheDocument()
 
     // A hostile or stale definition can no longer be allowlisted; the iframe
     // is replaced by the unavailable state and its bridge must retire with it.
@@ -1544,7 +1544,7 @@ describe("RoomAppHost App-instance transport lifetime", () => {
     })
     expect(getItem).not.toHaveBeenCalled()
     expect(setItem).not.toHaveBeenCalled()
-    expect(screen.getByText("ready")).toBeInTheDocument()
+    expect(screen.getByText("就绪")).toBeInTheDocument()
     rendered.unmount()
     getItem.mockRestore()
     setItem.mockRestore()
@@ -1572,7 +1572,7 @@ describe("RoomAppHost App-instance transport lifetime", () => {
         snapshot: "best-effort",
       })
     })
-    expect(screen.getByText("ready")).toBeInTheDocument()
+    expect(screen.getByText("就绪")).toBeInTheDocument()
     failure.rendered.unmount()
     failingRead.mockRestore()
     failingWrite.mockRestore()

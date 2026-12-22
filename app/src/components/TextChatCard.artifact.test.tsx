@@ -83,7 +83,7 @@ describe("collab card artifact consumption (#117)", () => {
       expect(screen.getByText("{}", { selector: "pre" })).toBeTruthy()
     )
     // Viewer is open: closing hides it without touching the timeline.
-    fireEvent.click(screen.getByText("Close"))
+    fireEvent.click(screen.getByText("关闭"))
     expect(screen.queryByRole("presentation")).toBeNull()
     view.unmount()
   })

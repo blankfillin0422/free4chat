@@ -45,7 +45,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
     // #236: the single header control opens the feature popover; Start lives
     // inside it and must not render the opaque host id.
     openControl()
-    expect(screen.getByText("Ready to start.")).toBeInTheDocument()
+    expect(screen.getByText("可以开始。")).toBeInTheDocument()
     fireEvent.click(screen.getByRole("button", { name: "开始" }))
     expect(onStart).toHaveBeenCalledWith("host-a")
     expect(screen.queryByText("host-a")).not.toBeInTheDocument()
@@ -101,7 +101,9 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
 
     openControl()
     expect(screen.getByText("把房间语音转成共享文字。")).toBeInTheDocument()
-    expect(screen.getByText(/No Runtime Host is connected/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/没有 Runtime Host 连接到这个房间/)
+    ).toBeInTheDocument()
     expect(
       screen.queryByRole("button", { name: /command|terminal/i })
     ).toBeNull()
@@ -137,9 +139,7 @@ describe("Room-wide Live Transcript UI (#177 PR3 / #236 header simplification)",
     )
 
     openControl()
-    expect(
-      screen.getByText("Choose a transcription Runtime")
-    ).toBeInTheDocument()
+    expect(screen.getByText("选择一个转录 Runtime")).toBeInTheDocument()
     fireEvent.click(screen.getByLabelText("Claude Runtime"))
     fireEvent.click(screen.getByRole("button", { name: "开始" }))
     expect(onStart).toHaveBeenCalledWith("host-b")

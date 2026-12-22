@@ -3208,7 +3208,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       const frameWindow = loadAppIframe(iframe)
       const port = channels[0].port1
       completeHandshake(frameWindow, "test-app-2", port)
-      await within(host).findByText("ready")
+      await within(host).findByText("就绪")
       expect(port.postMessage).toHaveBeenCalledWith(
         expect.objectContaining({
           type: "ready",
@@ -3277,7 +3277,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       const frameWindow = loadAppIframe(iframe)
       const port = channels[0].port1
       completeHandshake(frameWindow, "test-app-3", port)
-      await within(host).findByText("ready")
+      await within(host).findByText("就绪")
 
       fireEvent.click(
         within(host).getByRole("button", { name: "邀请加入这个活动" })
@@ -3341,7 +3341,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         const frameWindow = loadAppIframe(iframe)
         const port = channels[0].port1
         completeHandshake(frameWindow, id, port)
-        await within(host).findByText("ready")
+        await within(host).findByText("就绪")
         expect(port.postMessage).toHaveBeenCalledWith(
           expect.objectContaining({
             type: "ready",
@@ -3492,7 +3492,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         })
         const { iframe, frameWindow, port } = launchAndHandshake("test-app-1")
         expect(
-          within(slotHost("test-app-1")).getByText("ready")
+          within(slotHost("test-app-1")).getByText("就绪")
         ).toBeInTheDocument()
 
         // The 60s refresh returns the same logical Lab catalog.
@@ -3511,7 +3511,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
         expect(port.close).not.toHaveBeenCalled()
         expect(frameWindow.postMessage).toHaveBeenCalledTimes(1)
         expect(
-          within(slotHost("test-app-1")).getByText("ready")
+          within(slotHost("test-app-1")).getByText("就绪")
         ).toBeInTheDocument()
 
         // App → host still reaches the Room transport.
@@ -4706,7 +4706,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       const frameWindow = loadAppIframe(iframe)
       const port = channels[0].port1
       completeHandshake(frameWindow, "test-app-1", port)
-      await within(host).findByText("ready")
+      await within(host).findByText("就绪")
       expect(channels).toHaveLength(1)
 
       const retryRoomConnection = vi.fn()
@@ -6735,7 +6735,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     expect(screen.getByRole("dialog", { name: "实时转录" })).toBeInTheDocument()
     expect(
       screen.getByText(
-        "No Runtime Host is connected to this Room. Join an Agent Runtime to enable transcription."
+        "没有 Runtime Host 连接到这个房间。加入一个 Agent Runtime 即可开启转录。"
       )
     ).toBeInTheDocument()
     expect(
