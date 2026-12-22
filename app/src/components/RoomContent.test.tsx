@@ -1535,8 +1535,8 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
 
     fireEvent.click(screen.getByTestId("interaction-tab-task-task-t"))
     const activity = screen.getByTestId("task-agent-activity")
-    expect(activity).toHaveTextContent("Codex · Queued")
-    expect(activity).toHaveTextContent("Pi · Working…")
+    expect(activity).toHaveTextContent("Codex · 排队中")
+    expect(activity).toHaveTextContent("Pi · 进行中…")
   })
 
   it("shows each Agent's exact Room activity on its participant card", () => {
@@ -2005,7 +2005,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
     fireEvent.click(screen.getByTestId("interaction-tab-task-task-handoff"))
     expect(screen.getByTestId("task-agent-activity")).toHaveTextContent(
-      "OpenCode · Running"
+      "OpenCode · 运行中"
     )
     fireEvent.click(screen.getByTestId("task-interrupt"))
     expect(sendTaskInterrupt).toHaveBeenCalledWith("task-handoff", 88)
@@ -2632,7 +2632,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
     expect(screen.getByLabelText("任务不可用")).toBeInTheDocument()
     expect(screen.getByTestId("task-replacement-needed")).toHaveTextContent(
-      "@ a connected Agent to continue this Task"
+      "@ 一个已连接的 Agent 继续这个任务"
     )
     expect(screen.getByLabelText("给房间发消息，或 @ 一个 Agent")).toBeEnabled()
 
@@ -2881,7 +2881,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
 
     // #236: one feature-first header control; Start lives inside its popover.
     fireEvent.click(screen.getByRole("button", { name: "实时转录" }))
-    fireEvent.click(screen.getByRole("button", { name: "Start" }))
+    fireEvent.click(screen.getByRole("button", { name: "开始" }))
     expect(startLiveTranscript).toHaveBeenCalledWith("host-a")
     expect(screen.queryByText(/Meeting Notes/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/Note-taker/i)).not.toBeInTheDocument()
@@ -4451,7 +4451,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
       await waitFor(() => expect(host).toHaveAttribute("data-layout", "stage"))
       expect(slotHidden("test-app-1")).toBe(true)
       expect(slotHost("test-app-1")).toHaveTextContent(
-        "This Room App is unavailable"
+        "这个 Room App 不可用，房间仍可使用。"
       )
     })
 
@@ -6819,7 +6819,7 @@ describe("RoomContent — Turnstile widget lifecycle", () => {
     )
 
     // Actual Start emits exactly the existing event.
-    fireEvent.click(screen.getByRole("button", { name: "Start" }))
+    fireEvent.click(screen.getByRole("button", { name: "开始" }))
     expect(trackAnalyticsEvent).toHaveBeenCalledTimes(1)
     expect(trackAnalyticsEvent).toHaveBeenCalledWith("LiveTranscriptStarted", {
       roomType: "audio",

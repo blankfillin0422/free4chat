@@ -198,7 +198,7 @@ describe("TaskSessionPicker (#409)", () => {
     })
     expect(screen.queryAllByTestId("task-session-row")).toHaveLength(0)
     expect(screen.getByTestId("task-session-empty")).toHaveTextContent(
-      "No sessions match"
+      "没有与“nothing-matches”匹配的会话。"
     )
   })
 
@@ -216,7 +216,7 @@ describe("TaskSessionPicker (#409)", () => {
     const onProjectChange = vi.fn()
     renderPicker({ onProjectChange })
     expect(screen.getByTestId("task-session-project-toggle")).toHaveTextContent(
-      "项目：最近"
+      "项目： 最近 ▾"
     )
     fireEvent.click(screen.getByTestId("task-session-project-toggle"))
     expect(

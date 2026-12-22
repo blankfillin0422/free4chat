@@ -477,7 +477,7 @@ describe("Human Task attachment presentation (#363 A2)", () => {
     expect(screen.getByText("task-brief.md")).toBeInTheDocument()
     expect(screen.getByText("text/markdown · 6 B")).toBeInTheDocument()
 
-    fireEvent.click(screen.getByText("Preview"))
+    fireEvent.click(screen.getByText("预览"))
 
     await waitFor(() =>
       expect(readRoomAttachment).toHaveBeenCalledWith("brief-t")

@@ -151,9 +151,9 @@ describe("standalone Agent attachment rendering (#234)", () => {
     expect(screen.getByText("pi-macbook")).toBeTruthy()
     expect(screen.getByText("fib.py")).toBeTruthy()
     expect(screen.getByText("text/plain · 2.5 KB")).toBeTruthy()
-    expect(screen.getByText("Preview")).toBeTruthy()
+    expect(screen.getByText("预览")).toBeTruthy()
 
-    fireEvent.click(screen.getByText("Preview"))
+    fireEvent.click(screen.getByText("预览"))
     await waitFor(() => {
       expect(onReadArtifact).toHaveBeenCalledWith("att-fib")
     })
@@ -205,7 +205,7 @@ describe("standalone Agent attachment rendering (#234)", () => {
     // additionally shows its association with the result — no second
     // standalone entry is manufactured.
     renderCard([collabMessage], [AGENT_ATTACHMENT], onReadArtifact)
-    const previewButtons = screen.getAllByText("Preview")
+    const previewButtons = screen.getAllByText("预览")
     expect(previewButtons.length).toBe(1)
     expect(screen.getByText(/查看产物/)).toBeTruthy()
     fireEvent.click(previewButtons[0])
