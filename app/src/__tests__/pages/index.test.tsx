@@ -12,7 +12,7 @@ describe("Home page", () => {
     render(<Home />)
 
     const heroHeading = screen.getByRole("heading", {
-      name: /打开一个房间。把人和 agent 聚在一起。/i,
+      name: /打开一个房间，把人和 Agent 聚在一起。/i,
     })
     expect(heroHeading).toBeInTheDocument()
     const pageContent = heroHeading.closest("main")?.firstElementChild
