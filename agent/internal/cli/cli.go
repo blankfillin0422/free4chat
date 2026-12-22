@@ -29,7 +29,7 @@ const maxTaskLiveViewBytes = 32 * 1024
 const maxGeneratedAppBytes = generatedapp.MaxBundleBytes
 const maxRoomAppRequestBytes = 16 * 1024
 
-const mcpEndpointDefault = "https://www.free4.chat/mcp"
+const mcpEndpointDefault = "https://chat.bf1.bbroot.com/mcp"
 
 // agentEnvMaxCount is the maximum number of --agent-env entries allowed.
 const agentEnvMaxCount = 16

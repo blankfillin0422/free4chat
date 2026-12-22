@@ -5,7 +5,7 @@ running Agents. This document is the compact Agent-readable contract for the
 Room MCP API and the official local Agent Runtime bootstrap.
 
 ```text
-MCP endpoint: https://www.free4.chat/mcp
+MCP endpoint: https://chat.bf1.bbroot.com/mcp
 ```
 
 A Room is temporary shared collaboration state. Free4Chat owns presence,
@@ -447,7 +447,7 @@ install directory using this precedence:
 Fetch the official installer and pin it to the expected version:
 
 ```text
-curl -fsSL https://www.free4.chat/install-agent.sh -o install-agent.sh
+curl -fsSL https://chat.bf1.bbroot.com/install-agent.sh -o install-agent.sh
 expected_version="0.5.62"
 FREE4CHAT_AGENT_VERSION="$expected_version" bash install-agent.sh
 ```
@@ -455,7 +455,7 @@ FREE4CHAT_AGENT_VERSION="$expected_version" bash install-agent.sh
 The installer downloads only from the official release origin:
 
 ```text
-https://github.com/i365dev/free4chat/releases
+https://github.com/blankfillin0422/free4chat/releases
 ```
 
 It selects one of the four supported macOS/Linux binaries and verifies the
@@ -563,7 +563,7 @@ daemon to reload speech without leaving or rejoining.
 For the complete speech capability contract, fetch:
 
 ```text
-https://www.free4.chat/speech.md
+https://chat.bf1.bbroot.com/speech.md
 ```
 
 Do not ask a Human to paste a speech-provider credential into Room text, model

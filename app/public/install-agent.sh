@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# Official Free4Chat Agent installer (macOS + Linux).
-# Served at: https://www.free4.chat/install-agent.sh
+# Free4Chat Agent installer (macOS + Linux) — forked build.
+# Served at: https://chat.bf1.bbroot.com/install-agent.sh
 #
-# Downloads the self-contained free4chat-agent binary from the official
+# Downloads the self-contained free4chat-agent binary from this fork's
 # GitHub Releases, verifies it against the published SHA256SUMS, and
 # installs it into a user-writable directory.
 #
 # - No sudo, no shell-profile changes, no Node/npm/pnpm/Go required.
-# - The official GitHub Release (i365dev/free4chat, agent-v* tags) is the
+# - This fork's GitHub Release (blankfillin0422/free4chat, agent-v* tags) is the
 #   only binary source. No other URL or package name is ever used.
 #
 # Environment options (all optional):
@@ -16,7 +16,7 @@
 set -euo pipefail
 
 readonly BINARY_NAME="free4chat-agent"
-readonly RELEASES_BASE="https://github.com/i365dev/free4chat/releases"
+readonly RELEASES_BASE="https://github.com/blankfillin0422/free4chat/releases"
 
 die() { printf 'install-agent: error: %s\n' "$*" >&2; exit 1; }
 info() { printf 'install-agent: %s\n' "$*"; }

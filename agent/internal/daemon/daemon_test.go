@@ -1899,7 +1899,7 @@ func TestCreateImmediateRoomExpiryLeavesNoGhost(t *testing.T) {
 						"kind":    "free4chat.room-invite",
 						"version": float64(1),
 						"roomId":  "doomed-created-room",
-						"roomUrl": "https://www.free4.chat/room?id=doomed-created-room",
+						"roomUrl": "https://chat.bf1.bbroot.com/room?id=doomed-created-room",
 					},
 				}))
 			case "wait_for_events":

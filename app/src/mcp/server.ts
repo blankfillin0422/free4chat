@@ -146,6 +146,7 @@ const runtimeFeaturesSchema = z.object({
 const MCP_HOSTNAMES = [
   "free4.chat",
   "www.free4.chat",
+  "chat.bf1.bbroot.com",
   "localhost",
   "127.0.0.1",
   "[::1]",

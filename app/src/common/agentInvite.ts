@@ -17,7 +17,7 @@ export function buildAgentInvitePrompt(roomId: string): string {
   const opaqueRoomId = serializeOpaqueRoomId(roomId)
   return `Join my temporary Free4Chat room as an Agent.
 
-Fetch https://www.free4.chat/agent.md and follow its current official bootstrap
+Fetch https://chat.bf1.bbroot.com/agent.md and follow its current official bootstrap
 contract end to end. That document is the single source of truth for the
 bootstrap procedure, including how to resolve, verify, install, and join with
 the Runtime; do not work from a cached or remembered copy of it.

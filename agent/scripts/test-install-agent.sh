@@ -101,7 +101,7 @@ done
 [ -n "$out" ] || exit 1
 [ "$saw_proto" = 1 ] || { echo "fake curl: --proto '=https' not requested" >&2; exit 1; }
 case "$url" in
-  "https://github.com/i365dev/free4chat/releases/"*) ;;
+  "https://github.com/blankfillin0422/free4chat/releases/"*) ;;
   *) echo "fake curl: non-official URL rejected: $url" >&2; exit 1 ;;
 esac
 if [ -n "${FAKE_CURL_LOG:-}" ]; then echo "$url" >> "$FAKE_CURL_LOG"; fi

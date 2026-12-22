@@ -10,7 +10,7 @@ describe("buildRoomInvite", () => {
       version: 1,
       roomId: "room/id with spaces&stuff",
       roomUrl:
-        "https://www.free4.chat/room?id=" +
+        "https://chat.bf1.bbroot.com/room?id=" +
         encodeURIComponent("room/id with spaces&stuff"),
     })
   })

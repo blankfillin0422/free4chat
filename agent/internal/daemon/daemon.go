@@ -622,7 +622,7 @@ func (d *Daemon) prepareRuntime(
 	}
 	mcpURL := os.Getenv("FREE4CHAT_MCP_URL")
 	if mcpURL == "" {
-		mcpURL = "https://www.free4.chat/mcp"
+		mcpURL = "https://chat.bf1.bbroot.com/mcp"
 	}
 	siteOrigin, originErr := media.SiteOriginFromMCPURL(mcpURL)
 	if originErr != nil {

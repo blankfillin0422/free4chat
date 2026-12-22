@@ -157,7 +157,7 @@ func TestInviteValidation(t *testing.T) {
 		"kind":    "free4chat.room-invite",
 		"version": float64(1),
 		"roomId":  "fresh-room",
-		"roomUrl": "https://www.free4.chat/room?id=fresh-room",
+		"roomUrl": "https://chat.bf1.bbroot.com/room?id=fresh-room",
 	}
 	if err := validateInvite(good); err != nil {
 		t.Fatalf("valid invite rejected: %v", err)

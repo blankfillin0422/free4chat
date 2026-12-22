@@ -328,7 +328,7 @@ func validateInvite(invite any) error {
 	version, versionOK := record["version"].(float64)
 	roomID, _ := record["roomId"].(string)
 	roomURL, _ := record["roomUrl"].(string)
-	const prefix = "https://www.free4.chat/room?id="
+	const prefix = "https://chat.bf1.bbroot.com/room?id="
 	if kind != "free4chat.room-invite" ||
 		!versionOK || int(version) != 1 ||
 		roomID == "" ||

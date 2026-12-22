@@ -753,7 +753,7 @@ func TestCreateRoomValidatesInvite(t *testing.T) {
 				"kind":    "free4chat.room-invite",
 				"version": float64(1),
 				"roomId":  "made-up-room",
-				"roomUrl": "https://www.free4.chat/room?id=made-up-room",
+				"roomUrl": "https://chat.bf1.bbroot.com/room?id=made-up-room",
 			},
 		}))
 	})
@@ -775,7 +775,7 @@ func TestCreateRoomValidatesInvite(t *testing.T) {
 				"kind":    "other",
 				"version": float64(1),
 				"roomId":  "x",
-				"roomUrl": "https://www.free4.chat/room?id=x",
+				"roomUrl": "https://chat.bf1.bbroot.com/room?id=x",
 			},
 		}))
 	})
@@ -976,7 +976,7 @@ func TestJoinCarriesRuntimeHostProjectionCreateRoomNeverDoes(t *testing.T) {
 					"expiresAt":         float64(9),
 					"invite": map[string]any{
 						"kind": "free4chat.room-invite", "version": float64(1),
-						"roomId": "r1", "roomUrl": "https://www.free4.chat/room?id=r1",
+						"roomId": "r1", "roomUrl": "https://chat.bf1.bbroot.com/room?id=r1",
 					},
 				}))
 				return

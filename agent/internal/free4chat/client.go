@@ -29,7 +29,7 @@ import (
 
 const (
 	modernProtocolVersion = "2026-07-28"
-	defaultEndpoint       = "https://www.free4.chat/mcp"
+	defaultEndpoint       = "https://chat.bf1.bbroot.com/mcp"
 
 	headerContentType = "application/json"
 	headerAccept      = "application/json, text/event-stream"
