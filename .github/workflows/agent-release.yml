@@ -1,9 +1,13 @@
 name: Agent Release
 
-# Native distribution for the Go Agent Runtime. The same four-target build
+# Native distribution for the Go Agent Runtime. The same two-target build
 # matrix runs on every pull request (build + smoke + workflow artifacts) and
 # on pushed agent-v<version> tags (build + smoke + SHA256SUMS + GitHub
 # Release). Pull-request runs never create tags, releases, or publications.
+# macOS targets are disabled for now: this account's runs are not being
+# allocated macOS hosted runners (macos-14 reports the configuration as
+# unsupported; macos-15 queued 15 minutes without ever being acquired).
+# Re-add the darwin entries when macOS runners work again.
 on:
   pull_request:
     paths:
@@ -23,17 +27,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - label: darwin-arm64
-            runner: macos-15
-            target: darwin/arm64
-            artifact: free4chat-agent-darwin-arm64
-          # darwin-amd64 builds on the arm64 macos-14 runner: GOARCH is
-          # explicit and the smoke step executes the amd64 binary via the
-          # Rosetta 2 runtime present on Apple-silicon GitHub runners.
-          - label: darwin-amd64
-            runner: macos-15
-            target: darwin/amd64
-            artifact: free4chat-agent-darwin-amd64
           - label: linux-amd64
             runner: ubuntu-22.04
             target: linux/amd64
@@ -123,8 +116,6 @@ jobs:
           set -euo pipefail
           cd release-artifacts
           for name in \
-            free4chat-agent-darwin-arm64 \
-            free4chat-agent-darwin-amd64 \
             free4chat-agent-linux-arm64 \
             free4chat-agent-linux-amd64; do
             test -s "$name/$name" || {
@@ -140,13 +131,9 @@ jobs:
           # bit: the assembled binaries must be made executable again before
           # the version-verification step runs them.
           chmod +x \
-            free4chat-agent-darwin-arm64 \
-            free4chat-agent-darwin-amd64 \
             free4chat-agent-linux-arm64 \
             free4chat-agent-linux-amd64
           sha256sum \
-            free4chat-agent-darwin-arm64 \
-            free4chat-agent-darwin-amd64 \
             free4chat-agent-linux-arm64 \
             free4chat-agent-linux-amd64 > SHA256SUMS
           sha256sum -c SHA256SUMS
@@ -165,8 +152,6 @@ jobs:
         with:
           name: "Free4Chat Agent ${{ github.ref_name }}"
           files: |
-            release-artifacts/free4chat-agent-darwin-arm64
-            release-artifacts/free4chat-agent-darwin-amd64
             release-artifacts/free4chat-agent-linux-arm64
             release-artifacts/free4chat-agent-linux-amd64
             release-artifacts/SHA256SUMS
